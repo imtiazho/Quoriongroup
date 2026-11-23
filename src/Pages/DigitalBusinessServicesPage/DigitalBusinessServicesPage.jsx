@@ -1,110 +1,531 @@
-import { ArrowRight, BarChart3, Check, Cloud, FileText, Gem, Home, Laptop, Lightbulb, Megaphone, Palette, Rocket, Settings, Smartphone, Star, Timer, Trophy, UsersRound } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  Check,
+  Cloud,
+  FileText,
+  Gem,
+  Home,
+  Laptop,
+  Lightbulb,
+  Megaphone,
+  Palette,
+  Rocket,
+  Settings,
+  Smartphone,
+  Star,
+  Timer,
+  Trophy,
+  UsersRound,
+} from "lucide-react";
 import { Link } from "react-router";
 import digitalGrowthImage from "../../assets/images/digital-secvices.png";
 import ctaWaveImage from "../../assets/images/ourtimpactleft2.png";
 import "./DigitalBusinessServicesPage.css";
 
 const benefits = [
-  { title: "Drive Growth", detail: "Scale your business faster", Icon: BarChart3 },
-  { title: "Reach More Customers", detail: "Expand your audience", Icon: UsersRound },
+  {
+    title: "Drive Growth",
+    detail: "Scale your business faster",
+    Icon: BarChart3,
+  },
+  {
+    title: "Reach More Customers",
+    detail: "Expand your audience",
+    Icon: UsersRound,
+  },
   { title: "Improve Efficiency", detail: "Automate & optimize", Icon: Timer },
   { title: "Stay Ahead", detail: "Embrace digital innovation", Icon: Star },
 ];
+
 const services = [
-  { title: "Web Development", description: "Modern, scalable and high-performance websites.", Icon: BarChart3 },
-  { title: "Mobile App Development", description: "Powerful mobile apps for iOS and Android.", Icon: Smartphone },
-  { title: "UI/UX Design", description: "Beautiful and intuitive designs that convert.", Icon: Palette },
-  { title: "Digital Marketing", description: "Grow your brand with data-driven marketing.", Icon: Megaphone },
-  { title: "Content & Branding", description: "Stand out with compelling content and identity.", Icon: FileText },
-  { title: "Cloud Solutions", description: "Secure, scalable and flexible cloud infrastructure.", Icon: Cloud },
+  {
+    title: "Web Development",
+    description: "Modern, scalable and high-performance websites.",
+    Icon: BarChart3,
+  },
+  {
+    title: "Mobile App Development",
+    description: "Powerful mobile apps for iOS and Android.",
+    Icon: Smartphone,
+  },
+  {
+    title: "UI/UX Design",
+    description: "Beautiful and intuitive designs that convert.",
+    Icon: Palette,
+  },
+  {
+    title: "Digital Marketing",
+    description: "Grow your brand with data-driven marketing.",
+    Icon: Megaphone,
+  },
+  {
+    title: "Content & Branding",
+    description: "Stand out with compelling content and identity.",
+    Icon: FileText,
+  },
+  {
+    title: "Cloud Solutions",
+    description: "Secure, scalable and flexible cloud infrastructure.",
+    Icon: Cloud,
+  },
 ];
+
 const process = [
-  { number: "01", title: "Discover", description: "Understand your goals and challenges.", Icon: Lightbulb },
-  { number: "02", title: "Plan", description: "Create a tailored digital strategy.", Icon: Settings },
-  { number: "03", title: "Build", description: "Develop and optimize your solution.", Icon: Laptop },
-  { number: "04", title: "Grow", description: "Scale your business with ongoing support.", Icon: Rocket },
+  {
+    number: "01",
+    title: "Discover",
+    description: "Understand your goals and challenges.",
+    Icon: Lightbulb,
+  },
+  {
+    number: "02",
+    title: "Plan",
+    description: "Create a tailored digital strategy.",
+    Icon: Settings,
+  },
+  {
+    number: "03",
+    title: "Build",
+    description: "Develop and optimize your solution.",
+    Icon: Laptop,
+  },
+  {
+    number: "04",
+    title: "Grow",
+    description: "Scale your business with ongoing support.",
+    Icon: Rocket,
+  },
 ];
+
 const statistics = [
   { value: "500+", label: "Happy Clients", Icon: UsersRound },
   { value: "98.5%", label: "Client Satisfaction", Icon: Star },
   { value: "24/7", label: "Support", Icon: Timer },
   { value: "150+", label: "Projects Delivered", Icon: Trophy },
 ];
-const promises = ["Expert Team & Proven Experience", "Custom Solutions for Your Business", "On-Time Delivery & Ongoing Support"];
-function Eyebrow({ children, className = "" }) { return <div className={`digital-page__eyebrow mx-auto mb-[.45rem] flex w-max items-center gap-[.7rem] text-[.68rem] leading-[1.3] font-bold tracking-[.14em] text-[var(--color-accent-cyan)] ${className}`}><span>{children}</span></div>; }
-const gradientText = "bg-[linear-gradient(100deg,#00d9f9_0%,#2586ff_56%,#a027ff_100%)] bg-clip-text text-transparent";
+
+const promises = [
+  "Expert Team & Proven Experience",
+  "Custom Solutions for Your Business",
+  "On-Time Delivery & Ongoing Support",
+];
+
+function Eyebrow({ children, className = "" }) {
+  return (
+    <div
+      className={`digital-page__eyebrow mx-auto mb-[.45rem] flex w-max items-center gap-[.7rem] text-[.68rem] leading-[1.3] font-bold tracking-[.14em] text-[var(--color-accent-cyan)] ${className}`}
+    >
+      <span>{children}</span>
+    </div>
+  );
+}
 
 export default function DigitalBusinessServicesPage() {
   return (
     <main className="digital-page relative isolate overflow-hidden bg-[#030B18] pt-[76px] pb-[15px] max-[620px]:pt-[74px]">
       <div className="relative z-[1] mx-auto w-[min(calc(100%_-_6.5rem),1160px)] max-[900px]:w-[calc(100%_-_3rem)] max-[620px]:w-[calc(100%_-_2rem)] max-[380px]:w-[calc(100%_-_1.5rem)]">
-        <nav className="flex w-max max-w-full items-center gap-[.65rem] rounded-full border border-[rgba(0,200,255,0.08)] bg-[linear-gradient(100deg,rgba(0,200,255,0.08),rgba(26,107,255,0.05))] px-[.9rem] py-[.38rem] text-[.72rem] text-[#bdd5ec]" aria-label="Breadcrumb">
-          <Link className="flex text-[var(--color-accent-cyan)]" to="/" aria-label="Home"><Home size={14} fill="currentColor" /></Link><span>Services</span><span aria-hidden="true">›</span><span className="text-[var(--color-accent-cyan)]" aria-current="page">Digital Services</span>
+        <nav
+          className="flex w-max max-w-full items-center gap-[.65rem] rounded-full border border-[rgba(0,200,255,0.08)] bg-[linear-gradient(100deg,rgba(0,200,255,0.08),rgba(26,107,255,0.05))] px-[.9rem] py-[.38rem] text-[.72rem] text-[#bdd5ec]"
+          aria-label="Breadcrumb"
+        >
+          <Link
+            className="flex text-[var(--color-accent-cyan)]"
+            to="/"
+            aria-label="Home"
+          >
+            <Home size={14} fill="currentColor" />
+          </Link>
+          <span>Services</span>
+          <span aria-hidden="true">›</span>
+          <span className="text-[var(--color-accent-cyan)]" aria-current="page">
+            Digital Services
+          </span>
         </nav>
-        <section className="text-center" aria-labelledby="digital-hero-title">
-          <Eyebrow className="mt-[.65rem] mb-[.55rem] max-[620px]:mt-[.9rem]">DIGITAL BUSINESS SERVICES</Eyebrow>
-          <h1 className="m-0 text-[clamp(2rem,3.5vw,2.9rem)] leading-[1.1] font-bold tracking-[-.045em] text-[#eef2fc] max-[620px]:text-[clamp(1.8rem,8vw,2.25rem)]" id="digital-hero-title">Grow Your Business in the<br /><span className={gradientText}>Digital World</span></h1>
-          <p className="mx-auto mt-[.45rem] mb-4 text-[.82rem] leading-[1.55] text-[#ccd8e8] max-[620px]:max-w-[35rem] max-[620px]:text-[.77rem]">From strategy to execution, we provide comprehensive digital services to help you<br className="max-[620px]:hidden" /> build a stronger online presence, reach more customers, and achieve sustainable growth.</p>
-          <div className="digital-page__benefits grid min-h-[65px] grid-cols-4 rounded-[14px] border border-[rgba(0,200,255,0.15)] px-[.45rem] py-2 max-[620px]:grid-cols-2 max-[620px]:gap-1 max-[620px]:p-[.45rem]">
-            {benefits.map(({ title, detail, Icon }, index) => <article className={`flex min-w-0 items-center gap-[.7rem] px-4 text-left max-[900px]:px-[.55rem] max-[620px]:min-h-[59px] max-[620px]:gap-[.4rem] max-[620px]:px-[.4rem] max-[620px]:py-[.3rem] ${index < 3 ? "border-r border-[rgba(139,183,222,0.35)]" : ""} ${index % 2 === 0 ? "max-[620px]:border-r max-[620px]:border-[rgba(139,183,222,0.27)]" : "max-[620px]:border-r-0"}`} key={title}>
-              <span className="digital-page__benefit-icon grid h-[47px] w-[47px] shrink-0 place-items-center rounded-full text-[var(--color-accent-cyan)] max-[620px]:h-[37px] max-[620px]:w-[37px]"><Icon className="max-[620px]:h-[23px] max-[620px]:w-[23px]" size={31} strokeWidth={2.3} /></span>
-              <span><strong className="block text-[.71rem] leading-[1.35] text-[#f0f4fc] max-[620px]:text-[.64rem] max-[380px]:text-[.59rem]">{title}</strong><small className="mt-[.12rem] block text-[.61rem] leading-[1.3] text-[#bdcce0] max-[620px]:text-[.55rem] max-[380px]:text-[.52rem]">{detail}</small></span>
-            </article>)}
+
+        <section
+          className="relative overflow-hidden px-4 py-14 text-center"
+          aria-labelledby="digital-hero-title"
+        >
+          <div className="relative mx-auto max-w-[1060px]">
+            {/* Eyebrow with side lines */}
+            <div className="mb-3 flex items-center justify-center gap-3 max-[620px]:mt-1">
+              <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#00c8ff] uppercase">
+                DIGITAL BUSINESS SERVICES
+              </span>
+              <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#00c8ff]/50" />
+            </div>
+
+            {/* Hero Title */}
+            <h1
+              className="m-0 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.18] font-bold tracking-[-.035em] text-[#f1f4fc] max-[620px]:text-[clamp(1.75rem,8vw,2.25rem)]"
+              id="digital-hero-title"
+            >
+              Grow Your Business in the
+              <br />
+              <span className="bg-gradient-to-r from-[#00d2ff] via-[#3b82f6] to-[#9333ea] bg-clip-text text-transparent">
+                Digital World
+              </span>
+            </h1>
+
+            {/* Subtitle */}
+            <p className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]">
+              From strategy to execution, we provide comprehensive digital
+              services to help you
+              <br className="max-[620px]:hidden" /> build a stronger online
+              presence, reach more customers, and achieve sustainable growth.
+            </p>
+
+            {/* Benefits Container */}
+            <div className="grid min-h-[84px] grid-cols-4 rounded-[16px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.12] via-[#0c1428]/85 to-[#0c1428]/90 px-2 py-4 text-left shadow-[0_12px_36px_rgba(0,0,0,0.4)] backdrop-blur-md max-[900px]:grid-cols-2 max-[900px]:gap-y-4 max-[620px]:grid-cols-1">
+              {benefits.map(({ title, detail, Icon }, index) => (
+                <div
+                  key={title}
+                  className={`flex min-w-0 items-center gap-3.5 px-5 max-[900px]:px-4 ${
+                    index < 3
+                      ? "border-r border-[#00c8ff]/15 max-[900px]:border-r-0"
+                      : ""
+                  } ${
+                    index % 2 === 0
+                      ? "max-[900px]:border-r max-[900px]:border-[#00c8ff]/15 max-[620px]:border-r-0"
+                      : ""
+                  }`}
+                >
+                  {/* Icon Circle */}
+                  <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full border border-[#00c8ff]/20 bg-[#00c8ff]/[0.08] text-[#00d2ff] shadow-[inset_0_0_12px_rgba(0,200,255,0.12)]">
+                    <Icon
+                      size={22}
+                      strokeWidth={2.3}
+                      className={index === 0 ? "fill-[#00d2ff]" : ""}
+                    />
+                  </span>
+
+                  {/* Text Content */}
+                  <div className="grid min-w-0 gap-0.5">
+                    <strong className="truncate text-[.86rem] font-semibold leading-[1.3] text-[#f1f4fc]">
+                      {title}
+                    </strong>
+                    <small className="truncate text-[.75rem] leading-[1.3] text-[#9fb0c7]">
+                      {detail}
+                    </small>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="mt-9 max-[620px]:mt-[1.7rem]" aria-labelledby="digital-services-title">
-          <header className="mb-[.85rem] text-center"><Eyebrow className="mx-auto mb-[.45rem]">OUR DIGITAL SERVICES</Eyebrow><h2 className="m-0 text-[clamp(1.45rem,2.7vw,2rem)] leading-[1.25] font-bold tracking-[-.035em] text-[#edf2fc] max-[620px]:text-[1.42rem]" id="digital-services-title">End-to-End Digital Solutions</h2><p className="mt-[.2rem] mb-0 text-[.74rem] text-[#bdcce0]">Everything you need to thrive in the digital landscape.</p></header>
-          <div className="grid grid-cols-3 gap-x-[.85rem] gap-y-[.7rem] max-[900px]:grid-cols-2 max-[620px]:grid-cols-1 max-[620px]:gap-[.6rem]">
-            {services.map(({ title, description, Icon }) => <article className="digital-page__service-card flex min-h-[83px] min-w-0 items-center gap-[.7rem] rounded-[13px] border border-[rgba(0,200,255,0.15)] px-[.7rem] py-[.55rem] max-[620px]:min-h-[76px] max-[620px]:px-[.7rem] max-[620px]:py-2" key={title}>
-              <span className="digital-page__service-icon grid h-[51px] w-[51px] shrink-0 place-items-center rounded-full text-[var(--color-accent-cyan)]"><Icon className="h-[30px] w-[30px]" size={34} strokeWidth={2.2} /></span>
-              <span className="min-w-0 flex-1"><h3 className="m-0 mb-[.12rem] text-[.72rem] leading-[1.25] font-bold text-[#f0f4fc]">{title}</h3><p className="m-0 text-[.63rem] leading-[1.35] text-[#c2d0e1]">{description}</p></span>
-              <span className="grid h-[29px] w-[29px] shrink-0 place-items-center rounded-full border border-[rgba(0,138,255,0.7)] text-[var(--color-accent-cyan)]"><ArrowRight size={19} /></span>
-            </article>)}
-          </div>
-        </section>
+        <section
+          className="relative mt-14 max-[620px]:mt-10"
+          aria-labelledby="digital-services-title"
+        >
+          {/* Section Header */}
+          <header className="mb-8 text-center max-[620px]:mb-6">
+            <div className="mb-2.5 flex items-center justify-center gap-3">
+              <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
+                OUR DIGITAL SERVICES
+              </span>
+              <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#00c8ff]/50" />
+            </div>
 
-        <section className="mt-[2.35rem] grid grid-cols-[1.12fr_1fr] items-center gap-[2.2rem] px-[.1rem] max-[900px]:gap-[1.3rem] max-[620px]:mt-[1.7rem] max-[620px]:grid-cols-1 max-[620px]:gap-4" aria-labelledby="digital-partner-title">
-          <img className="digital-page__partner-image block w-full aspect-[1.85] rounded-[14px] border border-[rgba(0,200,255,0.27)] object-cover max-[620px]:aspect-[1.7]" src={digitalGrowthImage} alt="Digital dashboard with a rising growth chart and connected business icons" />
-          <div className="min-w-0">
-            <Eyebrow className="mx-0 mb-[.4rem] justify-start before:hidden">WHY CHOOSE QUORION TECH</Eyebrow>
-            <h2 className="mb-2 text-[clamp(1.55rem,2.7vw,2.1rem)] leading-[1.12] font-bold tracking-[-.04em] text-[#edf2fc] max-[620px]:text-[1.75rem]" id="digital-partner-title">Your Trusted Digital<br className="max-[620px]:hidden" /> Growth Partner</h2>
-            <p className="mb-[.55rem] text-[.75rem] leading-[1.5] text-[#c4d2e3] max-[620px]:text-[.75rem]">We combine creativity, technology, and strategy to deliver digital solutions that make an impact. Whether you're a startup or an enterprise, we're here to help you grow.</p>
-            <ul className="mb-[.65rem] grid list-none gap-[.15rem] p-0">
-              {promises.map((promise) => <li className="flex items-center gap-2 text-[.69rem] leading-[1.4] text-[#d5e0ed]" key={promise}><Check className="grid h-[15px] w-[15px] shrink-0 rounded-full bg-[#00c8ff] p-[2px] text-[#061321]" size={15} strokeWidth={3} /><span>{promise}</span></li>)}
-            </ul>
-            <Link className="inline-flex min-h-[35px] items-center justify-center gap-[.45rem] rounded-full border-0 bg-[linear-gradient(105deg,#00d9ef,#287cff_72%,#8250ff)] px-4 py-2 text-[.68rem] font-bold text-[#061321] no-underline transition-[transform,filter] duration-[180ms] hover:-translate-y-0.5 hover:brightness-110" to="/contact">Let's Work Together <ArrowRight size={16} /></Link>
-          </div>
-        </section>
+            <h2
+              className="m-0 text-[clamp(1.5rem,2.7vw,2.15rem)] leading-[1.2] font-bold tracking-[-0.035em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
+              id="digital-services-title"
+            >
+              End-to-End{" "}
+              <span className="bg-gradient-to-r from-[#00d2ff] via-[#3b82f6] to-[#9333ea] bg-clip-text text-transparent">
+                Digital Solutions
+              </span>
+            </h2>
 
-        <section className="mt-[1.85rem] max-[620px]:mt-[1.7rem]" aria-labelledby="digital-process-title">
-          <header className="mb-3 text-center"><Eyebrow className="mx-auto mb-[.45rem]">OUR PROCESS</Eyebrow><h2 className="m-0 text-[clamp(1.45rem,2.7vw,2rem)] leading-[1.25] font-bold tracking-[-.035em] text-[#edf2fc] max-[620px]:text-[1.42rem]" id="digital-process-title">A Simple Path to Digital Success</h2></header>
-          <div className="grid grid-cols-4 gap-[3.2rem] max-[900px]:gap-8 max-[620px]:grid-cols-1 max-[620px]:gap-[.55rem]">
-            {process.map(({ number, title, description, Icon }, index) => <div className="relative min-w-0" key={number}>
-              <article className="digital-page__step relative min-h-[99px] rounded-[13px] border border-[rgba(0,200,255,0.16)] pt-[.55rem] pr-[.55rem] pb-2 pl-[3.6rem] max-[900px]:pl-[3.1rem] max-[620px]:min-h-[82px] max-[620px]:pt-[.55rem] max-[620px]:pr-[.65rem] max-[620px]:pb-2 max-[620px]:pl-16">
-                <span className="absolute top-[.55rem] left-[.65rem] grid h-[34px] w-[34px] place-items-center rounded-full bg-[rgba(0,200,255,0.13)] text-[.78rem] font-bold text-[var(--color-accent-cyan)] max-[900px]:left-[.45rem] max-[620px]:left-[.65rem]">{number}</span>
-                <Icon className="digital-page__step-icon max-[620px]:h-[27px] max-[620px]:w-[27px]" size={30} fill={index === 0 || index === 3 ? "currentColor" : "none"} />
-                <h3 className="mt-[.12rem] mb-[.1rem] text-[.66rem] leading-[1.25] font-bold text-[#eff4fc] max-[620px]:text-[.73rem]">{title}</h3><p className="m-0 text-[.58rem] leading-[1.35] text-[#c1cfdf] max-[620px]:text-[.64rem]">{description}</p>
+            <p className="mx-auto mt-2.5 mb-0 max-w-[540px] text-[0.86rem] leading-[1.55] text-[#a9bdd6] max-[620px]:text-[0.78rem]">
+              Everything you need to thrive in the digital landscape.
+            </p>
+          </header>
+
+          {/* 3-Column Services Grid */}
+          <div className="grid grid-cols-3 gap-4 max-[960px]:grid-cols-2 max-[960px]:gap-3.5 max-[620px]:grid-cols-1 max-[620px]:gap-3">
+            {services.map(({ title, description, Icon }) => (
+              <article
+                key={title}
+                className="group relative flex min-h-[104px] min-w-0 cursor-pointer items-center gap-3.5 overflow-hidden rounded-[16px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.11] via-[#0a1326]/88 to-[#060e1d]/95 px-4 py-3.5 shadow-[0_10px_28px_rgba(0,0,0,0.42)] backdrop-blur-md transition-all duration-250 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_34px_rgba(0,200,255,0.12)] max-[620px]:min-h-[90px] max-[620px]:gap-3 max-[620px]:px-3.5 max-[620px]:py-3"
+              >
+                {/* Subtle Left Cyan Glow */}
+                <div className="pointer-events-none absolute -left-8 top-1/2 h-24 w-24 -translate-y-1/2 rounded-full bg-[#00d2ff]/14 blur-xl" />
+
+                {/* Left Circular Icon Badge */}
+                <span className="relative z-10 grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full border border-[#00c8ff]/20 bg-[#07192e]/90 text-[#00d2ff] shadow-[inset_0_0_12px_rgba(0,200,255,0.15)] transition-transform duration-250 group-hover:scale-105 max-[620px]:h-[44px] max-[620px]:w-[44px]">
+                  <Icon
+                    size={23}
+                    strokeWidth={2.2}
+                    className="max-[620px]:h-[20px] max-[620px]:w-[20px]"
+                  />
+                </span>
+
+                {/* Title & Description */}
+                <div className="relative z-10 min-w-0 flex-1">
+                  <h3 className="mt-0 mb-1 truncate text-[0.88rem] font-semibold leading-[1.3] text-[#f1f4fc] max-[620px]:text-[0.84rem]">
+                    {title}
+                  </h3>
+                  <p className="m-0 line-clamp-2 text-[0.74rem] leading-[1.42] text-[#9fb1c8] max-[620px]:text-[0.71rem]">
+                    {description}
+                  </p>
+                </div>
+
+                {/* Right Circular Arrow Badge */}
+                <span className="relative z-10 grid h-[32px] w-[32px] shrink-0 place-items-center rounded-full border border-[#00b4ff]/40 bg-[#091c34]/85 text-[#00d2ff] transition-all duration-250 group-hover:border-[#00e5ff] group-hover:bg-[#00d2ff]/15 max-[620px]:h-[28px] max-[620px]:w-[28px]">
+                  <ArrowRight
+                    size={15}
+                    strokeWidth={2.2}
+                    className="transition-transform duration-250 group-hover:translate-x-0.5"
+                  />
+                </span>
               </article>
-              {index < process.length - 1 && <ArrowRight className="absolute top-1/2 right-[-2.2rem] -translate-y-1/2 text-[#09caff] max-[900px]:right-[-1.45rem] max-[620px]:hidden" aria-hidden="true" size={25} strokeWidth={2.8} />}
-            </div>)}
+            ))}
           </div>
         </section>
 
-        <section className="digital-page__stats mt-[1.1rem] -mx-[.35rem] grid min-h-[69px] grid-cols-4 rounded-[14px] border border-[rgba(0,200,255,0.17)] px-2 py-[.45rem] max-[900px]:px-2 max-[620px]:mx-0 max-[620px]:mt-4 max-[620px]:grid-cols-2 max-[620px]:gap-[.2rem] max-[620px]:p-[.4rem]" aria-label="Digital business results">
-          {statistics.map(({ value, label, Icon }, index) => <article className={`flex min-w-0 items-center gap-[.7rem] px-4 max-[900px]:gap-[.45rem] max-[900px]:px-[.55rem] max-[620px]:min-h-[58px] max-[620px]:gap-[.4rem] max-[620px]:px-[.35rem] max-[620px]:py-1 ${index < 3 ? "border-r border-[rgba(146,188,227,0.36)]" : ""} ${index % 2 === 0 ? "max-[620px]:border-r max-[620px]:border-[rgba(146,188,227,0.26)]" : "max-[620px]:border-r-0"}`} key={label}>
-            <span className="digital-page__stat-icon grid h-[45px] w-[45px] shrink-0 place-items-center rounded-full text-[var(--color-accent-cyan)] max-[620px]:h-[38px] max-[620px]:w-[38px]"><Icon className="max-[620px]:h-[25px] max-[620px]:w-[25px]" size={33} strokeWidth={2} /></span>
-            <span className="grid min-w-0 gap-[.05rem]"><strong className="text-[1.14rem] leading-[1.15] font-bold text-[#f0f4fc] max-[620px]:text-base">{value}</strong><small className="whitespace-nowrap text-[.61rem] leading-[1.3] text-[#c5d3e3] max-[900px]:whitespace-normal max-[620px]:text-[.55rem] max-[380px]:text-[.51rem]">{label}</small></span>
-          </article>)}
+        <section
+          className="my-20 grid grid-cols-[1.08fr_0.92fr] items-center gap-10 max-[960px]:gap-7 max-[900px]:my-16 max-[900px]:grid-cols-1 max-[620px]:my-12 max-[620px]:gap-5"
+          aria-labelledby="digital-partner-title"
+        >
+          {/* Left Image */}
+          <div className="min-w-0 overflow-hidden rounded-[16px]">
+            <img
+              src={digitalGrowthImage}
+              alt="Digital dashboard with a rising growth chart and connected business icons"
+              className="block aspect-[1.82] w-full object-cover object-center max-[620px]:aspect-[1.68]"
+            />
+          </div>
+
+          {/* Right Content Column */}
+          <div className="min-w-0">
+            {/* Eyebrow */}
+            <div className="mb-2 flex items-center gap-2.5">
+              <span className="text-[10.5px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
+                WHY CHOOSE QUORION TECH
+              </span>
+              <span className="h-[1px] w-7 bg-[#00c8ff]/45" />
+            </div>
+
+            {/* Heading */}
+            <h2
+              id="digital-partner-title"
+              className="mt-1 mb-3 text-[clamp(1.6rem,2.7vw,2.2rem)] font-bold leading-[1.15] tracking-[-0.035em] text-[#f4f7fd] max-[620px]:text-[1.5rem]"
+            >
+              Your Trusted Digital{" "}
+              <span className="bg-gradient-to-r from-[#00d2ff] via-[#3b82f6] to-[#9333ea] bg-clip-text text-transparent">
+                Growth Partner
+              </span>
+            </h2>
+
+            {/* Description */}
+            <p className="mb-4 max-w-[490px] text-[0.84rem] leading-[1.62] text-[#a9bdd6] max-[620px]:text-[0.78rem]">
+              We combine creativity, technology, and strategy to deliver digital
+              solutions that make an impact. Whether you&apos;re a startup or an
+              enterprise, we&apos;re here to help you grow.
+            </p>
+
+            {/* Promises List */}
+            <ul className="m-0 mb-6 grid list-none gap-2.5 p-0">
+              {promises.map((promise) => (
+                <li
+                  key={promise}
+                  className="flex items-center gap-2.5 text-[0.81rem] font-medium leading-[1.45] text-[#dce7f5] max-[620px]:text-[0.75rem]"
+                >
+                  <span className="grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-[#00c8ff] text-[#04101f]">
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                  <span>{promise}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* CTA Pill Button */}
+            <Link
+              to="/contact"
+              className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[linear-gradient(95deg,#00d9ef_0%,#2563eb_55%,#8250ff_100%)] px-6 py-2.5 text-[0.8rem] font-semibold text-[#06101d] no-underline transition-transform duration-200 hover:-translate-y-0.5 hover:brightness-110 max-[620px]:w-full max-[620px]:min-h-[40px]"
+            >
+              <span>Let&apos;s Work Together</span>
+              <ArrowRight
+                size={16}
+                strokeWidth={2.4}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
         </section>
 
-        <section className="digital-page__cta relative mt-4 -mx-[.7rem] flex min-h-[78px] items-center gap-[.95rem] overflow-hidden rounded-[13px] border border-[rgba(0,200,255,0.17)] px-[1.35rem] py-3 max-[620px]:mx-0 max-[620px]:mt-4 max-[620px]:flex-wrap max-[620px]:gap-x-[.65rem] max-[620px]:gap-y-2 max-[620px]:p-[.85rem]" style={{ "--digital-cta-wave": `url(${ctaWaveImage})` }} aria-labelledby="digital-cta-title">
-          <span className="digital-page__cta-gem relative z-[1] grid h-[38px] w-[38px] shrink-0 place-items-center text-white max-[620px]:h-8 max-[620px]:w-8"><Gem className="max-[620px]:h-[29px] max-[620px]:w-[29px]" size={36} strokeWidth={1.8} /></span>
-          <div className="digital-page__cta-copy relative z-[1] flex-1 max-[620px]:basis-[calc(100%_-_3rem)] max-[380px]:basis-[calc(100%_-_2.5rem)]"><h2 className="m-0 text-[1.08rem] leading-[1.25] font-bold text-white max-[620px]:text-[.97rem]">Ready to Transform Your Digital Presence?</h2><p className="mt-[.14rem] mb-0 text-[.71rem] text-white max-[620px]:text-[.64rem]">Let's build something amazing together.</p></div>
-          <Link className="relative z-[1] inline-flex min-h-[35px] shrink-0 items-center justify-center gap-[.45rem] rounded-full border-0 bg-white px-4 py-2 text-[.68rem] font-bold text-[#071324] no-underline transition-[transform,filter] duration-[180ms] hover:-translate-y-0.5 hover:brightness-110 max-[620px]:ml-[2.6rem] max-[380px]:ml-0" to="/contact">Get a Consultation <ArrowRight size={16} /></Link>
+        <section
+          className="relative mt-16 max-[620px]:mt-12"
+          aria-labelledby="digital-process-title"
+        >
+          {/* Section Header */}
+          <header className="mb-7">
+            <div className="mb-2 flex items-center gap-2.5">
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
+                OUR PROCESS
+              </span>
+            </div>
+
+            <h2
+              className="m-0 text-[clamp(1.5rem,2.5vw,2.1rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.4rem]"
+              id="digital-process-title"
+            >
+              A Simple Path to Digital Success
+            </h2>
+          </header>
+
+          {/* 4-Step Grid with Cyan Connectors */}
+          <div className="grid grid-cols-4 gap-8 max-[960px]:grid-cols-2 max-[960px]:gap-6 max-[620px]:grid-cols-1 max-[620px]:gap-4">
+            {process.map(({ number, title, description, Icon }, index) => (
+              <div className="relative min-w-0" key={number}>
+                <article className="group digital-page__step relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]">
+                  {/* Subtle right-side cyan ambient glow */}
+                  <div className="pointer-events-none absolute -right-8 -bottom-8 h-24 w-24 rounded-full bg-[#00c8ff]/12 blur-2xl" />
+
+                  {/* Left Circular Step Number */}
+                  <span className="relative z-10 grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full border border-[#00c8ff]/20 bg-[#0b2742]/85 text-[0.82rem] font-semibold text-[#00d2ff] shadow-[inset_0_0_10px_rgba(0,200,255,0.14)]">
+                    {number}
+                  </span>
+
+                  {/* Right Content Block */}
+                  <div className="relative z-10 min-w-0 flex-1 pt-0.5">
+                    {/* Step Icon */}
+                    <div className="mb-2.5 flex items-center">
+                      <Icon
+                        className="digital-page__step-icon text-[#00c8ff] max-[620px]:h-[27px] max-[620px]:w-[27px]"
+                        size={28}
+                        strokeWidth={2.2}
+                        fill={
+                          index === 0 || index === 3 ? "currentColor" : "none"
+                        }
+                      />
+                    </div>
+
+                    {/* Title & Description */}
+                    <h3 className="mt-0 mb-1 text-[0.9rem] leading-[1.3] font-semibold text-[#f2f5fc]">
+                      {title}
+                    </h3>
+                    <p className="m-0 text-[0.74rem] leading-[1.45] text-[#9fb1c8]">
+                      {description}
+                    </p>
+                  </div>
+                </article>
+
+                {/* Cyan Connector Arrow Between Cards */}
+                {index < process.length - 1 && (
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 -right-6 z-20 -translate-y-1/2 text-[#00c8ff] drop-shadow-[0_0_6px_rgba(0,200,255,0.35)] max-[960px]:hidden"
+                    size={20}
+                    strokeWidth={2.5}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="relative my-12 grid min-h-[116px] grid-cols-4 overflow-hidden rounded-[18px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.12] via-[#081326]/92 to-[#00c8ff]/[0.11] px-3 py-5 shadow-[0_14px_38px_rgba(0,0,0,0.48)] backdrop-blur-md max-[900px]:my-9 max-[900px]:grid-cols-2 max-[900px]:gap-y-5 max-[900px]:py-4 max-[620px]:my-7 max-[620px]:grid-cols-1 max-[620px]:gap-3.5 max-[620px]:px-2.5 max-[620px]:py-4"
+          aria-label="Cybersecurity results"
+        >
+          {/* Left Cyan Ambient Glow */}
+          <div className="pointer-events-none absolute -left-10 top-1/2 h-44 w-56 -translate-y-1/2 rounded-full bg-[#00d2ff]/16 blur-2xl" />
+
+          {/* Right Cyan Ambient Glow */}
+          <div className="pointer-events-none absolute -right-10 top-1/2 h-44 w-56 -translate-y-1/2 rounded-full bg-[#00d2ff]/16 blur-2xl" />
+
+          {statistics.map(({ value, label, Icon }, index) => (
+            <div
+              key={label}
+              className={`group relative z-10 flex min-w-0 items-center gap-3.5 px-5 max-[960px]:px-4 max-[900px]:py-1 max-[620px]:px-3 ${
+                index < 3
+                  ? "border-r border-[#00c8ff]/15 max-[900px]:border-r-0"
+                  : ""
+              } ${
+                index % 2 === 0
+                  ? "max-[900px]:border-r max-[900px]:border-[#00c8ff]/15 max-[620px]:border-r-0"
+                  : ""
+              }`}
+            >
+              {/* Circular Icon Badge */}
+              <span className="grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full border border-[#00c8ff]/22 bg-[#07192e]/90 text-[#00d2ff] shadow-[inset_0_0_12px_rgba(0,200,255,0.15)] transition-transform duration-200 group-hover:scale-105 max-[620px]:h-[44px] max-[620px]:w-[44px]">
+                <Icon
+                  size={23}
+                  strokeWidth={2.2}
+                  className="max-[620px]:h-[20px] max-[620px]:w-[20px]"
+                />
+              </span>
+
+              {/* Stat Value & Label */}
+              <div className="grid min-w-0 gap-0.5">
+                <strong className="truncate text-[clamp(1.3rem,1.9vw,1.62rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[#f4f7fd] max-[620px]:text-[1.22rem]">
+                  {value}
+                </strong>
+                <small className="text-[0.78rem] font-medium leading-[1.35] text-[#a3b5cc] max-[900px]:whitespace-normal max-[620px]:text-[0.73rem]">
+                  {label}
+                </small>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section
+          className="group digital-page__cta relative mt-14 mb-[15px] flex min-h-[126px] items-center justify-between gap-6 overflow-hidden rounded-[18px] bg-[linear-gradient(95deg,#2e0d82_0%,#4b16b8_30%,#232185_54%,#0a5bc0_78%,#00b8f4_100%)] px-7 py-12 shadow-[0_14px_38px_rgba(0,0,0,0.45)] max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:items-start max-[768px]:gap-4 max-[620px]:mt-10 max-[620px]:px-4 max-[620px]:py-4 md:mb-[50px]"
+          style={{ "--digital-cta-wave": `url(${ctaWaveImage})` }}
+          aria-labelledby="digital-cta-title"
+        >
+          {/* Abstract Wave & Glow Backdrop */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            {/* Center-right sculpted wave / dome shape */}
+            <div className="absolute -bottom-16 right-[16%] h-48 w-72 rounded-full bg-[#04132e]/75 blur-xl max-[768px]:hidden" />
+            <div className="absolute -top-12 right-[19%] h-40 w-56 rounded-[100%] bg-gradient-to-b from-[#38bdf8]/30 via-[#1d4ed8]/20 to-transparent blur-md max-[768px]:hidden" />
+
+            {/* Far-right cyan highlight */}
+            <div className="absolute top-0 -right-10 h-full w-56 bg-gradient-to-l from-[#22d3ee]/25 to-transparent" />
+          </div>
+
+          {/* Left Icon + Text */}
+          <div className="digital-page__cta-copy relative z-10 flex min-w-0 items-center gap-4 max-[620px]:gap-3">
+            <span className="digital-page__cta-gem grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm max-[620px]:h-[36px] max-[620px]:w-[36px]">
+              <Gem
+                size={22}
+                strokeWidth={2}
+                className="text-white max-[620px]:h-[18px] max-[620px]:w-[18px]"
+              />
+            </span>
+
+            <div className="min-w-0">
+              <h2
+                id="digital-cta-title"
+                className="m-0 text-[clamp(1.15rem,1.9vw,1.5rem)] leading-[1.25] font-bold tracking-[-0.02em] text-white max-[620px]:text-[1rem]"
+              >
+                Ready to Transform Your Digital Presence?
+              </h2>
+              <p className="mt-1 mb-0 text-[0.86rem] leading-[1.45] text-white/85 max-[620px]:text-[0.74rem]">
+                Let&apos;s build something amazing together.
+              </p>
+            </div>
+          </div>
+
+          {/* Right White Pill CTA Button */}
+          <Link
+            to="/contact"
+            className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[0.82rem] font-semibold text-[#071324] no-underline shadow-[0_6px_20px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f4f8ff] hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)] max-[768px]:w-full max-[620px]:min-h-[38px] max-[620px]:px-4 max-[620px]:text-[0.76rem]"
+          >
+            <span>Get a Consultation</span>
+            <ArrowRight
+              size={16}
+              strokeWidth={2.3}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
+          </Link>
         </section>
       </div>
     </main>
   );
 }
-
