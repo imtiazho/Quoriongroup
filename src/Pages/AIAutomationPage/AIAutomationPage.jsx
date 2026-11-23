@@ -354,41 +354,64 @@ export default function AIAutomationPage() {
         </section>
 
         <section
-          className="mt-[1.8rem] max-[620px]:mt-[1.75rem]"
+          className="relative mt-16 max-[620px]:mt-12"
           aria-labelledby="ai-industries-title"
         >
-          <header className="mb-[.8rem] text-center">
-            <Eyebrow lined>INDUSTRY APPLICATIONS</Eyebrow>
+          {/* Section Header */}
+          <header className="mb-8 text-center">
+            <div className="mb-2.5 flex items-center justify-center gap-3">
+              <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
+                INDUSTRY APPLICATIONS
+              </span>
+              <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#00c8ff]/50" />
+            </div>
+
             <h2
-              className="m-0 text-[clamp(1.3rem,2.3vw,1.8rem)] leading-[1.25] font-bold tracking-[-.035em] text-[#edf2fc] max-[620px]:text-[1.35rem]"
+              className="m-0 text-[clamp(1.55rem,2.7vw,2.25rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
               id="ai-industries-title"
             >
               Powering Innovation Across Industries
             </h2>
           </header>
-          <div className="grid grid-cols-4 gap-[.8rem] max-[620px]:grid-cols-2 max-[620px]:gap-[.65rem] max-[380px]:grid-cols-1">
+
+          {/* 4-Column Industry Cards */}
+          <div className="mx-auto grid max-w-[1060px] grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[620px]:gap-3 max-[420px]:grid-cols-1">
             {industries.map(({ title, detail, Icon, image }) => (
               <article
-                className="ai-page__industry-card relative flex min-h-[116px] items-end overflow-hidden rounded-[13px] border border-[rgba(0,200,255,0.09)] max-[900px]:min-h-[130px] max-[620px]:min-h-[125px] max-[380px]:min-h-[150px]"
                 key={title}
-                style={{ "--industry-image": `url(${image})` }}
+                className="group relative flex min-h-[142px] items-end overflow-hidden rounded-[14px] border border-[#00c8ff]/15 bg-[#091224] shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/40 max-[620px]:min-h-[126px]"
               >
-                <div className="flex items-center gap-[.55rem] px-[.65rem] py-[.55rem] max-[620px]:gap-[.4rem] max-[620px]:p-[.45rem]">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[linear-gradient(140deg,#00d9ef,#186eff_75%,#8446ff)] text-[#061325] max-[620px]:h-[31px] max-[620px]:w-[31px]">
+                {/* Background Image */}
+                <img
+                  src={image}
+                  alt={title}
+                  className="absolute inset-0 h-full w-full object-cover object-center opacity-75 transition-transform duration-500 group-hover:scale-105"
+                />
+
+                {/* Dark Bottom Gradient Overlay for High Text Contrast */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040914]/95 via-[#060e20]/55 to-transparent" />
+
+                {/* Bottom Content Row */}
+                <div className="relative z-10 flex w-full items-center gap-3 px-3.5 py-3 max-[620px]:gap-2.5 max-[620px]:px-3 max-[620px]:py-2.5">
+                  {/* Glassy Dark Icon Box */}
+                  <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[10px] border border-white/10 bg-[#071326]/85 text-[#00d2ff] shadow-[0_4px_12px_rgba(0,0,0,0.4)] backdrop-blur-md max-[620px]:h-[34px] max-[620px]:w-[34px]">
                     <Icon
-                      className="max-[620px]:h-[19px] max-[620px]:w-[19px]"
-                      size={23}
-                      fill="currentColor"
+                      size={20}
+                      strokeWidth={2.2}
+                      className="max-[620px]:h-[17px] max-[620px]:w-[17px]"
                     />
                   </span>
-                  <span>
-                    <h3 className="m-0 text-[.73rem] leading-[1.25] font-bold text-[#f3f5fc] max-[620px]:text-[.69rem]">
+
+                  {/* Title & Short Detail */}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="m-0 truncate text-[0.86rem] font-semibold leading-[1.25] text-[#f4f7fd] max-[620px]:text-[0.8rem]">
                       {title}
                     </h3>
-                    <p className="mt-[.12rem] mb-0 text-[.62rem] leading-[1.25] text-[#d2deec] max-[620px]:text-[.55rem]">
+                    <p className="mt-0.5 mb-0 truncate text-[0.72rem] leading-[1.3] text-[#b4c5dc] max-[620px]:text-[0.68rem]">
                       {detail}
                     </p>
-                  </span>
+                  </div>
                 </div>
               </article>
             ))}
