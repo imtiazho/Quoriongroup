@@ -133,9 +133,6 @@ function Eyebrow({ children, lined = false, className = "" }) {
   );
 }
 
-const gradientText =
-  "bg-[linear-gradient(100deg,#00d9f9_0%,#2586ff_56%,#a027ff_100%)] bg-clip-text text-transparent";
-
 export default function AIAutomationPage() {
   return (
     <main className="ai-page relative isolate overflow-hidden  pt-[78px] pb-[14px] max-[620px]:pt-[74px]">
@@ -231,38 +228,60 @@ export default function AIAutomationPage() {
         </section>
 
         <section
-          className="mt-[1.9rem] grid grid-cols-[.78fr_1.22fr] items-center gap-8 max-[900px]:grid-cols-2 max-[900px]:gap-5 max-[620px]:mt-[1.7rem] max-[620px]:grid-cols-1 max-[620px]:gap-4"
+          className="relative mt-14 grid grid-cols-[0.88fr_1.12fr] items-center gap-10 max-[900px]:grid-cols-1 max-[900px]:gap-8 max-[620px]:mt-10"
           id="solutions"
           aria-labelledby="ai-solutions-title"
         >
-          <div className="max-w-[390px] max-[620px]:max-w-none">
-            <Eyebrow>OUR AI SOLUTIONS</Eyebrow>
+          {/* Left Column: Typography & CTA */}
+          <div className="max-w-[440px] max-[900px]:max-w-none">
+            <Eyebrow className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
+              OUR AI SOLUTIONS
+            </Eyebrow>
+
             <h2
-              className="mt-[.3rem] mb-[.8rem] max-w-[25rem] text-[clamp(1.8rem,3.2vw,2.65rem)] leading-[1.05] font-bold tracking-[-.04em] text-[#eff3fc] max-[620px]:text-[2rem]"
+              className="mt-2.5 mb-4 text-[clamp(1.9rem,3.3vw,2.75rem)] leading-[1.12] font-bold tracking-[-0.035em] text-[#f1f4fc] max-[620px]:text-[1.85rem]"
               id="ai-solutions-title"
             >
               From Intelligent
-              <br className="max-[620px]:hidden" /> Automation to
-              <br className="max-[620px]:hidden" />{" "}
-              <span className={gradientText}>Generative AI</span>
+              <br className="max-[900px]:hidden" /> Automation to{" "}
+              <br className="max-[900px]:hidden" />
+              <span className="bg-gradient-to-r from-[#00d2ff] via-[#3b82f6] to-[#9333ea] bg-clip-text text-transparent">
+                Generative AI
+              </span>
             </h2>
-            <p className="mb-[.8rem] max-w-[370px] text-[.78rem] leading-[1.55] text-[#c3d1e3] max-[620px]:max-w-[34rem]">
+
+            <p className="mb-6 max-w-[410px] text-[0.9rem] leading-[1.65] text-[#b5c4d8] max-[900px]:max-w-[560px] max-[620px]:text-[0.85rem]">
               We build custom AI solutions and automation workflows that help
               you work smarter, not harder. From AI-powered applications to
-              intelligent business processes, we've got you covered.
+              intelligent business processes, we&apos;ve got you covered.
             </p>
+
             <a
-              className="ai-page__button inline-flex min-h-[38px] items-center justify-center gap-2 rounded-full border-0 px-[1.05rem] py-[.55rem] text-[.72rem] font-bold text-[#06111f] bg-[linear-gradient(105deg,#00d9ef,#287cff_72%,#8250ff)] no-underline transition-[transform,filter] duration-[180ms] hover:-translate-y-0.5 hover:brightness-[1.12]"
+              className="group inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(105deg,#00d9ef,#287cff_65%,#8250ff)] px-6 py-2.5 text-[0.84rem] font-semibold tracking-[0.01em] text-[#050b16] no-underline shadow-[0_6px_24px_rgba(0,210,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(40,124,255,0.45)] hover:brightness-110"
               href="#services"
             >
-              Explore Our Solutions <ArrowRight size={16} />
+              <span>Explore Our Solutions</span>
+              <ArrowRight
+                size={17}
+                strokeWidth={2.4}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
             </a>
           </div>
-          <img
-            className="ai-page__solution-image block h-[clamp(220px,24vw,280px)] w-full rounded-[17px] border border-[rgba(29,116,255,0.35)] object-cover max-[620px]:h-auto max-[620px]:aspect-[1.75]"
-            src={aiIllustration}
-            alt="Glowing artificial intelligence brain above a digital processor"
-          />
+
+          {/* Right Column: Image with Ambient Glow & Frame */}
+          <div className="group relative">
+            {/* Subtle ambient backlight behind the image */}
+            <div className="pointer-events-none absolute -inset-1 rounded-[22px] bg-gradient-to-tr from-[#00d2ff]/25 via-[#287cff]/15 to-[#9333ea]/25 opacity-75 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
+
+            <div className="relative overflow-hidden rounded-[20px] border border-[#00c8ff]/25 p-[1px] shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
+              <img
+                className="block h-[clamp(250px,26vw,330px)] w-full rounded-[14px] object-cover transition-transform duration-500 group-hover:scale-[1.02] max-[900px]:h-[300px] max-[620px]:h-auto max-[620px]:aspect-[16/10]"
+                src={aiIllustration}
+                alt="Glowing artificial intelligence brain above a digital processor"
+              />
+            </div>
+          </div>
         </section>
 
         <section
