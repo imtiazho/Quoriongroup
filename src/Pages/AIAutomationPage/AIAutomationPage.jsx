@@ -419,41 +419,74 @@ export default function AIAutomationPage() {
         </section>
 
         <section
-          className="mt-[1.65rem] max-[620px]:mt-[1.6rem]"
+          className="relative mt-16 max-[620px]:mt-12"
           aria-labelledby="ai-process-title"
         >
-          <Eyebrow>OUR PROCESS</Eyebrow>
-          <h2
-            className="mt-[.1rem] mb-[.6rem] text-[1.3rem] leading-[1.25] font-bold tracking-[-.035em] text-[#edf2fc] max-[620px]:text-[1.35rem]"
-            id="ai-process-title"
-          >
-            A Seamless Journey from Idea to Impact
-          </h2>
-          <div className="grid grid-cols-4 gap-8 max-[900px]:gap-[1.55rem] max-[620px]:grid-cols-1 max-[620px]:gap-[.55rem]">
-            {steps.map(({ number, title, detail, Icon }, index) => (
+          {/* Section Header */}
+          <header className="mb-7">
+            <div className="mb-2 flex items-center gap-2.5">
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
+                OUR PROCESS
+              </span>
+            </div>
+
+            <h2
+              className="m-0 text-[clamp(1.5rem,2.5vw,2.1rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.4rem]"
+              id="ai-process-title"
+            >
+              A Seamless Journey from Idea to Impact
+            </h2>
+          </header>
+
+          {/* 4-Step Grid with Cyan Connectors */}
+          <div className="grid grid-cols-4 gap-8 max-[960px]:grid-cols-2 max-[960px]:gap-6 max-[620px]:grid-cols-1 max-[620px]:gap-4">
+            {steps.map(({ number, title, detail, Icon, iconStyle }, index) => (
               <div className="relative min-w-0" key={number}>
-                <article className="ai-page__step relative min-h-[97px] rounded-[14px] border border-[rgba(0,200,255,0.12)] pt-[.7rem] pr-[.7rem] pb-[.55rem] pl-[3.9rem] max-[900px]:pl-[3.1rem] max-[620px]:min-h-[84px] max-[620px]:pt-[.6rem] max-[620px]:pr-[.7rem] max-[620px]:pb-[.55rem] max-[620px]:pl-[4.1rem]">
-                  <span className="absolute top-[.6rem] left-[.65rem] grid h-[34px] w-[34px] place-items-center rounded-full bg-[rgba(0,200,255,0.12)] text-[.79rem] font-bold text-[var(--color-accent-cyan)] max-[900px]:left-[.45rem] max-[620px]:top-[.65rem] max-[620px]:left-[.7rem] max-[620px]:h-9 max-[620px]:w-9">
+                <article className="group relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]">
+                  {/* Subtle right-side cyan ambient glow */}
+                  <div className="pointer-events-none absolute -right-8 -bottom-8 h-24 w-24 rounded-full bg-[#00c8ff]/12 blur-2xl" />
+
+                  {/* Left Circular Step Number */}
+                  <span className="relative z-10 grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full border border-[#00c8ff]/20 bg-[#0b2742]/85 text-[0.82rem] font-semibold text-[#00d2ff] shadow-[inset_0_0_10px_rgba(0,200,255,0.14)]">
                     {number}
                   </span>
-                  <Icon
-                    className="ai-page__step-icon text-[#11b8ff] max-[620px]:h-[26px] max-[620px]:w-[26px]"
-                    size={29}
-                    fill={index === 0 || index === 2 ? "currentColor" : "none"}
-                  />
-                  <h3 className="mt-[.15rem] mb-[.08rem] text-[.67rem] leading-[1.3] font-bold text-[#eff4fd] max-[620px]:text-[.75rem]">
-                    {title}
-                  </h3>
-                  <p className="m-0 text-[.58rem] leading-[1.35] text-[#bdcce0] max-[620px]:text-[.65rem]">
-                    {detail}
-                  </p>
+
+                  {/* Right Content Block */}
+                  <div className="relative z-10 min-w-0 flex-1 pt-0.5">
+                    {/* Step Icon */}
+                    <div className="mb-2.5 flex items-center">
+                      {iconStyle === "cyan-badge" ? (
+                        <span className="grid h-[30px] w-[30px] place-items-center rounded-full bg-gradient-to-br from-[#00e5ff] via-[#00c8ff] to-[#0284c7] text-[#05101f] shadow-[0_0_16px_rgba(0,200,255,0.4)]">
+                          <Icon size={18} strokeWidth={2.6} />
+                        </span>
+                      ) : (
+                        <Icon
+                          size={28}
+                          strokeWidth={2.2}
+                          className={`text-[#00c8ff] ${
+                            iconStyle === "cyan-solid" ? "fill-[#00c8ff]" : ""
+                          }`}
+                        />
+                      )}
+                    </div>
+
+                    {/* Title & Detail */}
+                    <h3 className="mt-0 mb-1 text-[0.9rem] font-semibold leading-[1.3] text-[#f2f5fc]">
+                      {title}
+                    </h3>
+                    <p className="m-0 text-[0.74rem] leading-[1.45] text-[#9fb1c8]">
+                      {detail}
+                    </p>
+                  </div>
                 </article>
+
+                {/* Cyan Connector Arrow Between Cards */}
                 {index < steps.length - 1 && (
                   <ArrowRight
                     aria-hidden="true"
-                    className="ai-page__step-arrow text-[#8c35ff] absolute top-1/2 right-[-1.65rem] -translate-y-1/2 max-[900px]:right-[-1.35rem] max-[620px]:hidden"
-                    size={25}
-                    strokeWidth={3}
+                    className="pointer-events-none absolute top-1/2 -right-6 z-20 -translate-y-1/2 text-[#00c8ff] drop-shadow-[0_0_6px_rgba(0,200,255,0.35)] max-[960px]:hidden"
+                    size={20}
+                    strokeWidth={2.5}
                   />
                 )}
               </div>
@@ -462,25 +495,53 @@ export default function AIAutomationPage() {
         </section>
 
         <section
-          className="ai-page__cta mt-[1.2rem] flex min-h-[76px] items-center gap-4 rounded-xl border border-[rgba(0,200,255,0.18)] px-5 py-[.8rem] max-[620px]:mt-4 max-[620px]:flex-wrap max-[620px]:items-start max-[620px]:gap-x-3 max-[620px]:gap-y-[.6rem] max-[620px]:p-[.9rem]"
+          className="group relative mt-14 flex min-h-[126px] items-center justify-between gap-6 overflow-hidden rounded-[18px] bg-[linear-gradient(95deg,#2e0d82_0%,#4b16b8_30%,#232185_54%,#0a5bc0_78%,#00b8f4_100%)] px-7 py-12 shadow-[0_14px_38px_rgba(0,0,0,0.45)] max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:items-start max-[768px]:gap-4 max-[620px]:mt-10 max-[620px]:px-4 max-[620px]:py-4 mb-[15px] md:mb-[50px]"
           aria-labelledby="ai-cta-title"
         >
-          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[rgba(255,255,255,0.12)] text-white">
-            <Sparkles size={22} fill="currentColor" />
-          </span>
-          <div className="flex-1 max-[620px]:basis-[calc(100%_-_3.5rem)]">
-            <h2 className="m-0 text-[1.08rem] leading-[1.25] font-bold text-white max-[620px]:text-base">
-              Ready to Automate &amp; Innovate?
-            </h2>
-            <p className="mt-[.12rem] mb-0 text-[.76rem] text-white max-[620px]:text-[.7rem]">
-              Let's build intelligent solutions together.
-            </p>
+          {/* Abstract Wave & Glow Backdrop (No Left Edge Border) */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            {/* Center-right sculpted wave / dome shape */}
+            <div className="absolute right-[16%] -bottom-16 h-48 w-72 rounded-full bg-[#04132e]/75 blur-xl max-[768px]:hidden" />
+            <div className="absolute right-[19%] -top-12 h-40 w-56 rounded-[100%] bg-gradient-to-b from-[#38bdf8]/30 via-[#1d4ed8]/20 to-transparent blur-md max-[768px]:hidden" />
+
+            {/* Far-right cyan highlight */}
+            <div className="absolute -right-10 top-0 h-full w-56 bg-gradient-to-l from-[#22d3ee]/25 to-transparent" />
           </div>
+
+          {/* Left Icon + Text */}
+          <div className="relative z-10 flex min-w-0 items-center gap-4 max-[620px]:gap-3">
+            <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm max-[620px]:h-[36px] max-[620px]:w-[36px]">
+              <Sparkles
+                size={21}
+                strokeWidth={2.2}
+                className="fill-white text-white max-[620px]:h-[17px] max-[620px]:w-[17px]"
+              />
+            </span>
+
+            <div className="min-w-0">
+              <h2
+                id="ai-cta-title"
+                className="m-0 text-[clamp(1.15rem,1.9vw,1.5rem)] font-bold leading-[1.25] tracking-[-0.02em] text-white max-[620px]:text-[1rem]"
+              >
+                Ready to Automate &amp; Innovate?
+              </h2>
+              <p className="mt-1 mb-0 text-[0.86rem] leading-[1.45] text-white/85 max-[620px]:text-[0.74rem]">
+                Let&apos;s build intelligent solutions together.
+              </p>
+            </div>
+          </div>
+
+          {/* Right White Pill CTA Button */}
           <Link
-            className="ai-page__button inline-flex min-h-[38px] shrink-0 items-center justify-center gap-2 rounded-full border-0 bg-white px-[1.05rem] py-[.55rem] text-[.72rem] font-bold text-[#071324] no-underline transition-[transform,filter] duration-[180ms] hover:-translate-y-0.5 hover:brightness-[1.12] max-[620px]:ml-[2.8rem] max-[380px]:ml-0"
             to="/contact"
+            className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[0.82rem] font-semibold text-[#071324] no-underline shadow-[0_6px_20px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f4f8ff] hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)] max-[768px]:w-full max-[620px]:min-h-[38px] max-[620px]:px-4 max-[620px]:text-[0.76rem]"
           >
-            Get a Consultation <ArrowRight size={16} />
+            <span>Get a Consultation</span>
+            <ArrowRight
+              size={16}
+              strokeWidth={2.3}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
           </Link>
         </section>
       </div>
