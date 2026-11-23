@@ -1,0 +1,386 @@
+
+/* ==========================================
+   QUORION ABOUT SECTION
+   Premium Dark Technology Design
+========================================== */
+
+.quorion-about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+/* Main Layout */
+.quorion-about__inner {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+     gap: 0px;
+
+  width: min(calc(100% - 80px), 1280px);
+  min-height: 480px;
+
+  margin-inline: auto;
+  padding-block: 64px;
+}
+
+/* Shared Soft Glow Behind Content & Image */
+
+.quorion-about__inner::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  width: 94%;
+  height: 82%;
+  max-height: 440px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgb(0 155 185 / 32%) 0%,
+    rgb(0 125 165 / 23%) 32%,
+    rgb(0 95 145 / 12%) 58%,
+    transparent 76%
+  );
+
+  filter: blur(46px);
+  pointer-events: none;
+}
+
+
+/* Content */
+.quorion-about__content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+}
+
+/* Eyebrow */
+.quorion-about__eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  min-width: 108px;
+  min-height: 30px;
+
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0 15px;
+
+  border: 1px solid rgb(0 190 255 / 30%);
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    rgb(0 145 220 / 18%),
+    rgb(0 65 130 / 24%)
+  );
+
+  color: #25d5ff;
+
+  font-family: var(--font-family-sans);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1;
+
+  text-transform: uppercase;
+
+  box-shadow:
+    0 0 16px rgb(0 174 255 / 7%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+
+/* Heading */
+.quorion-about__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+
+  margin: 20px 0 0;
+
+  color: #e4f1ff;
+
+  font-family: var(--font-family-display);
+  font-size: clamp(42px, 4.1vw, 58px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.quorion-about__title > span {
+  display: block;
+}
+
+.quorion-about__title-accent {
+  width: fit-content;
+
+  margin-top: 3px;
+
+  background: linear-gradient(
+    100deg,
+    #00d5ff 0%,
+    #168bff 50%,
+    #a044ff 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Description */
+.quorion-about__description {
+  display: block;
+
+  width: 100%;
+  max-width: 490px;
+
+  margin: 22px 0 0;
+
+  color: #a9bad0;
+
+  font-family: var(--font-family-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.05px;
+}
+
+/* CTA */
+.quorion-about__link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 46px;
+
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 26px;
+  padding: 0 21px;
+
+  border: 1px solid rgb(0 195 255 / 65%);
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    rgb(0 115 180 / 18%),
+    rgb(0 63 120 / 22%)
+  );
+
+  color: #25d5ff;
+
+  font-family: var(--font-family-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow:
+    0 0 18px rgb(0 174 255 / 8%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.quorion-about__link:hover {
+  transform: translateY(-2px);
+
+  border-color: #25d5ff;
+  background-color: rgb(0 174 255 / 12%);
+
+  box-shadow: 0 7px 22px rgb(0 145 255 / 16%);
+}
+
+.quorion-about__link svg {
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.quorion-about__link:hover svg {
+  transform: translateX(4px);
+}
+
+.quorion-about__link:focus-visible {
+  outline: 2px solid #25d5ff;
+  outline-offset: 4px;
+}
+
+/* Image */
+.quorion-about__visual {
+  position: relative;
+  z-index: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* Ambient image glow */
+
+
+.quorion-about__image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 25%));
+
+  transition: transform 300ms ease;
+}
+
+.quorion-about__visual:hover .quorion-about__image {
+  transform: translateY(-3px);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .quorion-about__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+
+    width: calc(100% - 64px);
+    min-height: 0;
+
+    padding-block: 52px;
+  }
+
+  .quorion-about__visual {
+    grid-row: 1;
+  }
+
+  .quorion-about__content {
+    grid-row: 2;
+  }
+
+  .quorion-about__title {
+    font-size: 44px;
+    letter-spacing: -1.2px;
+  }
+
+  .quorion-about__image {
+    max-height: 420px;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .quorion-about__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+
+    width: calc(100% - 40px);
+    min-height: 0;
+
+    padding-block: 32px 40px;
+  }
+
+  .quorion-about__inner::before {
+    width: 110%;
+    height: 70%;
+
+    top: 45%;
+
+    background: radial-gradient(
+      ellipse at center,
+      rgb(0 125 155 / 18%) 0%,
+      rgb(0 95 140 / 10%) 42%,
+      transparent 75%
+    );
+
+    filter: blur(35px);
+  }
+
+  .quorion-about__visual {
+    grid-row: 1;
+  }
+
+  .quorion-about__content {
+    grid-row: 2;
+  }
+
+  .quorion-about__eyebrow {
+    min-height: 27px;
+    font-size: 10px;
+  }
+
+  .quorion-about__title {
+    margin-top: 15px;
+
+    font-size: clamp(34px, 8vw, 42px);
+    letter-spacing: -0.9px;
+    line-height: 1.12;
+  }
+
+  .quorion-about__description {
+    margin-top: 15px;
+
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .quorion-about__link {
+    min-height: 42px;
+    margin-top: 20px;
+    font-size: 13px;
+  }
+
+  .quorion-about__image {
+    max-height: none;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 374px) {
+  .quorion-about__title {
+    font-size: 32px;
+    letter-spacing: -0.7px;
+  }
+
+  .quorion-about__description {
+    font-size: 13px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .quorion-about__link,
+  .quorion-about__link svg,
+  .quorion-about__image {
+    transition: none;
+  }
+}

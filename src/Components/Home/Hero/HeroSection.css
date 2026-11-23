@@ -1,0 +1,528 @@
+.quorion-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: min(100svh, 900px);
+  min-height: 536px;
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+  background-image: url("../../../assets/images/hero.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  color: var(--color-text-primary);
+}
+
+.quorion-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  width: min(calc(100% - 80px), 1280px);
+  height: 100%;
+  margin-inline: auto;
+}
+
+.quorion-hero__content {
+  width: 45%;
+  max-width: 520px;
+  padding-block-start: 96px;
+}
+
+
+.quorion-hero__badge {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+
+  border: 1px solid rgb(56 189 248 / 28%);
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    rgb(12 57 100 / 92%),
+    rgb(8 39 77 / 90%)
+  );
+
+  color: #b9edff;
+  font-family: var(--font-family-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+
+  box-shadow:
+    0 3px 14px rgb(0 0 0 / 15%),
+    inset 0 1px 0 rgb(255 255 255 / 7%);
+
+  backdrop-filter: blur(10px);
+}
+
+.quorion-hero__badge-light {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+
+  background: #22d3ee;
+  box-shadow: 0 0 8px 2px rgb(34 211 238 / 45%);
+}
+
+
+.quorion-hero__heading {
+  margin: 12px 0 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 85px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 87px;
+}
+
+.quorion-hero__heading-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.quorion-hero__gradient-text {
+  width: fit-content;
+  background: linear-gradient(100deg, #00d9f2 0%, #1a83ff 55%, #a52eff 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quorion-hero__description {
+  margin: 14px 0 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-family-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+
+.quorion-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-start: 20px;
+}
+
+.quorion-hero__button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 17px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: var(--font-family-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.quorion-hero__button:hover {
+  transform: translateY(-1px);
+}
+
+.quorion-hero__button--primary {
+  background: var(--color-accent-cyan);
+  box-shadow: 0 0 18px rgb(0 200 255 / 20%);
+  color: var(--color-text-button);
+}
+
+.quorion-hero__button--primary:hover {
+  background: #29d8f8;
+  box-shadow: 0 0 24px rgb(0 200 255 / 31%);
+}
+
+.quorion-hero__button--secondary {
+  border-color: rgb(26 107 255 / 39%);
+  background: rgb(3 11 24 / 24%);
+  color: var(--color-text-primary);
+}
+
+.quorion-hero__button--secondary:hover {
+  border-color: rgb(0 200 255 / 48%);
+  background: rgb(0 200 255 / 7%);
+}
+
+.quorion-hero__play-icon {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(0 200 255 / 55%);
+  border-radius: 50%;
+  color: var(--color-accent-cyan);
+}
+
+.quorion-hero__stats {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 50%;
+  inset-block-end: 24px;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  width: min(calc(100% - 80px), 1280px);
+  min-height: 112px;
+
+  margin: 0;
+  padding: 18px 16px;
+
+  transform: translateX(-50%);
+
+  border: 1px solid rgb(0 174 255 / 24%);
+  border-radius: 22px;
+
+  background: linear-gradient(
+    110deg,
+    rgb(5 29 57 / 97%),
+    rgb(5 22 48 / 96%),
+    rgb(8 24 61 / 97%)
+  );
+
+  box-shadow:
+    0 12px 35px rgb(0 0 0 / 24%),
+    0 0 25px rgb(0 132 255 / 7%),
+    inset 0 1px 0 rgb(255 255 255 / 5%);
+
+  list-style: none;
+
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+/* Individual Stat */
+.quorion-hero__stat {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  min-width: 0;
+  padding: 8px 14px;
+}
+
+/* Vertical Divider */
+.quorion-hero__stat:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+
+  width: 1px;
+  height: 60%;
+
+  transform: translateY(-50%);
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(0 174 255 / 30%),
+    transparent
+  );
+}
+
+/* Icon Circle */
+.quorion-hero__stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+
+  border-radius: 50%;
+
+  color: #00d5ff;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgb(0 153 224 / 35%),
+    rgb(0 75 135 / 28%) 65%,
+    rgb(0 47 91 / 45%)
+  );
+
+  border: 1px solid rgb(0 190 255 / 25%);
+
+  box-shadow:
+    inset 0 0 16px rgb(0 174 255 / 12%),
+    0 0 18px rgb(0 140 255 / 8%);
+}
+
+.quorion-hero__stat-icon svg {
+  width: 29px;
+  height: 29px;
+  stroke-width: 2;
+}
+
+/* Text Wrapper */
+.quorion-hero__stat-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+/* Main Number */
+.quorion-hero__stat-value {
+  color: #e4f3ff;
+
+  font-family: var(--font-family-sans);
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.7px;
+
+  white-space: nowrap;
+}
+
+/* Description */
+.quorion-hero__stat-label {
+  color: #94a9c2;
+
+  font-family: var(--font-family-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  white-space: nowrap;
+}
+
+@media (min-width: 1200px) {
+  .quorion-hero__content {
+    padding-block-start: 120px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1199px) {
+  .quorion-hero__inner,
+  .quorion-hero__stats {
+     width: min(calc(100% - 64px), 1280px);
+    padding: 16px 8px;
+  }
+
+  .quorion-hero__content {
+    width: 48%;
+    padding-block-start: 96px;
+  }
+
+  .quorion-hero__heading {
+    font-size: 70px;
+    line-height: 77px;
+  }
+
+  .quorion-hero__description {
+    max-width: 340px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .quorion-hero__stat {
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .quorion-hero__stat-icon {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+  }
+
+  .quorion-hero__stat-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .quorion-hero__stat-value {
+    font-size: 21px;
+  }
+
+  .quorion-hero__stat-label {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 767px) {
+  .quorion-hero {
+    display: flex;
+    height: auto;
+    min-height: 80svh;
+    flex-direction: column;
+    padding-block-start: 76px;
+  }
+
+  .quorion-hero__inner {
+    width: calc(100% - 40px);
+    height: auto;
+    flex: 0 0 auto;
+  }
+
+  .quorion-hero__content {
+    width: 100%;
+    max-width: 520px;
+    padding-block-start: 18px;
+    margin-bottom: 40px;
+  }
+
+  .quorion-hero__heading {
+    margin-block-start: 12px;
+    font-size: 37px;
+    line-height: 42px;
+  }
+
+  .quorion-hero__description {
+    max-width: 500px;
+    margin-block-start: 12px;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 400;
+  }
+
+  .quorion-hero__actions {
+    flex-wrap: wrap;
+    margin-block-start: 16px;
+  }
+
+  .quorion-hero__stats {
+    position: relative;
+
+    inset-block: auto;
+    inset-inline: auto;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    width: calc(100% - 40px);
+    min-height: 148px;
+
+    flex: 0 0 auto;
+    margin: 24px auto 20px;
+    padding: 10px;
+
+    transform: none;
+    border-radius: 18px;
+  }
+
+  .quorion-hero__stat {
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 12px 8px;
+  }
+
+  .quorion-hero__stat:nth-child(2)::after {
+    display: none;
+  }
+
+  .quorion-hero__stat:nth-child(1)::before,
+  .quorion-hero__stat:nth-child(2)::before {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    inset-inline: 10px;
+
+    height: 1px;
+    background: rgb(0 174 255 / 15%);
+  }
+
+  .quorion-hero__stat-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .quorion-hero__stat-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .quorion-hero__stat-value {
+    font-size: 19px;
+  }
+
+  .quorion-hero__stat-label {
+    font-size: 10px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 479px) {
+  .quorion-hero__inner {
+    width: calc(100% - 40px);
+  }
+
+  .quorion-hero__content {
+    padding-block-start: 14px;
+  }
+
+  .quorion-hero__heading {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.8px;
+  }
+
+  .quorion-hero__heading-line {
+    white-space: nowrap;
+  }
+
+  .quorion-hero__actions {
+    gap: 10px;
+  }
+
+  .quorion-hero__button {
+    min-height: 40px;
+    gap: 7px;
+    padding-inline: 12px;
+    font-size: 10px;
+  }
+
+  .quorion-hero__stat {
+    gap: 7px;
+    padding-inline: 5px;
+  }
+
+  .quorion-hero__stat-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .quorion-hero__stat-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .quorion-hero__stat-value {
+    font-size: 17px;
+  }
+
+  .quorion-hero__stat-label {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quorion-hero__button {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,72 @@
+/* Complex radial light, gradient card surfaces, icon glows, and the decorative CTA image remain custom CSS. */
+.digital-page {
+  background:
+    radial-gradient(ellipse at 100% 28%, rgb(71 22 157 / 12%), transparent 28rem),
+    radial-gradient(ellipse at -5% 20%, rgb(0 119 190 / 9%), transparent 27rem),
+    var(--color-bg-primary);
+}
+.digital-page::before,
+.digital-page::after {
+  position: absolute;
+  z-index: 0;
+  width: 32rem;
+  height: 40rem;
+  pointer-events: none;
+  content: "";
+  filter: blur(70px);
+  opacity: 0.1;
+}
+.digital-page::before { top: 18rem; left: -34rem; background: #00aaff; }
+.digital-page::after { top: 55rem; right: -34rem; background: #792cff; }
+.digital-page__eyebrow::before,
+.digital-page__eyebrow::after {
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(0 200 255 / 52%));
+  content: "";
+}
+.digital-page__eyebrow::after { transform: rotate(180deg); }
+.digital-page__benefits {
+  background: linear-gradient(105deg, rgb(0 200 255 / 9%), rgb(6 15 32 / 88%) 40%, rgb(30 31 83 / 35%));
+}
+.digital-page__benefit-icon {
+  background: radial-gradient(circle, rgb(0 200 255 / 20%), rgb(0 200 255 / 3%) 70%);
+  filter: drop-shadow(0 0 8px rgb(0 200 255 / 20%));
+}
+.digital-page__service-card {
+  background: linear-gradient(110deg, rgb(0 200 255 / 6%), rgb(8 19 39 / 90%) 65%, rgb(26 32 79 / 26%));
+}
+.digital-page__service-icon {
+  background: radial-gradient(circle at 45% 40%, rgb(0 200 255 / 21%), rgb(0 100 200 / 6%) 72%);
+  filter: drop-shadow(0 0 8px rgb(0 200 255 / 20%));
+}
+.digital-page__partner-image { box-shadow: 0 0 24px rgb(0 200 255 / 8%); }
+.digital-page__step {
+  background: linear-gradient(110deg, rgb(0 200 255 / 6%), rgb(8 19 39 / 87%) 62%, rgb(27 34 81 / 28%));
+}
+.digital-page__step-icon { color: #04c8ff; filter: drop-shadow(0 0 6px rgb(0 200 255 / 22%)); }
+.digital-page__stats {
+  background: linear-gradient(100deg, rgb(0 200 255 / 10%), rgb(6 15 32 / 90%) 44%, rgb(70 27 121 / 26%));
+}
+.digital-page__stat-icon {
+  background: radial-gradient(circle, rgb(0 200 255 / 18%), rgb(0 200 255 / 3%) 70%);
+  filter: drop-shadow(0 0 7px rgb(0 200 255 / 20%));
+}
+.digital-page__cta {
+  background: linear-gradient(105deg, #790ee0 0%, #3649e7 54%, #00c5e5 100%);
+  box-shadow: 0 8px 30px rgb(0 89 255 / 14%);
+}
+.digital-page__cta::before {
+  position: absolute;
+  inset: 0 12% 0 43%;
+  background-image: var(--digital-cta-wave);
+  background-position: center 61%;
+  background-size: cover;
+  content: "";
+  opacity: 0.75;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+@media (max-width: 620px) {
+  .digital-page__cta::before { inset: 0 0 0 36%; }
+}

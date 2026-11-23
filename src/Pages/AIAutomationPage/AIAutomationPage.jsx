@@ -1,0 +1,424 @@
+import {
+  ArrowRight,
+  BarChart3,
+  Bot,
+  CheckCircle2,
+  Clock3,
+  Code2,
+  Cpu,
+  GraduationCap,
+  HeartPulse,
+  Home,
+  Landmark,
+  MessageCircle,
+  Rocket,
+  Settings,
+  ShoppingCart,
+  Sparkles,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
+import { Link } from "react-router";
+import aiIllustration from "../../assets/images/outAISol.png";
+import healthcareImage from "../../assets/images/health-care.jpg";
+import financeImage from "../../assets/images/finance.jpg";
+import ecommerceImage from "../../assets/images/e-com.jpg";
+import educationImage from "../../assets/images/edu.jpg";
+import "./AIAutomationPage.css";
+
+const benefits = [
+  {
+    title: "Boost Productivity",
+    detail: "Automate the repetitive tasks",
+    Icon: Zap,
+  },
+  {
+    title: "Make Smarter Decisions",
+    detail: "with AI-driven insights",
+    Icon: TrendingUp,
+  },
+  {
+    title: "Save Time & Resources",
+    detail: "with intelligent automation",
+    Icon: Clock3,
+  },
+  {
+    title: "Scale Effortlessly",
+    detail: "as your business grows",
+    Icon: BarChart3,
+  },
+];
+const services = [
+  {
+    title: "Custom AI Solutions",
+    detail: "Tailored AI models and solutions for your unique business needs.",
+    Icon: Cpu,
+  },
+  {
+    title: "Workflow Automations",
+    detail: "Automate processes and eliminate manual work.",
+    Icon: Settings,
+  },
+  {
+    title: "AI-Powered Products",
+    detail: "Build intelligent products with cutting-edge AI technology.",
+    Icon: Bot,
+  },
+  {
+    title: "Data Intelligence",
+    detail: "Turn your data into actionable insights with AI.",
+    Icon: BarChart3,
+  },
+];
+const industries = [
+  {
+    title: "Healthcare",
+    detail: "Smarter patient care",
+    Icon: HeartPulse,
+    image: healthcareImage,
+  },
+  {
+    title: "Finance",
+    detail: "Better risk management",
+    Icon: Landmark,
+    image: financeImage,
+  },
+  {
+    title: "E-commerce",
+    detail: "Personalized experiences",
+    Icon: ShoppingCart,
+    image: ecommerceImage,
+  },
+  {
+    title: "Education",
+    detail: "Adaptive learning systems",
+    Icon: GraduationCap,
+    image: educationImage,
+  },
+];
+const steps = [
+  {
+    number: "01",
+    title: "Consult & Plan",
+    detail: "Share your goals, and we'll plan the best strategy.",
+    Icon: MessageCircle,
+  },
+  {
+    number: "02",
+    title: "Develop & Integrate",
+    detail: "We build and integrate powerful AI solutions.",
+    Icon: Code2,
+  },
+  {
+    number: "03",
+    title: "Test & Optimize",
+    detail: "Ensure performance, security and accuracy.",
+    Icon: Rocket,
+  },
+  {
+    number: "04",
+    title: "Launch & Grow",
+    detail: "Scale your solution with ongoing support.",
+    Icon: CheckCircle2,
+  },
+];
+
+function Eyebrow({ children, lined = false, className = "" }) {
+  return (
+    <div
+      className={`flex items-center gap-[.75rem] text-[.72rem] leading-[1.3] font-bold tracking-[.15em] text-[var(--color-accent-cyan)] ${lined ? "ai-page__eyebrow--lined mb-[.55rem] w-full justify-center" : "mb-[.45rem] w-max"} ${className}`}
+    >
+      <span>{children}</span>
+    </div>
+  );
+}
+
+const gradientText =
+  "bg-[linear-gradient(100deg,#00d9f9_0%,#2586ff_56%,#a027ff_100%)] bg-clip-text text-transparent";
+
+export default function AIAutomationPage() {
+  return (
+    <main className="ai-page relative isolate overflow-hidden  pt-[78px] pb-[14px] max-[620px]:pt-[74px]">
+      <div className="relative z-[1] mx-auto w-[min(calc(100%_-_7rem),1160px)] max-[900px]:w-[min(calc(100%_-_3rem),760px)] max-[620px]:w-[calc(100%_-_2rem)] max-[380px]:w-[calc(100%_-_1.5rem)]">
+        <nav
+          className="flex w-max max-w-full items-center gap-[.65rem] rounded-full border border-[rgba(0,200,255,0.08)] bg-[linear-gradient(100deg,rgba(0,200,255,0.08),rgba(26,107,255,0.05))] px-[.9rem] py-[.38rem] text-[.73rem] text-[#bdd5ec]"
+          aria-label="Breadcrumb"
+        >
+          <Link
+            className="flex text-[var(--color-accent-cyan)]"
+            to="/"
+            aria-label="Home"
+          >
+            <Home size={14} fill="currentColor" />
+          </Link>
+          <span>Services</span>
+          <span aria-hidden="true">›</span>
+          <span className="text-[var(--color-accent-cyan)]" aria-current="page">
+            AI &amp; Automation
+          </span>
+        </nav>
+
+        <section
+          className="relative overflow-hidden px-4 py-14 text-center"
+          aria-labelledby="ai-hero-title"
+        >
+          <div className="relative mx-auto max-w-[1060px]">
+            {/* Eyebrow with side lines */}
+            <div className="mb-3 flex items-center justify-center gap-3">
+              <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#00c8ff] uppercase">
+                AI &amp; AUTOMATION
+              </span>
+              <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#00c8ff]/50" />
+            </div>
+
+            {/* Hero Title */}
+            <h1
+              className="m-0 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.18] font-bold tracking-[-.035em] text-[#f1f4fc] max-[620px]:text-[clamp(1.75rem,8vw,2.25rem)]"
+              id="ai-hero-title"
+            >
+              Smarter Solutions.{" "}
+              <span className="bg-gradient-to-r from-[#00d2ff] via-[#3b82f6] to-[#9333ea] bg-clip-text text-transparent">
+                Greater Possibilities.
+              </span>
+            </h1>
+
+            {/* Subtitle */}
+            <p className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]">
+              Leverage the power of Artificial Intelligence and automation to
+              streamline operations,
+              <br className="max-[620px]:hidden" /> boost productivity, and
+              unlock new possibilities for your business.
+            </p>
+
+            {/* Benefits Container */}
+            <div className="grid min-h-[84px] grid-cols-4 rounded-[16px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.12] via-[#0c1428]/85 to-[#0c1428]/90 px-2 py-4 text-left shadow-[0_12px_36px_rgba(0,0,0,0.4)] backdrop-blur-md max-[900px]:grid-cols-2 max-[900px]:gap-y-4 max-[620px]:grid-cols-1">
+              {benefits.map(({ title, detail, Icon }, index) => (
+                <div
+                  key={title}
+                  className={`flex min-w-0 items-center gap-3.5 px-5 max-[900px]:px-4 ${
+                    index < 3
+                      ? "border-r border-[#00c8ff]/15 max-[900px]:border-r-0"
+                      : ""
+                  } ${
+                    index % 2 === 0
+                      ? "max-[900px]:border-r max-[900px]:border-[#00c8ff]/15 max-[620px]:border-r-0"
+                      : ""
+                  }`}
+                >
+                  {/* Icon Circle */}
+                  <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full border border-[#00c8ff]/20 bg-[#00c8ff]/[0.08] text-[#00d2ff] shadow-[inset_0_0_12px_rgba(0,200,255,0.12)]">
+                    <Icon
+                      size={22}
+                      strokeWidth={2.3}
+                      className={index === 0 ? "fill-[#00d2ff]" : ""}
+                    />
+                  </span>
+
+                  {/* Text Content */}
+                  <div className="grid min-w-0 gap-0.5">
+                    <strong className="truncate text-[.86rem] font-semibold leading-[1.3] text-[#f1f4fc]">
+                      {title}
+                    </strong>
+                    <small className="truncate text-[.75rem] leading-[1.3] text-[#9fb0c7]">
+                      {detail}
+                    </small>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="mt-[1.9rem] grid grid-cols-[.78fr_1.22fr] items-center gap-8 max-[900px]:grid-cols-2 max-[900px]:gap-5 max-[620px]:mt-[1.7rem] max-[620px]:grid-cols-1 max-[620px]:gap-4"
+          id="solutions"
+          aria-labelledby="ai-solutions-title"
+        >
+          <div className="max-w-[390px] max-[620px]:max-w-none">
+            <Eyebrow>OUR AI SOLUTIONS</Eyebrow>
+            <h2
+              className="mt-[.3rem] mb-[.8rem] max-w-[25rem] text-[clamp(1.8rem,3.2vw,2.65rem)] leading-[1.05] font-bold tracking-[-.04em] text-[#eff3fc] max-[620px]:text-[2rem]"
+              id="ai-solutions-title"
+            >
+              From Intelligent
+              <br className="max-[620px]:hidden" /> Automation to
+              <br className="max-[620px]:hidden" />{" "}
+              <span className={gradientText}>Generative AI</span>
+            </h2>
+            <p className="mb-[.8rem] max-w-[370px] text-[.78rem] leading-[1.55] text-[#c3d1e3] max-[620px]:max-w-[34rem]">
+              We build custom AI solutions and automation workflows that help
+              you work smarter, not harder. From AI-powered applications to
+              intelligent business processes, we've got you covered.
+            </p>
+            <a
+              className="ai-page__button inline-flex min-h-[38px] items-center justify-center gap-2 rounded-full border-0 px-[1.05rem] py-[.55rem] text-[.72rem] font-bold text-[#06111f] bg-[linear-gradient(105deg,#00d9ef,#287cff_72%,#8250ff)] no-underline transition-[transform,filter] duration-[180ms] hover:-translate-y-0.5 hover:brightness-[1.12]"
+              href="#services"
+            >
+              Explore Our Solutions <ArrowRight size={16} />
+            </a>
+          </div>
+          <img
+            className="ai-page__solution-image block h-[clamp(220px,24vw,280px)] w-full rounded-[17px] border border-[rgba(29,116,255,0.35)] object-cover max-[620px]:h-auto max-[620px]:aspect-[1.75]"
+            src={aiIllustration}
+            alt="Glowing artificial intelligence brain above a digital processor"
+          />
+        </section>
+
+        <section
+          className="mt-[2.1rem] max-[620px]:mt-[1.75rem]"
+          id="services"
+          aria-labelledby="ai-services-title"
+        >
+          <header className="mb-[.8rem] text-center">
+            <Eyebrow lined>OUR SERVICES</Eyebrow>
+            <h2
+              className="m-0 text-[clamp(1.3rem,2.3vw,1.8rem)] leading-[1.25] font-bold tracking-[-.035em] text-[#edf2fc] max-[620px]:text-[1.35rem]"
+              id="ai-services-title"
+            >
+              Comprehensive AI &amp; Automation Services
+            </h2>
+            <p className="mt-[.2rem] mb-0 text-[.78rem] text-[#bdcce0]">
+              End-to-end solutions to help you innovate, automate, and grow.
+            </p>
+          </header>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-3 px-[.2rem] max-[620px]:grid-cols-1 max-[620px]:gap-[.65rem] max-[620px]:px-0">
+            {services.map(({ title, detail, Icon }) => (
+              <article
+                className="ai-page__service-card flex min-h-[81px] items-center gap-4 rounded-[15px] border border-[rgba(0,200,255,0.13)] px-[.95rem] py-[.55rem] max-[620px]:min-h-[76px] max-[620px]:gap-3 max-[620px]:px-[.7rem] max-[620px]:py-2"
+                key={title}
+              >
+                <span className="ai-page__service-icon grid h-[58px] w-[58px] shrink-0 place-items-center rounded-full border border-[rgba(0,200,255,0.15)] text-[var(--color-accent-cyan)]">
+                  <Icon
+                    className="max-[620px]:h-[31px] max-[620px]:w-[31px]"
+                    size={37}
+                    strokeWidth={2.15}
+                  />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <h3 className="mt-0 mb-[.12rem] text-[.82rem] font-bold text-[#eff4fd]">
+                    {title}
+                  </h3>
+                  <p className="m-0 max-w-[240px] text-[.68rem] leading-[1.42] text-[#bdcce0]">
+                    {detail}
+                  </p>
+                </span>
+                <span className="grid h-[33px] w-[33px] shrink-0 place-items-center rounded-full border border-[rgba(0,138,255,0.7)] text-[var(--color-accent-cyan)]">
+                  <ArrowRight size={21} />
+                </span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="mt-[1.8rem] max-[620px]:mt-[1.75rem]"
+          aria-labelledby="ai-industries-title"
+        >
+          <header className="mb-[.8rem] text-center">
+            <Eyebrow lined>INDUSTRY APPLICATIONS</Eyebrow>
+            <h2
+              className="m-0 text-[clamp(1.3rem,2.3vw,1.8rem)] leading-[1.25] font-bold tracking-[-.035em] text-[#edf2fc] max-[620px]:text-[1.35rem]"
+              id="ai-industries-title"
+            >
+              Powering Innovation Across Industries
+            </h2>
+          </header>
+          <div className="grid grid-cols-4 gap-[.8rem] max-[620px]:grid-cols-2 max-[620px]:gap-[.65rem] max-[380px]:grid-cols-1">
+            {industries.map(({ title, detail, Icon, image }) => (
+              <article
+                className="ai-page__industry-card relative flex min-h-[116px] items-end overflow-hidden rounded-[13px] border border-[rgba(0,200,255,0.09)] max-[900px]:min-h-[130px] max-[620px]:min-h-[125px] max-[380px]:min-h-[150px]"
+                key={title}
+                style={{ "--industry-image": `url(${image})` }}
+              >
+                <div className="flex items-center gap-[.55rem] px-[.65rem] py-[.55rem] max-[620px]:gap-[.4rem] max-[620px]:p-[.45rem]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[9px] bg-[linear-gradient(140deg,#00d9ef,#186eff_75%,#8446ff)] text-[#061325] max-[620px]:h-[31px] max-[620px]:w-[31px]">
+                    <Icon
+                      className="max-[620px]:h-[19px] max-[620px]:w-[19px]"
+                      size={23}
+                      fill="currentColor"
+                    />
+                  </span>
+                  <span>
+                    <h3 className="m-0 text-[.73rem] leading-[1.25] font-bold text-[#f3f5fc] max-[620px]:text-[.69rem]">
+                      {title}
+                    </h3>
+                    <p className="mt-[.12rem] mb-0 text-[.62rem] leading-[1.25] text-[#d2deec] max-[620px]:text-[.55rem]">
+                      {detail}
+                    </p>
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="mt-[1.65rem] max-[620px]:mt-[1.6rem]"
+          aria-labelledby="ai-process-title"
+        >
+          <Eyebrow>OUR PROCESS</Eyebrow>
+          <h2
+            className="mt-[.1rem] mb-[.6rem] text-[1.3rem] leading-[1.25] font-bold tracking-[-.035em] text-[#edf2fc] max-[620px]:text-[1.35rem]"
+            id="ai-process-title"
+          >
+            A Seamless Journey from Idea to Impact
+          </h2>
+          <div className="grid grid-cols-4 gap-8 max-[900px]:gap-[1.55rem] max-[620px]:grid-cols-1 max-[620px]:gap-[.55rem]">
+            {steps.map(({ number, title, detail, Icon }, index) => (
+              <div className="relative min-w-0" key={number}>
+                <article className="ai-page__step relative min-h-[97px] rounded-[14px] border border-[rgba(0,200,255,0.12)] pt-[.7rem] pr-[.7rem] pb-[.55rem] pl-[3.9rem] max-[900px]:pl-[3.1rem] max-[620px]:min-h-[84px] max-[620px]:pt-[.6rem] max-[620px]:pr-[.7rem] max-[620px]:pb-[.55rem] max-[620px]:pl-[4.1rem]">
+                  <span className="absolute top-[.6rem] left-[.65rem] grid h-[34px] w-[34px] place-items-center rounded-full bg-[rgba(0,200,255,0.12)] text-[.79rem] font-bold text-[var(--color-accent-cyan)] max-[900px]:left-[.45rem] max-[620px]:top-[.65rem] max-[620px]:left-[.7rem] max-[620px]:h-9 max-[620px]:w-9">
+                    {number}
+                  </span>
+                  <Icon
+                    className="ai-page__step-icon text-[#11b8ff] max-[620px]:h-[26px] max-[620px]:w-[26px]"
+                    size={29}
+                    fill={index === 0 || index === 2 ? "currentColor" : "none"}
+                  />
+                  <h3 className="mt-[.15rem] mb-[.08rem] text-[.67rem] leading-[1.3] font-bold text-[#eff4fd] max-[620px]:text-[.75rem]">
+                    {title}
+                  </h3>
+                  <p className="m-0 text-[.58rem] leading-[1.35] text-[#bdcce0] max-[620px]:text-[.65rem]">
+                    {detail}
+                  </p>
+                </article>
+                {index < steps.length - 1 && (
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="ai-page__step-arrow text-[#8c35ff] absolute top-1/2 right-[-1.65rem] -translate-y-1/2 max-[900px]:right-[-1.35rem] max-[620px]:hidden"
+                    size={25}
+                    strokeWidth={3}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="ai-page__cta mt-[1.2rem] flex min-h-[76px] items-center gap-4 rounded-xl border border-[rgba(0,200,255,0.18)] px-5 py-[.8rem] max-[620px]:mt-4 max-[620px]:flex-wrap max-[620px]:items-start max-[620px]:gap-x-3 max-[620px]:gap-y-[.6rem] max-[620px]:p-[.9rem]"
+          aria-labelledby="ai-cta-title"
+        >
+          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[rgba(255,255,255,0.12)] text-white">
+            <Sparkles size={22} fill="currentColor" />
+          </span>
+          <div className="flex-1 max-[620px]:basis-[calc(100%_-_3.5rem)]">
+            <h2 className="m-0 text-[1.08rem] leading-[1.25] font-bold text-white max-[620px]:text-base">
+              Ready to Automate &amp; Innovate?
+            </h2>
+            <p className="mt-[.12rem] mb-0 text-[.76rem] text-white max-[620px]:text-[.7rem]">
+              Let's build intelligent solutions together.
+            </p>
+          </div>
+          <Link
+            className="ai-page__button inline-flex min-h-[38px] shrink-0 items-center justify-center gap-2 rounded-full border-0 bg-white px-[1.05rem] py-[.55rem] text-[.72rem] font-bold text-[#071324] no-underline transition-[transform,filter] duration-[180ms] hover:-translate-y-0.5 hover:brightness-[1.12] max-[620px]:ml-[2.8rem] max-[380px]:ml-0"
+            to="/contact"
+          >
+            Get a Consultation <ArrowRight size={16} />
+          </Link>
+        </section>
+      </div>
+    </main>
+  );
+}

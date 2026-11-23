@@ -1,0 +1,103 @@
+.ai-page {
+  background:
+    radial-gradient(ellipse at 96% 32%, rgb(73 18 157 / 12%), transparent 29rem),
+    radial-gradient(ellipse at 0% 18%, rgb(0 114 175 / 10%), transparent 28rem),
+    var(--color-bg-primary);
+}
+.ai-page::before,
+.ai-page::after {
+  position: absolute;
+  z-index: 0;
+  width: 30rem;
+  height: 42rem;
+  pointer-events: none;
+  content: "";
+  opacity: 0.12;
+  filter: blur(55px);
+}
+.ai-page::before {
+  top: 5rem;
+  left: -34rem;
+  background: #00aaff;
+}
+.ai-page::after {
+  top: 30rem;
+  right: -34rem;
+  background: #702cff;
+}
+.ai-page__eyebrow--lined::before,
+.ai-page__eyebrow--lined::after {
+  width: clamp(2rem, 8vw, 6rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(0 200 255 / 45%));
+  content: "";
+}
+.ai-page__eyebrow--lined::after {
+  transform: rotate(180deg);
+}
+.ai-page__benefits {
+  background: linear-gradient(
+    105deg,
+    rgb(0 200 255 / 9%),
+    rgb(6 15 32 / 82%) 38%,
+    rgb(25 33 85 / 38%)
+  );
+}
+.ai-page__benefit-icon {
+  background: radial-gradient(
+    circle,
+    rgb(0 200 255 / 19%),
+    rgb(0 200 255 / 3%)
+  );
+  filter: drop-shadow(0 0 8px rgb(0 200 255 / 24%));
+}
+.ai-page__solution-image {
+  box-shadow: 0 0 30px rgb(31 38 210 / 13%);
+}
+.ai-page__service-card {
+  background: linear-gradient(
+    115deg,
+    rgb(0 200 255 / 6%),
+    rgb(8 19 39 / 90%) 62%,
+    rgb(30 31 83 / 32%)
+  );
+}
+.ai-page__service-icon {
+  background: radial-gradient(
+    circle at 45% 38%,
+    rgb(0 200 255 / 22%),
+    rgb(0 110 225 / 10%) 65%,
+    rgb(0 200 255 / 4%)
+  );
+  filter: drop-shadow(0 0 9px rgb(0 200 255 / 18%));
+}
+.ai-page__industry-card {
+  background-image:
+    linear-gradient(
+      0deg,
+      rgb(2 9 22 / 93%) 0%,
+      rgb(2 9 22 / 38%) 54%,
+      rgb(2 9 22 / 4%) 100%
+    ),
+    var(--industry-image);
+  background-position: center;
+  background-size: cover;
+}
+.ai-page__step {
+  background: linear-gradient(
+    110deg,
+    rgb(0 200 255 / 6%),
+    rgb(8 19 39 / 82%) 62%,
+    rgb(28 33 83 / 34%)
+  );
+}
+.ai-page__step-icon {
+  filter: drop-shadow(0 0 5px rgb(0 200 255 / 18%));
+}
+.ai-page__cta {
+  background:
+    radial-gradient(ellipse at 78% 120%, rgb(0 210 255 / 56%), transparent 33%),
+    linear-gradient(105deg, #7109d9 0%, #3150e6 55%, #00bde4 100%);
+  box-shadow: 0 8px 30px rgb(0 89 255 / 15%);
+}
+
