@@ -285,45 +285,68 @@ export default function AIAutomationPage() {
         </section>
 
         <section
-          className="mt-[2.1rem] max-[620px]:mt-[1.75rem]"
+          className="relative mt-16 max-[620px]:mt-12"
           id="services"
           aria-labelledby="ai-services-title"
         >
-          <header className="mb-[.8rem] text-center">
-            <Eyebrow lined>OUR SERVICES</Eyebrow>
+          {/* Section Header */}
+          <header className="mb-8 text-center">
+            <div className="mb-2.5 flex items-center justify-center gap-3">
+              <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
+                OUR SERVICES
+              </span>
+              <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#00c8ff]/50" />
+            </div>
+
             <h2
-              className="m-0 text-[clamp(1.3rem,2.3vw,1.8rem)] leading-[1.25] font-bold tracking-[-.035em] text-[#edf2fc] max-[620px]:text-[1.35rem]"
+              className="m-0 text-[clamp(1.55rem,2.7vw,2.25rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
               id="ai-services-title"
             >
               Comprehensive AI &amp; Automation Services
             </h2>
-            <p className="mt-[.2rem] mb-0 text-[.78rem] text-[#bdcce0]">
+
+            <p className="mt-2 mb-0 text-[0.88rem] text-[#a9bcd4] max-[620px]:text-[0.8rem]">
               End-to-end solutions to help you innovate, automate, and grow.
             </p>
           </header>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-3 px-[.2rem] max-[620px]:grid-cols-1 max-[620px]:gap-[.65rem] max-[620px]:px-0">
+
+          {/* Services 2x2 Grid */}
+          <div className="mx-auto grid max-w-[1060px] grid-cols-2 gap-5 max-[820px]:grid-cols-1 max-[620px]:gap-3.5">
             {services.map(({ title, detail, Icon }) => (
               <article
-                className="ai-page__service-card flex min-h-[81px] items-center gap-4 rounded-[15px] border border-[rgba(0,200,255,0.13)] px-[.95rem] py-[.55rem] max-[620px]:min-h-[76px] max-[620px]:gap-3 max-[620px]:px-[.7rem] max-[620px]:py-2"
                 key={title}
+                className="group relative flex min-h-[104px] cursor-pointer items-center gap-4 overflow-hidden rounded-[16px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.11] via-[#0a1326]/85 to-[#081020]/90 px-5 py-4 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-250 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,210,255,0.14)] max-[620px]:min-h-[88px] max-[620px]:gap-3.5 max-[620px]:px-4 max-[620px]:py-3.5"
               >
-                <span className="ai-page__service-icon grid h-[58px] w-[58px] shrink-0 place-items-center rounded-full border border-[rgba(0,200,255,0.15)] text-[var(--color-accent-cyan)]">
+                {/* Subtle left inner glow */}
+                <div className="pointer-events-none absolute -left-8 top-1/2 h-24 w-24 -translate-y-1/2 rounded-full bg-[#00d2ff]/15 blur-xl transition-opacity duration-250 group-hover:opacity-100" />
+
+                {/* Left Icon Circle */}
+                <span className="relative grid h-[54px] w-[54px] shrink-0 place-items-center rounded-full border border-[#00c8ff]/20 bg-[#07192e]/90 text-[#00d2ff] shadow-[inset_0_0_14px_rgba(0,200,255,0.16)] transition-transform duration-250 group-hover:scale-105 max-[620px]:h-[46px] max-[620px]:w-[46px]">
                   <Icon
-                    className="max-[620px]:h-[31px] max-[620px]:w-[31px]"
-                    size={37}
-                    strokeWidth={2.15}
+                    size={25}
+                    strokeWidth={2.1}
+                    className="max-[620px]:h-[21px] max-[620px]:w-[21px]"
                   />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <h3 className="mt-0 mb-[.12rem] text-[.82rem] font-bold text-[#eff4fd]">
+
+                {/* Center Text */}
+                <div className="relative min-w-0 flex-1 pr-1">
+                  <h3 className="mt-0 mb-1 text-[0.95rem] font-semibold leading-[1.3] text-[#f1f4fc] max-[620px]:text-[0.88rem]">
                     {title}
                   </h3>
-                  <p className="m-0 max-w-[240px] text-[.68rem] leading-[1.42] text-[#bdcce0]">
+                  <p className="m-0 max-w-[310px] text-[0.78rem] leading-[1.45] text-[#9fb1c8] max-[620px]:text-[0.73rem]">
                     {detail}
                   </p>
-                </span>
-                <span className="grid h-[33px] w-[33px] shrink-0 place-items-center rounded-full border border-[rgba(0,138,255,0.7)] text-[var(--color-accent-cyan)]">
-                  <ArrowRight size={21} />
+                </div>
+
+                {/* Right Arrow Circle */}
+                <span className="relative grid h-[36px] w-[36px] shrink-0 place-items-center rounded-full border border-[#00b4ff]/45 bg-[#091c34]/80 text-[#00d2ff] transition-all duration-250 group-hover:border-[#00e5ff] group-hover:bg-[#00d2ff]/15 max-[620px]:h-[32px] max-[620px]:w-[32px]">
+                  <ArrowRight
+                    size={17}
+                    strokeWidth={2.2}
+                    className="transition-transform duration-250 group-hover:translate-x-0.5"
+                  />
                 </span>
               </article>
             ))}
