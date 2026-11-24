@@ -99,6 +99,9 @@
     border-color 180ms ease,
     background-color 180ms ease,
     box-shadow 180ms ease;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .site-navbar__consultation:hover {
@@ -218,6 +221,9 @@
     font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
   }
 }
 

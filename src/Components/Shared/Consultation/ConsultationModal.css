@@ -1,0 +1,66 @@
+/* Chrome, Edge, Safari, Opera */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Firefox, IE, Edge */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.consultation-dialog {
+  background:
+    linear-gradient(125deg, rgba(3, 18, 37, .985), rgba(4, 12, 32, .985)) padding-box,
+    linear-gradient(120deg, rgba(0, 200, 255, .72), rgba(35, 89, 205, .44) 54%, rgba(182, 32, 255, .78)) border-box;
+}
+
+.consultation-dialog-glow::before,
+.consultation-dialog-glow::after {
+  position: absolute;
+  width: 36rem;
+  height: 26rem;
+  border-radius: 50%;
+  content: "";
+  filter: blur(100px);
+  opacity: .16;
+  pointer-events: none;
+}
+
+.consultation-dialog-glow::before {
+  top: -19rem;
+  left: -12rem;
+  background: #00aaff;
+}
+
+.consultation-dialog-glow::after {
+  right: -17rem;
+  bottom: -18rem;
+  background: #9d19ff;
+}
+
+.consultation-gradient-text {
+  background: linear-gradient(100deg, #11d6ff, #6480ff 54%, #c24cff);
+  background-clip: text;
+  color: transparent;
+}
+
+.consultation-selected-date,
+.consultation-selected-slot {
+  background: linear-gradient(110deg, #00d5ed, #277cff 55%, #a900f6);
+}
+
+.consultation-selected-slot {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+}
+
+.consultation-selected-slot::before {
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  border-radius: inherit;
+  background: #08152d;
+  content: "";
+}

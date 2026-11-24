@@ -11,7 +11,7 @@ const navigationLinks = [
   { label: "Contact", to: "/contact" },
 ];
 
-export default function NavBar() {
+export default function NavBar({ onOpenConsultation }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -62,10 +62,10 @@ export default function NavBar() {
           ))}
         </nav>
 
-        <Link className="site-navbar__consultation" to="/contact">
+        <button className="site-navbar__consultation" onClick={onOpenConsultation} type="button">
           <span>Get a Consultation</span>
           <ArrowRight aria-hidden="true" size={16} strokeWidth={2} />
-        </Link>
+        </button>
 
         <button
           aria-controls="mobile-primary-navigation"
@@ -99,9 +99,9 @@ export default function NavBar() {
             {label}
           </NavLink>
         ))}
-        <Link className="site-navbar__mobile-consultation" onClick={closeMenu} to="/contact">
+        <button className="site-navbar__mobile-consultation" onClick={() => { closeMenu(); onOpenConsultation?.(); }} type="button">
           Get a Consultation <ArrowRight aria-hidden="true" size={16} />
-        </Link>
+        </button>
       </nav>
     </header>
   );
