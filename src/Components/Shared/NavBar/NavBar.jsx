@@ -41,9 +41,16 @@ export default function NavBar({ onOpenConsultation }) {
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className={`site-navbar${isScrolled ? " site-navbar--scrolled" : ""}`}>
+    <header
+      className={`site-navbar${isScrolled ? " site-navbar--scrolled" : ""}`}
+    >
       <div className="site-navbar__inner">
-        <Link className="site-navbar__brand" to="/" aria-label="Quorion home" onClick={closeMenu}>
+        <Link
+          className="site-navbar__brand"
+          to="/"
+          aria-label="Quorion home"
+          onClick={closeMenu}
+        >
           <span className="site-navbar__brand-accent">Q</span>uorion
         </Link>
 
@@ -62,7 +69,11 @@ export default function NavBar({ onOpenConsultation }) {
           ))}
         </nav>
 
-        <button className="site-navbar__consultation" onClick={onOpenConsultation} type="button">
+        <button
+          className="site-navbar__consultation"
+          onClick={onOpenConsultation}
+          type="button"
+        >
           <span>Get a Consultation</span>
           <ArrowRight aria-hidden="true" size={16} strokeWidth={2} />
         </button>
@@ -70,13 +81,19 @@ export default function NavBar({ onOpenConsultation }) {
         <button
           aria-controls="mobile-primary-navigation"
           aria-expanded={isMenuOpen}
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           className="site-navbar__menu-toggle"
           onClick={() => setIsMenuOpen((open) => !open)}
           ref={menuButtonRef}
           type="button"
         >
-          {isMenuOpen ? <X aria-hidden="true" size={23} /> : <Menu aria-hidden="true" size={23} />}
+          {isMenuOpen ? (
+            <X aria-hidden="true" size={23} />
+          ) : (
+            <Menu aria-hidden="true" size={23} />
+          )}
         </button>
       </div>
 
@@ -99,7 +116,14 @@ export default function NavBar({ onOpenConsultation }) {
             {label}
           </NavLink>
         ))}
-        <button className="site-navbar__mobile-consultation" onClick={() => { closeMenu(); onOpenConsultation?.(); }} type="button">
+        <button
+          className="site-navbar__mobile-consultation"
+          onClick={() => {
+            closeMenu();
+            onOpenConsultation?.();
+          }}
+          type="button"
+        >
           Get a Consultation <ArrowRight aria-hidden="true" size={16} />
         </button>
       </nav>
