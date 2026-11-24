@@ -51,7 +51,11 @@ const socialPlatforms = [
 export default function Footer() {
   return (
     <footer className="quorion-footer">
-      <div className="quorion-footer__main">
+      {/* Left & Right Ambient Glows */}
+      <div className="quorion-footer__glow quorion-footer__glow--left" aria-hidden="true" />
+      <div className="quorion-footer__glow quorion-footer__glow--right" aria-hidden="true" />
+
+      <div className="quorion-footer__main quorion-footer__layer">
         <div className="quorion-footer__inner quorion-footer__columns">
           <div className="quorion-footer__brand-column">
             <Link className="quorion-footer__brand" to="/" aria-label="Quorion Tech home">
@@ -94,7 +98,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="quorion-footer__bottom">
+      <div className="quorion-footer__bottom quorion-footer__layer">
         <div className="quorion-footer__inner quorion-footer__bottom-inner">
           <p>© 2026 Quorion Tech. All rights reserved.</p>
           <nav className="quorion-footer__legal" aria-label="Legal links">
