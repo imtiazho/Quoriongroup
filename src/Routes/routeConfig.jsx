@@ -17,6 +17,13 @@ export const routes = [
         },
       },
       {
+        path: "contact",
+        lazy: async () => {
+          const { default: ContactPage } = await import("../Pages/ContactPage/ContactPage.jsx");
+          return { Component: ContactPage };
+        },
+      },
+      {
         path: "services/ai-automation",
         lazy: async () => {
           const { default: AIAutomationPage } = await import("../Pages/AIAutomationPage/AIAutomationPage.jsx");
@@ -47,3 +54,4 @@ export const routes = [
     ],
   },
 ];
+

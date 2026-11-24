@@ -1,0 +1,148 @@
+/* Contact page effects that need layered gradients, pseudo-elements, or bespoke transitions. */
+.contact-hero {
+  background-image:
+    linear-gradient(180deg, rgba(3, 11, 24, 0.22), #030b18 98%),
+    url("../../assets/images/top-about.png");
+  background-position: center 47%;
+  background-size: cover;
+}
+.contact-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(3, 11, 24, 0.12),
+    rgba(3, 11, 24, 0.48) 74%
+  );
+  content: "";
+}
+.contact-eyebrow span {
+  background: linear-gradient(90deg, transparent, #00c8ff);
+}
+.contact-eyebrow span:last-child {
+  transform: rotate(180deg);
+}
+.contact-gradient-text {
+  background: linear-gradient(95deg, #18d5ff 8%, #5385ff 53%, #bd58ff 100%);
+  background-clip: text;
+  color: transparent;
+}
+.contact-info-card {
+  border-color: rgba(85, 145, 203, 0.18);
+  background: linear-gradient(
+    118deg,
+    rgba(9, 24, 44, 0.92),
+    rgba(7, 17, 33, 0.8)
+  );
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+.contact-info-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 200, 255, 0.46);
+  background: linear-gradient(
+    118deg,
+    rgba(11, 32, 55, 0.98),
+    rgba(8, 20, 38, 0.92)
+  );
+}
+.contact-icon-cyan {
+  background: radial-gradient(
+    circle at 35% 25%,
+    rgba(0, 200, 255, 0.23),
+    rgba(26, 107, 255, 0.11)
+  );
+}
+.contact-icon-purple {
+  background: radial-gradient(
+    circle at 35% 25%,
+    rgba(159, 83, 255, 0.24),
+    rgba(26, 66, 161, 0.12)
+  );
+}
+.contact-illustration::before {
+  position: absolute;
+  z-index: -1;
+  inset: 22% 16%;
+  border-radius: 50%;
+  content: "";
+}
+.contact-info-card__arrow {
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+.contact-info-card:hover .contact-info-card__arrow {
+  transform: translate(2px, -2px);
+  color: #57d7ff;
+}
+.contact-socials__links a {
+  transition: all 0.2s ease;
+}
+.contact-socials__links a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 200, 255, 0.48);
+  color: #57d7ff;
+  background: rgba(0, 116, 183, 0.15);
+}
+.contact-form-card {
+  background:
+    linear-gradient(145deg, rgba(8, 20, 37, 0.97), rgba(6, 15, 30, 0.97))
+      padding-box,
+    linear-gradient(
+        135deg,
+        rgba(0, 200, 255, 0.42),
+        rgba(81, 85, 185, 0.2) 52%,
+        rgba(155, 76, 255, 0.4)
+      )
+      border-box;
+}
+.contact-form-card::before,
+.contact-form-card::after {
+  position: absolute;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(90px);
+  content: "";
+  pointer-events: none;
+}
+.contact-form-card::before {
+  right: -120px;
+  top: -135px;
+  background: rgba(143, 56, 255, 0.22);
+}
+.contact-form-card::after {
+  left: -135px;
+  bottom: -160px;
+  background: rgba(0, 173, 255, 0.16);
+}
+.contact-field__control {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.contact-field__control:focus-within {
+  border-color: rgba(0, 200, 255, 0.62);
+  box-shadow: 0 0 0 3px rgba(0, 200, 255, 0.08);
+}
+.contact-submit {
+  background: linear-gradient(100deg, #00c8ff, #397aff 58%, #8854ff);
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.contact-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 30px rgba(30, 119, 255, 0.3);
+}
+.contact-illustration::before {
+  background: rgba(34, 91, 255, 0.12);
+  filter: blur(65px);
+}

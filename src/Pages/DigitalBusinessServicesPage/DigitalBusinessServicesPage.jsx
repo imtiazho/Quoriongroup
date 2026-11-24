@@ -111,16 +111,6 @@ const promises = [
   "On-Time Delivery & Ongoing Support",
 ];
 
-function Eyebrow({ children, className = "" }) {
-  return (
-    <div
-      className={`digital-page__eyebrow mx-auto mb-[.45rem] flex w-max items-center gap-[.7rem] text-[.68rem] leading-[1.3] font-bold tracking-[.14em] text-[var(--color-accent-cyan)] ${className}`}
-    >
-      <span>{children}</span>
-    </div>
-  );
-}
-
 export default function DigitalBusinessServicesPage() {
   return (
     <main className="digital-page relative isolate overflow-hidden bg-[#030B18] pt-[76px] pb-[15px] max-[620px]:pt-[74px]">
