@@ -1,4 +1,5 @@
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import {
   ArrowUpRight,
   Clock3,
@@ -35,6 +36,7 @@ const contactItems = [
     tone: "purple",
   },
 ];
+
 const socials = [
   { label: "LinkedIn", Icon: LinkedInMark, href: "https://www.linkedin.com/" },
   { label: "X", Icon: X, href: "https://x.com/" },
@@ -62,6 +64,7 @@ function LinkedInMark() {
     </svg>
   );
 }
+
 function YouTubeMark() {
   return (
     <svg
@@ -84,32 +87,60 @@ export default function ContactPage() {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
+
     setIsSending(true);
     setStatus({ type: "idle", message: "" });
-    // Frontend-only until a messaging service is configured; don't suggest delivery.
-    window.setTimeout(() => {
-      setIsSending(false);
+
+    const formData = new FormData(form);
+    const templateParams = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      message: String(formData.get("message") || "").trim() || "(No message provided)",
+    };
+
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        templateParams,
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
+
+      form.reset();
       setStatus({
-        type: "local",
+        type: "success",
         message:
-          "Thanks for reaching out. This form is ready to connect to our messaging service; please email hello@quoriontech.com for now.",
+          "Thanks for reaching out! Your message has been sent successfully.",
       });
-    }, 350);
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      setStatus({
+        type: "error",
+        message:
+          "Failed to send your message. Please try again or email hello@quoriontech.com.",
+      });
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
     <main className="relative isolate overflow-hidden bg-[#030b18] text-[#ddeeff]">
       <section className="contact-hero relative grid min-h-[420px] place-items-center overflow-hidden bg-[#04091a] px-6 pt-[94px] pb-16 text-center max-[900px]:min-h-[390px] max-[700px]:min-h-[340px] max-[700px]:px-5 max-[700px]:pt-[72px] max-[700px]:pb-[50px] max-[430px]:min-h-[320px] min-[1500px]:min-h-[460px]">
         <div className="relative z-10 w-full max-w-[900px]">
-          {/* Eyebrow Text with Opposing Gradient Lines */}
-          <p className="mb-[18px] flex items-center justify-center gap-3 teDxt-[12px] font-bold tracking-[0.22em] text-[#45d1ff] uppercase">
+          <p className="mb-[18px] flex items-center justify-center gap-3 text-[12px] font-bold tracking-[0.22em] text-[#45d1ff] uppercase">
             <span className="h-[1.5px] w-[32px] bg-gradient-to-r from-transparent to-[#45d1ff]" />
             CONTACT US
             <span className="h-[1.5px] w-[32px] bg-gradient-to-l from-transparent to-[#45d1ff]" />
           </p>
 
-          {/* Main Heading */}
-          <h1 className="m-0 text-[clamp(2.65rem,5.1vw,4.25rem)] font-bold leading-[1.15] tracking-[-0.03em] text-white max-[700px]:text-[clamp(2.2rem,8.5vw,3.2rem)] max-[430px]:text-[2rem]">
+          <h1
+            data-aos="fade-up"
+            data-aos-duration="550"
+            className="m-0 text-[clamp(2.65rem,5.1vw,4.25rem)] font-bold leading-[1.15] tracking-[-0.03em] text-white max-[700px]:text-[clamp(2.2rem,8.5vw,3.2rem)] max-[430px]:text-[2rem]"
+          >
             Let’s Build Something
             <br className="max-[700px]:hidden" /> Greater{" "}
             <span className="bg-gradient-to-r from-[#00e5ff] via-[#3b82f6] to-[#9333ea] bg-clip-text text-transparent">
@@ -117,8 +148,12 @@ export default function ContactPage() {
             </span>
           </h1>
 
-          {/* Subtitle */}
-          <p className="mx-auto mt-[20px] mb-0 max-w-[600px] text-[15px] leading-[1.75] text-[#cbd5e1] max-[700px]:max-w-[440px] max-[700px]:text-[13.5px]">
+          <p
+            data-aos="fade-up"
+            data-aos-duration="500"
+            data-aos-delay="100"
+            className="mx-auto mt-[20px] mb-0 max-w-[600px] text-[15px] leading-[1.75] text-[#cbd5e1] max-[700px]:max-w-[440px] max-[700px]:text-[13.5px]"
+          >
             Have a question, need expert advice, or just want to say hello?
             <br className="max-[700px]:hidden" /> We’d love to hear from you.
           </p>
@@ -129,10 +164,9 @@ export default function ContactPage() {
         className="relative z-10 mx-auto grid w-[calc(100%-48px)] max-w-[1160px] grid-cols-[minmax(280px,.8fr)_minmax(0,1.35fr)] items-start gap-[clamp(32px,5vw,72px)] max-[900px]:grid-cols-[minmax(250px,.85fr)_minmax(0,1.15fr)] max-[900px]:gap-7 max-[700px]:w-[min(calc(100%-36px),540px)] max-[700px]:grid-cols-1 max-[700px]:gap-7"
         aria-label="Contact information and message form"
       >
-        {/* Left Column: Contact Info + Socials */}
         <div className="pt-1 max-[700px]:pt-0">
           <div className="grid gap-[14px]">
-            {contactItems.map(({ title, value, Icon, href, tone }) => {
+            {contactItems.map(({ title, value, Icon, href, tone }, index) => {
               const isPurple = tone === "purple";
 
               return (
@@ -145,8 +179,10 @@ export default function ContactPage() {
                   href={href}
                   id={title === "Business Hours" ? "business-hours" : undefined}
                   key={title}
+                  data-aos="fade"
+                  data-aos-duration="550"
+                  data-aos-delay={index * 50}
                 >
-                  {/* Icon Circle */}
                   <span
                     className={`grid h-[54px] w-[54px] shrink-0 place-items-center rounded-full border transition duration-200 ${
                       isPurple
@@ -157,7 +193,6 @@ export default function ContactPage() {
                     <Icon size={22} strokeWidth={1.9} />
                   </span>
 
-                  {/* Text Content */}
                   <span className="grid min-w-0 flex-1 gap-[4px]">
                     <span className="text-[15.5px] font-semibold tracking-[-0.01em] text-white">
                       {title}
@@ -167,7 +202,6 @@ export default function ContactPage() {
                     </span>
                   </span>
 
-                  {/* Top-Right Arrow */}
                   <ArrowUpRight
                     className={`shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
                       isPurple ? "text-[#8b5cf6]/80" : "text-[#38bdf8]/80"
@@ -180,7 +214,6 @@ export default function ContactPage() {
             })}
           </div>
 
-          {/* Follow Us Section */}
           <div className="mt-[26px] pt-[4px]">
             <div className="mb-[14px] flex items-center gap-[14px]">
               <h3 className="m-0 shrink-0 text-[14px] font-semibold text-[#e2e8f0]">
@@ -208,13 +241,14 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Right Column: Send Us a Message Card */}
-        <section className="relative overflow-hidden rounded-[20px] border border-[#38bdf8]/30 bg-[#071126]/90 p-[clamp(24px,3.2vw,38px)] shadow-[0_24px_80px_rgba(0,0,0,0.45)] max-[900px]:p-[24px] max-[700px]:px-5 max-[700px]:py-6 max-[430px]:px-[17px] max-[430px]:py-[22px]">
-          {/* Top-Right & Bottom-Left Subtle Rim Glows */}
+        <section
+          data-aos="fade"
+          data-aos-duration="600"
+          className="relative overflow-hidden rounded-[20px] border border-[#38bdf8]/30 bg-[#071126]/90 p-[clamp(24px,3.2vw,38px)] shadow-[0_24px_80px_rgba(0,0,0,0.45)] max-[900px]:p-[24px] max-[700px]:px-5 max-[700px]:py-6 max-[430px]:px-[17px] max-[430px]:py-[22px]"
+        >
           <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#8b5cf6]/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#06b6d4]/15 blur-3xl" />
 
-          {/* Header */}
           <div className="relative z-10 mb-[22px]">
             <div className="flex items-center gap-2.5">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[#22d3ee]/35 bg-[#083344]/50 text-[#22d3ee] shadow-[0_0_16px_rgba(34,211,238,0.28)]">
@@ -230,13 +264,8 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* Form */}
-          <form
-            className="relative z-10 grid gap-[15px]"
-            onSubmit={handleSubmit}
-          >
+          <form className="relative z-10 grid gap-[15px]" onSubmit={handleSubmit}>
             <div className="grid grid-cols-2 gap-[14px] max-[900px]:gap-[11px] max-[520px]:grid-cols-1">
-              {/* Name Input */}
               <label className="grid min-w-0">
                 <span className="sr-only">Name</span>
                 <span className="flex min-h-[48px] items-center gap-[11px] rounded-[10px] border border-white/10 bg-[#0b1730]/90 px-[14px] text-[#94a3b8] transition duration-200 focus-within:border-[#22d3ee]/70">
@@ -256,7 +285,6 @@ export default function ContactPage() {
                 </span>
               </label>
 
-              {/* Email Input */}
               <label className="grid min-w-0">
                 <span className="sr-only">Email</span>
                 <span className="flex min-h-[48px] items-center gap-[11px] rounded-[10px] border border-white/10 bg-[#0b1730]/90 px-[14px] text-[#94a3b8] transition duration-200 focus-within:border-[#22d3ee]/70">
@@ -278,7 +306,6 @@ export default function ContactPage() {
               </label>
             </div>
 
-            {/* Message Textarea */}
             <label className="grid min-w-0">
               <span className="sr-only">Message (Optional)</span>
               <span className="flex min-h-[138px] items-start gap-[11px] rounded-[10px] border border-white/10 bg-[#0b1730]/90 px-[14px] pt-[13px] pb-[10px] text-[#94a3b8] transition duration-200 focus-within:border-[#22d3ee]/70">
@@ -297,7 +324,6 @@ export default function ContactPage() {
               </span>
             </label>
 
-            {/* Submit Button */}
             <button
               className="mt-1 flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-[10px] rounded-[10px] border-0 bg-gradient-to-r from-[#00e5ff] via-[#3b82f6] to-[#9333ea] px-5 text-[14px] font-semibold text-[#06101d] shadow-[0_8px_28px_rgba(59,130,246,0.35)] transition duration-200 hover:brightness-105 active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
               disabled={isSending}
@@ -307,16 +333,11 @@ export default function ContactPage() {
               <Send size={16} strokeWidth={2.2} />
             </button>
 
-            {/* Status Message */}
             {status.message && (
               <p
                 aria-live="polite"
                 className={`mt-0.5 mb-0 text-[12.5px] leading-[1.6] ${
-                  status.type === "local"
-                    ? "text-[#7dd3fc]"
-                    : status.type === "error"
-                      ? "text-[#fda4af]"
-                      : "text-[#6ee7b7]"
+                  status.type === "error" ? "text-[#fda4af]" : "text-[#6ee7b7]"
                 }`}
                 role="status"
               >
@@ -337,7 +358,6 @@ export default function ContactPage() {
           src={contactIllustration}
         />
 
-        {/* Top Fade Overlay blending seamlessly into #030B18 */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[38%] bg-gradient-to-b from-[#030B18] via-[#030B18]/75 to-transparent" />
       </div>
     </main>

@@ -7,7 +7,7 @@ export default function AboutUs() {
   return (
     <section className="quorion-about" aria-labelledby="quorion-about-title">
       <div className="quorion-about__inner">
-        <div className="quorion-about__content">
+        <div className="quorion-about__content" data-aos="fade-left" data-aos-delay="100">
           <p className="quorion-about__eyebrow">About Us</p>
           <h2 className="quorion-about__title" id="quorion-about-title">
             <span>Four pillars.</span>
@@ -24,7 +24,7 @@ export default function AboutUs() {
           </Link>
         </div>
 
-        <div className="quorion-about__visual">
+        <div className="quorion-about__visual" data-aos="fade-right">
           <img
             className="quorion-about__image"
             src={aboutUsImage}

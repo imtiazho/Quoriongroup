@@ -122,6 +122,8 @@ export default function CybersecurityPage() {
         <nav
           className="flex w-max max-w-full items-center gap-[.65rem] rounded-full border border-[rgba(0,200,255,0.09)] bg-[linear-gradient(100deg,rgba(0,200,255,0.08),rgba(26,107,255,0.05))] px-[.9rem] py-[.38rem] text-[.73rem] text-[#bdd5ec]"
           aria-label="Breadcrumb"
+          data-aos="fade-right"
+          data-aos-duration="700"
         >
           <Link
             className="flex text-[var(--color-accent-cyan)]"
@@ -143,7 +145,11 @@ export default function CybersecurityPage() {
         >
           <div className="relative mx-auto max-w-[1060px]">
             {/* Eyebrow with side lines */}
-            <div className="mb-3 flex items-center justify-center gap-3 max-[620px]:mt-1">
+            <div
+              className="mb-3 flex items-center justify-center gap-3 max-[620px]:mt-1"
+              data-aos="fade-down"
+              data-aos-duration="700"
+            >
               <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
               <span className="text-[11px] font-bold tracking-[0.22em] text-[#00c8ff] uppercase">
                 CYBERSECURITY
@@ -153,6 +159,8 @@ export default function CybersecurityPage() {
 
             {/* Hero Title */}
             <h1
+              data-aos="fade-up"
+              data-aos-duration="700"
               className="m-0 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.18] font-bold tracking-[-.035em] text-[#f1f4fc] max-[620px]:text-[clamp(1.75rem,8vw,2.25rem)]"
               id="cyber-hero-title"
             >
@@ -164,7 +172,7 @@ export default function CybersecurityPage() {
             </h1>
 
             {/* Subtitle */}
-            <p className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]">
+            <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="50" className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]">
               Stay ahead of cyber threats with our end-to-end security
               solutions. We help you protect your data, users, and
               <br className="max-[620px]:hidden" /> business with
@@ -176,6 +184,9 @@ export default function CybersecurityPage() {
               {benefits.map(({ title, detail, Icon }, index) => (
                 <div
                   key={title ?? index}
+                  data-aos="zoom-in-up"
+                  data-aos-duration="700"
+                  data-aos-delay={index * 50}
                   className={`flex min-w-0 items-center gap-3.5 px-5 max-[900px]:px-4 ${
                     index < 3
                       ? "border-r border-[#00c8ff]/15 max-[900px]:border-r-0"
@@ -217,7 +228,11 @@ export default function CybersecurityPage() {
           aria-labelledby="cyber-services-title"
         >
           {/* Left Column: Eyebrow, Heading, Copy & Pill CTA */}
-          <div className="max-w-[420px] max-[960px]:max-w-none">
+          <div
+            className="max-w-[420px] max-[960px]:max-w-none"
+            data-aos="fade-right"
+            data-aos-duration="700"
+          >
             <div className="mb-2.5 flex items-center gap-2.5">
               <span className="text-[11px] font-bold tracking-[0.2em] text-[#00d2ff] uppercase">
                 OUR SERVICES
@@ -257,9 +272,12 @@ export default function CybersecurityPage() {
 
           {/* Right Column: 2x2 Service Cards */}
           <div className="grid grid-cols-2 gap-4 max-[768px]:grid-cols-1 max-[620px]:gap-3.5">
-            {services.map(({ title, description, Icon, filled }) => (
+            {services.map(({ title, description, Icon, filled }, index) => (
               <article
                 key={title}
+                data-aos="fade-up"
+                data-aos-duration="700"
+                data-aos-delay={index * 50}
                 className="group relative flex min-h-[112px] min-w-0 cursor-pointer items-center gap-4 overflow-hidden rounded-[16px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.11] via-[#0a1326]/85 to-[#081020]/90 px-4.5 py-4 shadow-[0_10px_28px_rgba(0,0,0,0.42)] backdrop-blur-md transition-all duration-250 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 max-[620px]:min-h-[92px] max-[620px]:gap-3.5 max-[620px]:px-3.5 max-[620px]:py-3"
               >
                 {/* Left Glow */}
@@ -309,6 +327,8 @@ export default function CybersecurityPage() {
           <div className="relative flex h-full min-h-[246px] min-w-0 items-center justify-center overflow-hidden px-4 py-3 max-[900px]:min-h-[210px] max-[620px]:min-h-[185px] max-[620px]:px-3">
             <img
               src={securityIllustration}
+              data-aos="fade-right"
+              data-aos-duration="700"
               alt="Digital globe protected by a glowing shield and padlock"
               className="block h-full max-h-[248px] w-full object-contain max-[620px]:max-h-[180px]"
             />
@@ -321,7 +341,7 @@ export default function CybersecurityPage() {
           </div>
 
           {/* Right Content Column */}
-          <div className="relative z-10 px-7 py-6 max-[960px]:px-6 max-[900px]:pt-2 max-[900px]:pb-7 max-[620px]:px-4 max-[620px]:pb-5">
+          <div className="relative z-10 px-7 py-6 max-[960px]:px-6 max-[900px]:pt-2 max-[900px]:pb-7 max-[620px]:px-4 max-[620px]:pb-5" data-aos="fade-left" data-aos-duration="700" data-aos-delay="100">
             <span className="block text-[10px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
               STAY SECURE, ALWAYS
             </span>
@@ -364,7 +384,7 @@ export default function CybersecurityPage() {
           aria-labelledby="cyber-process-title"
         >
           {/* Section Header */}
-          <header className="mb-7">
+          <header className="mb-7" data-aos="fade-up" data-aos-duration="700">
             <div className="mb-2 flex items-center gap-2.5">
               <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
                 OUR PROCESS
@@ -383,7 +403,7 @@ export default function CybersecurityPage() {
           <div className="grid grid-cols-4 gap-8 max-[960px]:grid-cols-2 max-[960px]:gap-6 max-[620px]:grid-cols-1 max-[620px]:gap-4">
             {process.map(({ number, title, description, Icon }, index) => (
               <div className="relative min-w-0" key={number}>
-                <article className="group relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]">
+                <article data-aos="fade-right" data-aos-duration="600" data-aos-delay={index * 50} className="group relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]">
                   {/* Subtle right-side cyan ambient glow */}
                   <div className="pointer-events-none absolute -right-8 -bottom-8 h-24 w-24 rounded-full bg-[#00c8ff]/12 blur-2xl" />
 
@@ -448,6 +468,9 @@ export default function CybersecurityPage() {
           {statistics.map(({ value, label, Icon }, index) => (
             <div
               key={label}
+              data-aos="fade-up"
+              data-aos-duration="700"
+              data-aos-delay={index * 50}
               className={`group relative z-10 flex min-w-0 items-center gap-3.5 px-5 max-[960px]:px-4 max-[900px]:py-1 max-[620px]:px-3 ${
                 index < 3
                   ? "border-r border-[#00c8ff]/15 max-[900px]:border-r-0"
@@ -483,6 +506,8 @@ export default function CybersecurityPage() {
         <section
           className="group relative mt-14 mb-[15px] flex min-h-[126px] items-center justify-between gap-6 overflow-hidden rounded-[18px] bg-[linear-gradient(95deg,#2e0d82_0%,#4b16b8_30%,#232185_54%,#0a5bc0_78%,#00b8f4_100%)] px-7 py-12 shadow-[0_14px_38px_rgba(0,0,0,0.45)] md:mb-[50px] max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:items-start max-[768px]:gap-4 max-[620px]:mt-10 max-[620px]:px-4 max-[620px]:py-4"
           aria-labelledby="cyber-cta-title"
+          data-aos="fade-up"
+          data-aos-duration="700"
         >
           {/* Abstract Wave & Glow Backdrop */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -504,7 +529,7 @@ export default function CybersecurityPage() {
               />
             </span>
 
-            <div className="min-w-0">
+            <div className="min-w-0" data-aos="zoom-in-up" data-aos-duration="700">
               <h2
                 id="cyber-cta-title"
                 className="m-0 text-[clamp(1.15rem,1.9vw,1.5rem)] font-bold leading-[1.25] tracking-[-0.02em] text-white max-[620px]:text-[1rem]"
@@ -520,6 +545,9 @@ export default function CybersecurityPage() {
           {/* Right White Pill CTA Button */}
           <Link
             to="/contact"
+            data-aos="fade-left"
+            data-aos-duration="700"
+            data-aos-delay="100"
             className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[0.82rem] font-semibold text-[#071324] no-underline shadow-[0_6px_20px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f4f8ff] hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)] max-[768px]:w-full max-[620px]:min-h-[38px] max-[620px]:px-4 max-[620px]:text-[0.76rem]"
           >
             <span>Get a Consultation</span>

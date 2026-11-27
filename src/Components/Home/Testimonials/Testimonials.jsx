@@ -14,11 +14,11 @@ export default function Testimonials() {
     <section className="quorion-testimonials" aria-labelledby="quorion-testimonials-title">
       <div className="quorion-testimonials__inner">
         <p className="quorion-testimonials__eyebrow">Testimonials</p>
-        <h2 className="quorion-testimonials__title" id="quorion-testimonials-title">
+        <h2 className="quorion-testimonials__title" id="quorion-testimonials-title" data-aos="fade-up" data-aos-duration="600">
           Trusted by Innovators Worldwide
         </h2>
 
-        <div className="quorion-testimonials__slider-wrap">
+        <div className="quorion-testimonials__slider-wrap" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
           <Swiper
             className="quorion-testimonials__swiper"
             modules={[A11y]}

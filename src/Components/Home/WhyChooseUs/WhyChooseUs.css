@@ -1,0 +1,82 @@
+.why-trust {
+  background-color: #030B18;
+  background-image:
+    radial-gradient(circle at 76% 45%, rgba(14, 165, 233, 0.1), transparent 46%),
+    var(--why-trust-background);
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+}
+
+/* Char-pashe (#030B18) soft fade; majhkhan-er globe ar arc open rakha hoyeche */
+.why-trust__edge-fade {
+  background:
+    linear-gradient(180deg, #030B18 0%, rgba(3, 11, 24, 0.54) 18%, transparent 38%),
+    linear-gradient(0deg, #030B18 0%, rgba(3, 11, 24, 0.6) 18%, transparent 38%),
+    linear-gradient(90deg, #030B18 0%, rgba(3, 11, 24, 0.48) 11%, transparent 28%),
+    linear-gradient(270deg, #030B18 0%, rgba(3, 11, 24, 0.44) 9%, transparent 25%);
+}
+
+.why-trust__rule--left {
+  background: linear-gradient(90deg, transparent 0%, rgba(34, 211, 238, 0.55) 100%);
+}
+
+.why-trust__rule--right {
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.55) 0%, transparent 100%);
+}
+
+.why-trust__card {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 31, 58, 0.46) 0%,
+    rgba(5, 18, 36, 0.58) 100%
+  );
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow:
+    0 12px 32px rgba(0, 4, 12, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    background 240ms ease;
+}
+
+.why-trust__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.52);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 44, 80, 0.6) 0%,
+    rgba(7, 25, 49, 0.72) 100%
+  );
+  box-shadow:
+    0 16px 36px rgba(0, 183, 255, 0.18),
+    inset 0 1px 0 rgba(34, 211, 238, 0.28);
+}
+
+@media (max-width: 639px) {
+  .why-trust {
+    background-position: center, 72% center;
+  }
+
+  .why-trust__edge-fade {
+    background:
+      linear-gradient(180deg, #030B18 0%, rgba(3, 11, 24, 0.58) 16%, transparent 34%),
+      linear-gradient(0deg, #030B18 0%, rgba(3, 11, 24, 0.64) 16%, transparent 34%),
+      linear-gradient(90deg, #030B18 0%, rgba(3, 11, 24, 0.52) 8%, transparent 22%),
+      linear-gradient(270deg, #030B18 0%, rgba(3, 11, 24, 0.46) 7%, transparent 20%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-trust__card {
+    transition: none;
+  }
+
+  .why-trust__card:hover {
+    transform: none;
+  }
+}

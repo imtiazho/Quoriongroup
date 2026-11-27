@@ -12,7 +12,7 @@ const impactHighlights = [
 export default function OurImpact() {
   return (
     <section className="quorion-impact" id="our-impact" aria-labelledby="quorion-impact-title">
-      <div className="quorion-impact__visual">
+      <div className="quorion-impact__visual" data-aos="fade-right">
         <img
           className="quorion-impact__image"
           src={impactImage}
@@ -24,7 +24,7 @@ export default function OurImpact() {
         />
       </div>
 
-      <div className="quorion-impact__content">
+      <div className="quorion-impact__content" data-aos="fade-left" data-aos-delay="100">
         <div className="quorion-impact__content-inner">
           <p className="quorion-impact__eyebrow">Our Impact</p>
           <h2 className="quorion-impact__title" id="quorion-impact-title">

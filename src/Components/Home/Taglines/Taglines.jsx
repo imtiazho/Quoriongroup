@@ -7,12 +7,14 @@ export default function Taglines() {
     <div
       aria-labelledby="quorion-taglines-title"
       className="
-    relative isolate mx-auto
-    mt-8 mb-8 md:mt-24 lg:mb-20
+    relative isolate mx-auto mb-8 lg:mb-20
     flex w-[92%]
     overflow-hidden
     rounded-2xl sm:rounded-3xl
   "
+  
+      data-aos="zoom-in-up"
+      data-aos-duration="700"
       style={{
         backgroundImage: `url(${tagsImage})`,
         backgroundPosition: "center",

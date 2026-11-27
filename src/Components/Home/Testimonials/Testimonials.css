@@ -417,7 +417,7 @@
 
   .quorion-testimonials__pagination {
     gap: 10px;
-    margin-block-start: 0px;
+    margin-block-start: 30px;
   }
 
   .quorion-testimonials__dot {
@@ -434,6 +434,10 @@
   .quorion-testimonials__title {
     font-size: 26px;
     line-height: 32px;
+  }
+
+  .quorion-testimonials__pagination {
+    margin-block-start: 20px;
   }
 
   .quorion-testimonials__card {

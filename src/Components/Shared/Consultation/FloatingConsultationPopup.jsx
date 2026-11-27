@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import user from '../../../assets/images/farhad-bhai.jpg';
+import user from "../../../assets/images/farhad-bhai.jpg";
 
 export default function FloatingConsultationPopup({
   hidden,
@@ -7,7 +7,9 @@ export default function FloatingConsultationPopup({
   onOpen,
 }) {
   return (
-    <aside
+    <a
+    target="_blank"
+      href="https://calendly.com/imtiazhos2001/30min"
       aria-label="Free consultation"
       className={`consultation-popup fixed bottom-6 right-6 z-[60] max-[500px]:bottom-3 max-[500px]:right-3 ${
         hidden ? "invisible pointer-events-none" : ""
@@ -51,6 +53,6 @@ export default function FloatingConsultationPopup({
       >
         <X aria-hidden="true" size={13} strokeWidth={2.2} />
       </button>
-    </aside>
+    </a>
   );
 }

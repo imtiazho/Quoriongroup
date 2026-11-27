@@ -33,8 +33,8 @@ export default function OurServices() {
     <section className="quorion-services" id="our-services" aria-labelledby="quorion-services-title">
       <div className="quorion-services__inner">
             <div className="quorion-services__cards">
-          {serviceItems.map(({ title, description, Icon }) => (
-            <article className="quorion-services__card" key={title}>
+          {serviceItems.map(({ title, description, Icon }, index) => (
+            <article className="quorion-services__card" key={title} data-aos="fade-up" data-aos-duration="600" data-aos-delay={index * 50}>
               <div className="quorion-services__icon">
                 <Icon aria-hidden="true" size={38} strokeWidth={1.8} />
               </div>

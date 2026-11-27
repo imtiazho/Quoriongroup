@@ -18,8 +18,8 @@ export default function HeroStats() {
       id="quorion-hero-stats"
       aria-label="Quorion Tech at a glance"
     >
-      {stats.map(({ value, label, Icon }) => (
-        <li className="quorion-hero__stat" key={label}>
+      {stats.map(({ value, label, Icon }, index) => (
+        <li className="quorion-hero__stat" key={label} data-aos="fade-up" data-aos-duration="750" data-aos-delay={index * 50}>
           <span className="quorion-hero__stat-icon" aria-hidden="true">
             <Icon size={27} strokeWidth={2.1} />
           </span>

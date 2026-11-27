@@ -11,56 +11,58 @@
 
 .consultation-dialog {
   background:
-    linear-gradient(125deg, rgba(3, 18, 37, .985), rgba(4, 12, 32, .985)) padding-box,
-    linear-gradient(120deg, rgba(0, 200, 255, .72), rgba(35, 89, 205, .44) 54%, rgba(182, 32, 255, .78)) border-box;
+    linear-gradient(135deg, rgba(5, 16, 34, 0.98), rgba(4, 10, 24, 0.99)) padding-box,
+    linear-gradient(135deg, rgba(0, 212, 255, 0.45), rgba(59, 130, 246, 0.25) 50%, rgba(168, 85, 247, 0.45)) border-box;
 }
 
 .consultation-dialog-glow::before,
 .consultation-dialog-glow::after {
   position: absolute;
-  width: 36rem;
-  height: 26rem;
+  width: 32rem;
+  height: 22rem;
   border-radius: 50%;
   content: "";
-  filter: blur(100px);
-  opacity: .16;
+  filter: blur(110px);
+  opacity: 0.12;
   pointer-events: none;
 }
 
 .consultation-dialog-glow::before {
-  top: -19rem;
-  left: -12rem;
+  top: -16rem;
+  left: -10rem;
   background: #00aaff;
 }
 
 .consultation-dialog-glow::after {
-  right: -17rem;
-  bottom: -18rem;
+  right: -14rem;
+  bottom: -16rem;
   background: #9d19ff;
 }
 
 .consultation-gradient-text {
-  background: linear-gradient(100deg, #11d6ff, #6480ff 54%, #c24cff);
+  background: linear-gradient(100deg, #18d5ff, #60a5fa 52%, #c084fc);
+  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.consultation-selected-date,
-.consultation-selected-slot {
-  background: linear-gradient(110deg, #00d5ed, #277cff 55%, #a900f6);
+.consultation-selected-date {
+  background: linear-gradient(125deg, #00e5ff, #3b82f6 55%, #9333ea);
 }
 
+/* Clean Gradient Border for Selected Time Slot */
 .consultation-selected-slot {
   position: relative;
   isolation: isolate;
   border-color: transparent;
+  background: linear-gradient(120deg, #00e5ff, #3b82f6 55%, #a855f7);
 }
 
 .consultation-selected-slot::before {
   position: absolute;
   z-index: -1;
-  inset: 2px;
-  border-radius: inherit;
-  background: #08152d;
+  inset: 1.5px;
+  border-radius: calc(0.75rem - 1.5px); /* Matches rounded-xl cleanly */
+  background: linear-gradient(180deg, #0d2142 0%, #091730 100%);
   content: "";
 }

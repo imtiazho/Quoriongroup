@@ -57,7 +57,7 @@ export default function Footer() {
 
       <div className="quorion-footer__main quorion-footer__layer">
         <div className="quorion-footer__inner quorion-footer__columns">
-          <div className="quorion-footer__brand-column">
+          <div className="quorion-footer__brand-column" data-aos="fade-up" data-aos-duration="600">
             <Link className="quorion-footer__brand" to="/" aria-label="Quorion Tech home">
               <span className="quorion-footer__brand-mark" aria-hidden="true">Q</span>
               <span>Quorion Tech</span>
@@ -74,7 +74,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <nav className="quorion-footer__link-column" aria-label="Quick links">
+          <nav className="quorion-footer__link-column" aria-label="Quick links" data-aos="fade-up" data-aos-duration="600" data-aos-delay="50">
             <h2 className="quorion-footer__heading">Quick Links</h2>
             <ul className="quorion-footer__link-list">
               {quickLinks.map(({ label, to }) => (
@@ -85,7 +85,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav className="quorion-footer__link-column" aria-label="Our services">
+          <nav className="quorion-footer__link-column" aria-label="Our services" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
             <h2 className="quorion-footer__heading">Our Services</h2>
             <ul className="quorion-footer__link-list">
               {serviceLinks.map(({ label, to }) => (

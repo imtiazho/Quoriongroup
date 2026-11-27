@@ -140,6 +140,8 @@ export default function AIAutomationPage() {
         <nav
           className="flex w-max max-w-full items-center gap-[.65rem] rounded-full border border-[rgba(0,200,255,0.08)] bg-[linear-gradient(100deg,rgba(0,200,255,0.08),rgba(26,107,255,0.05))] px-[.9rem] py-[.38rem] text-[.73rem] text-[#bdd5ec]"
           aria-label="Breadcrumb"
+          data-aos="fade-right"
+          data-aos-duration="700"
         >
           <Link
             className="flex text-[var(--color-accent-cyan)]"
@@ -161,7 +163,11 @@ export default function AIAutomationPage() {
         >
           <div className="relative mx-auto max-w-[1060px]">
             {/* Eyebrow with side lines */}
-            <div className="mb-3 flex items-center justify-center gap-3">
+            <div
+              className="mb-3 flex items-center justify-center gap-3"
+              data-aos="fade-down"
+              data-aos-duration="700"
+            >
               <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
               <span className="text-[11px] font-bold tracking-[0.22em] text-[#00c8ff] uppercase">
                 AI &amp; AUTOMATION
@@ -171,6 +177,8 @@ export default function AIAutomationPage() {
 
             {/* Hero Title */}
             <h1
+              data-aos="fade-up"
+              data-aos-duration="700"
               className="m-0 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.18] font-bold tracking-[-.035em] text-[#f1f4fc] max-[620px]:text-[clamp(1.75rem,8vw,2.25rem)]"
               id="ai-hero-title"
             >
@@ -181,7 +189,12 @@ export default function AIAutomationPage() {
             </h1>
 
             {/* Subtitle */}
-            <p className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]">
+            <p
+              data-aos="fade-up"
+              data-aos-duration="700"
+              data-aos-delay="50"
+              className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]"
+            >
               Leverage the power of Artificial Intelligence and automation to
               streamline operations,
               <br className="max-[620px]:hidden" /> boost productivity, and
@@ -193,6 +206,9 @@ export default function AIAutomationPage() {
               {benefits.map(({ title, detail, Icon }, index) => (
                 <div
                   key={title}
+                  data-aos="zoom-in-up"
+                  data-aos-duration="700"
+                  data-aos-delay={index * 50}
                   className={`flex min-w-0 items-center gap-3.5 px-5 max-[900px]:px-4 ${
                     index < 3
                       ? "border-r border-[#00c8ff]/15 max-[900px]:border-r-0"
@@ -233,7 +249,10 @@ export default function AIAutomationPage() {
           aria-labelledby="ai-solutions-title"
         >
           {/* Left Column: Typography & CTA */}
-          <div className="max-w-[440px] max-[900px]:max-w-none">
+          <div
+            className="max-w-[440px] max-[900px]:max-w-none"
+            data-aos="fade-right"
+          >
             <Eyebrow className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
               OUR AI SOLUTIONS
             </Eyebrow>
@@ -270,7 +289,11 @@ export default function AIAutomationPage() {
           </div>
 
           {/* Right Column: Image with Ambient Glow & Frame */}
-          <div className="group relative">
+          <div
+            className="group relative"
+            data-aos="fade-left"
+            data-aos-delay="100"
+          >
             {/* Subtle ambient backlight behind the image */}
             <div className="pointer-events-none absolute -inset-1 rounded-[22px] bg-gradient-to-tr from-[#00d2ff]/25 via-[#287cff]/15 to-[#9333ea]/25 opacity-75 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
 
@@ -291,7 +314,8 @@ export default function AIAutomationPage() {
         >
           {/* Section Header */}
           <header className="mb-8 text-center">
-            <div className="mb-2.5 flex items-center justify-center gap-3">
+            <div className="mb-2.5 flex items-center justify-center gap-3" data-aos="fade-up"
+              data-aos-duration="700">
               <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
               <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
                 OUR SERVICES
@@ -302,20 +326,26 @@ export default function AIAutomationPage() {
             <h2
               className="m-0 text-[clamp(1.55rem,2.7vw,2.25rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
               id="ai-services-title"
+               data-aos="fade-up"
+              data-aos-duration="700"
             >
               Comprehensive AI &amp; Automation Services
             </h2>
 
-            <p className="mt-2 mb-0 text-[0.88rem] text-[#a9bcd4] max-[620px]:text-[0.8rem]">
+            <p className="mt-2 mb-0 text-[0.88rem] text-[#a9bcd4] max-[620px]:text-[0.8rem]"  data-aos="fade-up"
+              data-aos-duration="700">
               End-to-end solutions to help you innovate, automate, and grow.
             </p>
           </header>
 
           {/* Services 2x2 Grid */}
           <div className="mx-auto grid max-w-[1060px] grid-cols-2 gap-5 max-[820px]:grid-cols-1 max-[620px]:gap-3.5">
-            {services.map(({ title, detail, Icon }) => (
+            {services.map(({ title, detail, Icon }, index) => (
               <article
                 key={title}
+                data-aos="fade-up"
+                data-aos-duration="700"
+                data-aos-delay={index * 50}
                 className="group relative flex min-h-[104px] cursor-pointer items-center gap-4 overflow-hidden rounded-[16px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.11] via-[#0a1326]/85 to-[#081020]/90 px-5 py-4 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-250 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,210,255,0.14)] max-[620px]:min-h-[88px] max-[620px]:gap-3.5 max-[620px]:px-4 max-[620px]:py-3.5"
               >
                 {/* Subtle left inner glow */}
@@ -359,7 +389,8 @@ export default function AIAutomationPage() {
         >
           {/* Section Header */}
           <header className="mb-8 text-center">
-            <div className="mb-2.5 flex items-center justify-center gap-3">
+            <div className="mb-2.5 flex items-center justify-center gap-3" data-aos="fade-up"
+                data-aos-duration="700">
               <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
               <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
                 INDUSTRY APPLICATIONS
@@ -370,6 +401,8 @@ export default function AIAutomationPage() {
             <h2
               className="m-0 text-[clamp(1.55rem,2.7vw,2.25rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
               id="ai-industries-title"
+              data-aos="fade-up"
+                data-aos-duration="700"
             >
               Powering Innovation Across Industries
             </h2>
@@ -377,9 +410,12 @@ export default function AIAutomationPage() {
 
           {/* 4-Column Industry Cards */}
           <div className="mx-auto grid max-w-[1060px] grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[620px]:gap-3 max-[420px]:grid-cols-1">
-            {industries.map(({ title, detail, Icon, image }) => (
+            {industries.map(({ title, detail, Icon, image }, index) => (
               <article
                 key={title}
+                data-aos="fade-up"
+                data-aos-duration="600"
+                data-aos-delay={index * 50}
                 className="group relative flex min-h-[142px] items-end overflow-hidden rounded-[14px] border border-[#00c8ff]/15 bg-[#091224] shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/40 max-[620px]:min-h-[126px]"
               >
                 {/* Background Image */}
@@ -423,7 +459,8 @@ export default function AIAutomationPage() {
           aria-labelledby="ai-process-title"
         >
           {/* Section Header */}
-          <header className="mb-7">
+          <header className="mb-7" data-aos="fade-up"
+                data-aos-duration="700">
             <div className="mb-2 flex items-center gap-2.5">
               <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
                 OUR PROCESS
@@ -442,7 +479,12 @@ export default function AIAutomationPage() {
           <div className="grid grid-cols-4 gap-8 max-[960px]:grid-cols-2 max-[960px]:gap-6 max-[620px]:grid-cols-1 max-[620px]:gap-4">
             {steps.map(({ number, title, detail, Icon, iconStyle }, index) => (
               <div className="relative min-w-0" key={number}>
-                <article className="group relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]">
+                <article
+                  data-aos="fade-right"
+                  data-aos-duration="600"
+                  data-aos-delay={index * 50}
+                  className="group relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]"
+                >
                   {/* Subtle right-side cyan ambient glow */}
                   <div className="pointer-events-none absolute -right-8 -bottom-8 h-24 w-24 rounded-full bg-[#00c8ff]/12 blur-2xl" />
 
@@ -497,6 +539,8 @@ export default function AIAutomationPage() {
         <section
           className="group relative mt-14 flex min-h-[126px] items-center justify-between gap-6 overflow-hidden rounded-[18px] bg-[linear-gradient(95deg,#2e0d82_0%,#4b16b8_30%,#232185_54%,#0a5bc0_78%,#00b8f4_100%)] px-7 py-12 shadow-[0_14px_38px_rgba(0,0,0,0.45)] max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:items-start max-[768px]:gap-4 max-[620px]:mt-10 max-[620px]:px-4 max-[620px]:py-4 mb-[15px] md:mb-[50px]"
           aria-labelledby="ai-cta-title"
+          data-aos="fade-up"
+                data-aos-duration="700"
         >
           {/* Abstract Wave & Glow Backdrop (No Left Edge Border) */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -518,7 +562,9 @@ export default function AIAutomationPage() {
               />
             </span>
 
-            <div className="min-w-0">
+            <div
+              className="min-w-0"
+            >
               <h2
                 id="ai-cta-title"
                 className="m-0 text-[clamp(1.15rem,1.9vw,1.5rem)] font-bold leading-[1.25] tracking-[-0.02em] text-white max-[620px]:text-[1rem]"

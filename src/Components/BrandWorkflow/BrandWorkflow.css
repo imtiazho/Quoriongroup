@@ -1,0 +1,36 @@
+
+/* Main card */
+.quorion-brand-bridge {
+  max-width: 1200px !important;
+  margin-inline: auto !important;
+  background: #030B18 !important;
+  color: #ddeeff !important;
+}
+
+/* Center hub and brand tiles */
+.quorion-brand-bridge [class~="bg-white"] {
+  background-color: #0b1b30 !important;
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  box-shadow: 0 0 18px rgba(0, 200, 255, 0.06);
+}
+
+/* Hub inner background */
+.quorion-brand-bridge [class*="bg-[#242423]"] {
+  background-color: rgba(0, 200, 255, 0.1) !important;
+}
+
+/* Brand tile hover */
+.quorion-brand-bridge button:hover {
+  border-color: rgba(0, 200, 255, 0.7);
+  box-shadow: 0 0 22px rgba(0, 200, 255, 0.12);
+}
+
+/* Heading */
+.quorion-brand-bridge h3 {
+  color: #ddeeff !important;
+}
+
+/* Description */
+.quorion-brand-bridge p {
+  color: #9bb4ce !important;
+}

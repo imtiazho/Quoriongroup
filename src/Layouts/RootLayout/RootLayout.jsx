@@ -1,8 +1,8 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Outlet } from "react-router";
 import NavBar from "../../Components/Shared/NavBar/NavBar.jsx";
 import Footer from "../../Components/Shared/Footer/Footer.jsx";
-import ConsultationModal from "../../Components/Shared/Consultation/ConsultationModal.jsx";
+// import ConsultationModal from "../../Components/Shared/Consultation/ConsultationModal.jsx";
 import FloatingConsultationPopup from "../../Components/Shared/Consultation/FloatingConsultationPopup.jsx";
 
 export default function RootLayout() {
@@ -23,7 +23,7 @@ export default function RootLayout() {
       // Keep the dismissal for this render if session storage is unavailable.
     }
   };
-  const closeConsultation = useCallback(() => setIsConsultationOpen(false), []);
+  // const closeConsultation = useCallback(() => setIsConsultationOpen(false), []);
 
   return (
     <>
@@ -37,10 +37,10 @@ export default function RootLayout() {
           onOpen={() => setIsConsultationOpen(true)}
         />
       )}
-      <ConsultationModal
+      {/* <ConsultationModal
         isOpen={isConsultationOpen}
         onClose={closeConsultation}
-      />
+      /> */}
     </>
   );
 }

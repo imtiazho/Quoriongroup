@@ -69,14 +69,16 @@ export default function NavBar({ onOpenConsultation }) {
           ))}
         </nav>
 
-        <button
+        <a
           className="site-navbar__consultation"
           onClick={onOpenConsultation}
-          type="button"
+          target="_blank"
+          href="https://calendly.com/imtiazhos2001/30min"
+
         >
           <span>Get a Consultation</span>
           <ArrowRight aria-hidden="true" size={16} strokeWidth={2} />
-        </button>
+        </a>
 
         <button
           aria-controls="mobile-primary-navigation"
@@ -116,16 +118,16 @@ export default function NavBar({ onOpenConsultation }) {
             {label}
           </NavLink>
         ))}
-        <button
+        <a
+          target="_blank"
+          href="https://calendly.com/imtiazhos2001/30min"
           className="site-navbar__mobile-consultation"
           onClick={() => {
             closeMenu();
-            onOpenConsultation?.();
           }}
-          type="button"
         >
           Get a Consultation <ArrowRight aria-hidden="true" size={16} />
-        </button>
+        </a>
       </nav>
     </header>
   );
