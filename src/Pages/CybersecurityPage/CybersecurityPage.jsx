@@ -4,7 +4,6 @@ import {
   Check,
   Clock3,
   CloudCog,
-  Home,
   LockKeyhole,
   MessageCircle,
   Settings,
@@ -17,6 +16,7 @@ import {
 import { Link } from "react-router";
 import securityIllustration from "../../assets/images/cyber-sec.png";
 import "./CybersecurityPage.css";
+import { FaHome } from "react-icons/fa";
 
 const benefits = [
   {
@@ -130,7 +130,7 @@ export default function CybersecurityPage() {
             to="/"
             aria-label="Home"
           >
-            <Home size={14} fill="currentColor" />
+            <FaHome size={14} fill="currentColor" />
           </Link>
           <span>Services</span>
           <span aria-hidden="true">›</span>
@@ -172,7 +172,12 @@ export default function CybersecurityPage() {
             </h1>
 
             {/* Subtitle */}
-            <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="50" className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]">
+            <p
+              data-aos="fade-up"
+              data-aos-duration="700"
+              data-aos-delay="50"
+              className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]"
+            >
               Stay ahead of cyber threats with our end-to-end security
               solutions. We help you protect your data, users, and
               <br className="max-[620px]:hidden" /> business with
@@ -341,7 +346,12 @@ export default function CybersecurityPage() {
           </div>
 
           {/* Right Content Column */}
-          <div className="relative z-10 px-7 py-6 max-[960px]:px-6 max-[900px]:pt-2 max-[900px]:pb-7 max-[620px]:px-4 max-[620px]:pb-5" data-aos="fade-left" data-aos-duration="700" data-aos-delay="100">
+          <div
+            className="relative z-10 px-7 py-6 max-[960px]:px-6 max-[900px]:pt-2 max-[900px]:pb-7 max-[620px]:px-4 max-[620px]:pb-5"
+            data-aos="fade-left"
+            data-aos-duration="700"
+            data-aos-delay="100"
+          >
             <span className="block text-[10px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
               STAY SECURE, ALWAYS
             </span>
@@ -403,7 +413,12 @@ export default function CybersecurityPage() {
           <div className="grid grid-cols-4 gap-8 max-[960px]:grid-cols-2 max-[960px]:gap-6 max-[620px]:grid-cols-1 max-[620px]:gap-4">
             {process.map(({ number, title, description, Icon }, index) => (
               <div className="relative min-w-0" key={number}>
-                <article data-aos="fade-right" data-aos-duration="600" data-aos-delay={index * 50} className="group relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]">
+                <article
+                  data-aos="fade-right"
+                  data-aos-duration="600"
+                  data-aos-delay={index * 50}
+                  className="group relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]"
+                >
                   {/* Subtle right-side cyan ambient glow */}
                   <div className="pointer-events-none absolute -right-8 -bottom-8 h-24 w-24 rounded-full bg-[#00c8ff]/12 blur-2xl" />
 
@@ -529,7 +544,11 @@ export default function CybersecurityPage() {
               />
             </span>
 
-            <div className="min-w-0" data-aos="zoom-in-up" data-aos-duration="700">
+            <div
+              className="min-w-0"
+              data-aos="zoom-in-up"
+              data-aos-duration="700"
+            >
               <h2
                 id="cyber-cta-title"
                 className="m-0 text-[clamp(1.15rem,1.9vw,1.5rem)] font-bold leading-[1.25] tracking-[-0.02em] text-white max-[620px]:text-[1rem]"
@@ -543,8 +562,9 @@ export default function CybersecurityPage() {
           </div>
 
           {/* Right White Pill CTA Button */}
-          <Link
-            to="/contact"
+          <a
+            href="https://calendly.com/imtiazhos2001/30min"
+            target="_blank"
             data-aos="fade-left"
             data-aos-duration="700"
             data-aos-delay="100"
@@ -556,7 +576,7 @@ export default function CybersecurityPage() {
               strokeWidth={2.3}
               className="transition-transform duration-200 group-hover:translate-x-0.5"
             />
-          </Link>
+          </a>
         </section>
       </div>
     </main>

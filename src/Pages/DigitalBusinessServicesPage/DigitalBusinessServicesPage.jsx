@@ -5,7 +5,6 @@ import {
   Cloud,
   FileText,
   Gem,
-  Home,
   Laptop,
   Lightbulb,
   Megaphone,
@@ -22,6 +21,7 @@ import { Link } from "react-router";
 import digitalGrowthImage from "../../assets/images/digital-secvices.png";
 import ctaWaveImage from "../../assets/images/ourtimpactleft2.png";
 import "./DigitalBusinessServicesPage.css";
+import { FaHome } from "react-icons/fa";
 
 const benefits = [
   {
@@ -126,9 +126,9 @@ export default function DigitalBusinessServicesPage() {
             to="/"
             aria-label="Home"
           >
-            <Home size={14} fill="currentColor" />
+            <FaHome size={14} fill="currentColor" />
           </Link>
-          <span>Services</span>
+          <span>Home</span>
           <span aria-hidden="true">›</span>
           <span className="text-[var(--color-accent-cyan)]" aria-current="page">
             Digital Services
@@ -168,7 +168,12 @@ export default function DigitalBusinessServicesPage() {
             </h1>
 
             {/* Subtitle */}
-            <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="50" className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]">
+            <p
+              data-aos="fade-up"
+              data-aos-duration="700"
+              data-aos-delay="50"
+              className="mx-auto mt-3 mb-9 max-w-[660px] text-[.9rem] leading-[1.6] text-[#b5c4d8] max-[620px]:text-[.82rem]"
+            >
               From strategy to execution, we provide comprehensive digital
               services to help you
               <br className="max-[620px]:hidden" /> build a stronger online
@@ -223,7 +228,6 @@ export default function DigitalBusinessServicesPage() {
         >
           {/* Section Header */}
           <header className="mb-8 text-center max-[620px]:mb-6">
-
             <div
               className="mb-2.5 flex items-center justify-center gap-3"
               data-aos="fade-up"
@@ -251,7 +255,8 @@ export default function DigitalBusinessServicesPage() {
             <p
               data-aos="fade-up"
               data-aos-duration="700"
-              className="mx-auto mt-2.5 mb-0 max-w-[540px] text-[0.86rem] leading-[1.55] text-[#a9bdd6] max-[620px]:text-[0.78rem]">
+              className="mx-auto mt-2.5 mb-0 max-w-[540px] text-[0.86rem] leading-[1.55] text-[#a9bdd6] max-[620px]:text-[0.78rem]"
+            >
               Everything you need to thrive in the digital landscape.
             </p>
           </header>
@@ -306,7 +311,11 @@ export default function DigitalBusinessServicesPage() {
           aria-labelledby="digital-partner-title"
         >
           {/* Left Image */}
-          <div className="min-w-0 overflow-hidden rounded-[16px]" data-aos="fade-right" data-aos-duration="700">
+          <div
+            className="min-w-0 overflow-hidden rounded-[16px]"
+            data-aos="fade-right"
+            data-aos-duration="700"
+          >
             <img
               src={digitalGrowthImage}
               alt="Digital dashboard with a rising growth chart and connected business icons"
@@ -315,7 +324,12 @@ export default function DigitalBusinessServicesPage() {
           </div>
 
           {/* Right Content Column */}
-          <div className="min-w-0" data-aos="fade-left" data-aos-duration="700" data-aos-delay="100">
+          <div
+            className="min-w-0"
+            data-aos="fade-left"
+            data-aos-duration="700"
+            data-aos-delay="100"
+          >
             {/* Eyebrow */}
             <div className="mb-2 flex items-center gap-2.5">
               <span className="text-[10.5px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
@@ -396,7 +410,12 @@ export default function DigitalBusinessServicesPage() {
           <div className="grid grid-cols-4 gap-8 max-[960px]:grid-cols-2 max-[960px]:gap-6 max-[620px]:grid-cols-1 max-[620px]:gap-4">
             {process.map(({ number, title, description, Icon }, index) => (
               <div className="relative min-w-0" key={number}>
-                <article data-aos="fade-right" data-aos-duration="600" data-aos-delay={index * 50} className="group digital-page__step relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]">
+                <article
+                  data-aos="fade-right"
+                  data-aos-duration="600"
+                  data-aos-delay={index * 50}
+                  className="group digital-page__step relative flex min-h-[154px] items-start gap-3.5 overflow-hidden rounded-[15px] border border-[#00c8ff]/20 bg-gradient-to-br from-[#07182e]/90 via-[#081326]/90 to-[#061c33]/85 px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,200,255,0.14)] max-[620px]:min-h-[126px]"
+                >
                   {/* Subtle right-side cyan ambient glow */}
                   <div className="pointer-events-none absolute -right-8 -bottom-8 h-24 w-24 rounded-full bg-[#00c8ff]/12 blur-2xl" />
 
@@ -509,7 +528,11 @@ export default function DigitalBusinessServicesPage() {
           </div>
 
           {/* Left Icon + Text */}
-          <div className="digital-page__cta-copy relative z-10 flex min-w-0 items-center gap-4 max-[620px]:gap-3" data-aos="zoom-in-up" data-aos-duration="700">
+          <div
+            className="digital-page__cta-copy relative z-10 flex min-w-0 items-center gap-4 max-[620px]:gap-3"
+            data-aos="zoom-in-up"
+            data-aos-duration="700"
+          >
             <span className="digital-page__cta-gem grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-sm max-[620px]:h-[36px] max-[620px]:w-[36px]">
               <Gem
                 size={22}
@@ -532,11 +555,12 @@ export default function DigitalBusinessServicesPage() {
           </div>
 
           {/* Right White Pill CTA Button */}
-          <Link
+          <a
+            href="https://calendly.com/imtiazhos2001/30min"
+            target="_blank"
             data-aos="fade-left"
             data-aos-duration="700"
             data-aos-delay="100"
-            to="/contact"
             className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[0.82rem] font-semibold text-[#071324] no-underline shadow-[0_6px_20px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f4f8ff] hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)] max-[768px]:w-full max-[620px]:min-h-[38px] max-[620px]:px-4 max-[620px]:text-[0.76rem]"
           >
             <span>Get a Consultation</span>
@@ -545,7 +569,7 @@ export default function DigitalBusinessServicesPage() {
               strokeWidth={2.3}
               className="transition-transform duration-200 group-hover:translate-x-0.5"
             />
-          </Link>
+          </a>
         </section>
       </div>
     </main>

@@ -12,7 +12,6 @@ export default function Taglines() {
     overflow-hidden
     rounded-2xl sm:rounded-3xl
   "
-  
       data-aos="zoom-in-up"
       data-aos-duration="700"
       style={{
@@ -22,7 +21,7 @@ export default function Taglines() {
       }}
     >
       <div
-    className="
+        className="
       relative z-10 flex w-full
       flex-col items-center justify-center
       gap-6
@@ -33,16 +32,16 @@ export default function Taglines() {
 
       lg:px-12 lg:py-14
     "
-  >
-    {/* Heading & Description */}
-    <div
-      className="
+      >
+        {/* Heading & Description */}
+        <div
+          className="
         flex min-w-0 max-w-[620px]
         flex-col items-center
       "
-    >
-      <h2
-        className="
+        >
+          <h2
+            className="
           text-[25px] leading-[1.2]
           md:font-extrabold tracking-[-0.8px]
           text-white
@@ -53,16 +52,14 @@ export default function Taglines() {
           lg:leading-[1.18]
           font-semibold
         "
-        id="quorion-taglines-title"
-      >
-        Ready to transform your 
-        <span className="block">
-          business?
-        </span>
-      </h2>
+            id="quorion-taglines-title"
+          >
+            Ready to transform your
+            <span className="block">business?</span>
+          </h2>
 
-      <p
-        className="
+          <p
+            className="
           mt-3 max-w-[460px]
           text-[13px] leading-relaxed
           font-normal
@@ -70,14 +67,16 @@ export default function Taglines() {
           sm:text-[15px]
           lg:text-base
         "
-      >
-        Let’s build something extraordinary together.
-      </p>
-    </div>
+          >
+            Let’s build something extraordinary together.
+          </p>
+        </div>
 
-    {/* CTA Button */}
-    <Link
-      className="
+        {/* CTA Button */}
+        <a
+          href="https://calendly.com/imtiazhos2001/30min"
+          target="_blank"
+          className="
         group inline-flex
         w-fit max-w-full shrink-0
         items-center justify-center
@@ -100,22 +99,21 @@ export default function Taglines() {
         sm:px-6 sm:text-sm
         lg:px-7 lg:text-[15px]
       "
-      to="/contact"
-    >
-      <span>Get a Free Consultation</span>
+        >
+          <span>Get a Free Consultation</span>
 
-      <ArrowRight
-        aria-hidden="true"
-        size={18}
-        strokeWidth={2.5}
-        className="
+          <ArrowRight
+            aria-hidden="true"
+            size={18}
+            strokeWidth={2.5}
+            className="
           shrink-0
           transition-transform duration-300
           group-hover:translate-x-1
         "
-      />
-    </Link>
-  </div>
+          />
+        </a>
+      </div>
     </div>
   );
 }

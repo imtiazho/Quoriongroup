@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import "./NavBar.css";
+import logo from '../../../assets/logos/full-logo.png';
 
 const navigationLinks = [
   { label: "Home", to: "/", end: true },
@@ -46,12 +47,13 @@ export default function NavBar({ onOpenConsultation }) {
     >
       <div className="site-navbar__inner">
         <Link
-          className="site-navbar__brand"
+          className="site-navbar__brand w-[120px]"
           to="/"
           aria-label="Quorion home"
           onClick={closeMenu}
         >
-          <span className="site-navbar__brand-accent">Q</span>uorion
+          {/* <span className="site-navbar__brand-accent">Q</span>uorion */}
+          <img src={logo} alt="" />
         </Link>
 
         <nav className="site-navbar__desktop-nav" aria-label="Main navigation">

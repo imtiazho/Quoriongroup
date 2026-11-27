@@ -81,6 +81,29 @@ html {
   min-height: 100%;
   background: var(--color-bg-primary);
   scroll-behavior: smooth;
+  scrollbar-color: #1689e8 #060f20;
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar:vertical {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track:vertical {
+  background-color: #060f20;
+  border-left: 1px solid rgb(0 200 255 / 5%);
+}
+
+html::-webkit-scrollbar-thumb:vertical {
+  border: 2px solid #060f20;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #00c8ff 0%, #1a6bff 100%);
+  transition: box-shadow 180ms ease, filter 180ms ease;
+}
+
+html::-webkit-scrollbar-thumb:vertical:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 9px rgb(0 200 255 / 48%);
 }
 
 body {

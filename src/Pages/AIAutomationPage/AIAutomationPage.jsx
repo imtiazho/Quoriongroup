@@ -8,7 +8,6 @@ import {
   Cpu,
   GraduationCap,
   HeartPulse,
-  Home,
   Landmark,
   MessageCircle,
   Rocket,
@@ -18,6 +17,8 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
+import { FaHome } from "react-icons/fa";
+
 import { Link } from "react-router";
 import aiIllustration from "../../assets/images/outAISol.png";
 import healthcareImage from "../../assets/images/health-care.jpg";
@@ -148,9 +149,9 @@ export default function AIAutomationPage() {
             to="/"
             aria-label="Home"
           >
-            <Home size={14} fill="currentColor" />
+            <FaHome size={14} fill="currentColor" />
           </Link>
-          <span>Services</span>
+          <span>Home</span>
           <span aria-hidden="true">›</span>
           <span className="text-[var(--color-accent-cyan)]" aria-current="page">
             AI &amp; Automation
@@ -314,8 +315,11 @@ export default function AIAutomationPage() {
         >
           {/* Section Header */}
           <header className="mb-8 text-center">
-            <div className="mb-2.5 flex items-center justify-center gap-3" data-aos="fade-up"
-              data-aos-duration="700">
+            <div
+              className="mb-2.5 flex items-center justify-center gap-3"
+              data-aos="fade-up"
+              data-aos-duration="700"
+            >
               <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
               <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
                 OUR SERVICES
@@ -326,14 +330,17 @@ export default function AIAutomationPage() {
             <h2
               className="m-0 text-[clamp(1.55rem,2.7vw,2.25rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
               id="ai-services-title"
-               data-aos="fade-up"
+              data-aos="fade-up"
               data-aos-duration="700"
             >
               Comprehensive AI &amp; Automation Services
             </h2>
 
-            <p className="mt-2 mb-0 text-[0.88rem] text-[#a9bcd4] max-[620px]:text-[0.8rem]"  data-aos="fade-up"
-              data-aos-duration="700">
+            <p
+              className="mt-2 mb-0 text-[0.88rem] text-[#a9bcd4] max-[620px]:text-[0.8rem]"
+              data-aos="fade-up"
+              data-aos-duration="700"
+            >
               End-to-end solutions to help you innovate, automate, and grow.
             </p>
           </header>
@@ -389,8 +396,11 @@ export default function AIAutomationPage() {
         >
           {/* Section Header */}
           <header className="mb-8 text-center">
-            <div className="mb-2.5 flex items-center justify-center gap-3" data-aos="fade-up"
-                data-aos-duration="700">
+            <div
+              className="mb-2.5 flex items-center justify-center gap-3"
+              data-aos="fade-up"
+              data-aos-duration="700"
+            >
               <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
               <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
                 INDUSTRY APPLICATIONS
@@ -402,7 +412,7 @@ export default function AIAutomationPage() {
               className="m-0 text-[clamp(1.55rem,2.7vw,2.25rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
               id="ai-industries-title"
               data-aos="fade-up"
-                data-aos-duration="700"
+              data-aos-duration="700"
             >
               Powering Innovation Across Industries
             </h2>
@@ -459,8 +469,7 @@ export default function AIAutomationPage() {
           aria-labelledby="ai-process-title"
         >
           {/* Section Header */}
-          <header className="mb-7" data-aos="fade-up"
-                data-aos-duration="700">
+          <header className="mb-7" data-aos="fade-up" data-aos-duration="700">
             <div className="mb-2 flex items-center gap-2.5">
               <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
                 OUR PROCESS
@@ -540,7 +549,7 @@ export default function AIAutomationPage() {
           className="group relative mt-14 flex min-h-[126px] items-center justify-between gap-6 overflow-hidden rounded-[18px] bg-[linear-gradient(95deg,#2e0d82_0%,#4b16b8_30%,#232185_54%,#0a5bc0_78%,#00b8f4_100%)] px-7 py-12 shadow-[0_14px_38px_rgba(0,0,0,0.45)] max-[768px]:min-h-0 max-[768px]:flex-col max-[768px]:items-start max-[768px]:gap-4 max-[620px]:mt-10 max-[620px]:px-4 max-[620px]:py-4 mb-[15px] md:mb-[50px]"
           aria-labelledby="ai-cta-title"
           data-aos="fade-up"
-                data-aos-duration="700"
+          data-aos-duration="700"
         >
           {/* Abstract Wave & Glow Backdrop (No Left Edge Border) */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -562,9 +571,7 @@ export default function AIAutomationPage() {
               />
             </span>
 
-            <div
-              className="min-w-0"
-            >
+            <div className="min-w-0">
               <h2
                 id="ai-cta-title"
                 className="m-0 text-[clamp(1.15rem,1.9vw,1.5rem)] font-bold leading-[1.25] tracking-[-0.02em] text-white max-[620px]:text-[1rem]"
@@ -578,8 +585,9 @@ export default function AIAutomationPage() {
           </div>
 
           {/* Right White Pill CTA Button */}
-          <Link
-            to="/contact"
+          <a
+            href="https://calendly.com/imtiazhos2001/30min"
+            target="_blank"
             className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[0.82rem] font-semibold text-[#071324] no-underline shadow-[0_6px_20px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f4f8ff] hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)] max-[768px]:w-full max-[620px]:min-h-[38px] max-[620px]:px-4 max-[620px]:text-[0.76rem]"
           >
             <span>Get a Consultation</span>
@@ -588,7 +596,7 @@ export default function AIAutomationPage() {
               strokeWidth={2.3}
               className="transition-transform duration-200 group-hover:translate-x-0.5"
             />
-          </Link>
+          </a>
         </section>
       </div>
     </main>
