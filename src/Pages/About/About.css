@@ -1,0 +1,25 @@
+.about-page {
+  background:
+    radial-gradient(ellipse at -3% 18%, rgb(109 20 204 / 13%), transparent 25rem),
+    radial-gradient(ellipse at 100% 12%, rgb(0 129 255 / 12%), transparent 28rem),
+    var(--color-bg-primary);
+}
+.about-page::before,
+.about-page::after {
+  position: absolute;
+  z-index: 0;
+  width: 34rem;
+  height: 38rem;
+  pointer-events: none;
+  content: "";
+  filter: blur(75px);
+  opacity: 0.11;
+}
+.about-page::before { top: 15rem; left: -35rem; background: #8c35ff; }
+.about-page::after { top: 48rem; right: -36rem; background: #0078ff; }
+.about-page__eyebrow--centered::after {
+  width: 1.5rem;
+  height: 1px;
+  background: var(--color-accent-cyan);
+  content: "";
+}

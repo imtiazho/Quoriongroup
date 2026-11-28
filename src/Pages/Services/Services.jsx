@@ -1,29 +1,25 @@
-
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Bot,
   ShieldCheck,
   Cloud,
   Workflow,
-  BrainCircuit,
-  Cog,
-  LockKeyhole,
-  Fingerprint,
   Globe,
-  Database,
-  Code2,
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
+import './Services.css';
 
 const services = [
   {
     id: "ai-automation",
+    route: "/services/ai-automation",
     number: "01",
     label: "INTELLIGENT TECHNOLOGY",
     title: "AI & Automation",
     description:
-      "Transform the way your business operates with intelligent automation and AI-powered solutions designed to save time, reduce manual work, and improve productivity.",
+      "Transform how your business operates with intelligent automation and AI-powered solutions designed to save time, reduce manual work, and boost productivity.",
     icon: Bot,
     features: [
       "AI-Powered Solutions",
@@ -32,10 +28,11 @@ const services = [
       "Business Process Optimization",
     ],
     technologies: ["AI Integration", "Automation", "Smart Workflows"],
-    gradient: "from-[#00C8FF]/15 to-[#1A6BFF]/5",
+    gradient: "from-[#00d2ff]/20 via-[#287cff]/10 to-[#9333ea]/15",
   },
   {
     id: "cybersecurity",
+    route: "/services/cybersecurity",
     number: "02",
     label: "DIGITAL PROTECTION",
     title: "Cybersecurity",
@@ -49,10 +46,11 @@ const services = [
       "Infrastructure Security",
     ],
     technologies: ["Security", "Risk Management", "Protection"],
-    gradient: "from-[#1A6BFF]/15 to-[#00C8FF]/5",
+    gradient: "from-[#287cff]/20 via-[#00d2ff]/10 to-[#9333ea]/15",
   },
   {
     id: "digital-business",
+    route: "/contact?service=digital-business",
     number: "03",
     label: "DIGITAL TRANSFORMATION",
     title: "Digital Business Services",
@@ -66,7 +64,7 @@ const services = [
       "Database Management",
     ],
     technologies: ["Web Technology", "Integration", "Digital Growth"],
-    gradient: "from-[#00C8FF]/15 to-[#1A6BFF]/5",
+    gradient: "from-[#00d2ff]/20 via-[#3b82f6]/10 to-[#9333ea]/15",
   },
 ];
 
@@ -84,7 +82,7 @@ const benefits = [
       "A security-conscious approach to building reliable digital experiences.",
   },
   {
-    icon: TrendingUpIcon,
+    icon: Globe,
     title: "Scalable Technology",
     description:
       "Flexible solutions designed to evolve as your business needs change.",
@@ -97,73 +95,111 @@ const benefits = [
   },
 ];
 
-function TrendingUpIcon(props) {
-  return <Globe {...props} />;
-}
+const approachSteps = [
+  ["01", "Understand", "Discover your business needs."],
+  ["02", "Strategize", "Build the right technology roadmap."],
+  ["03", "Implement", "Turn ideas into working solutions."],
+  ["04", "Optimize", "Improve and grow continuously."],
+];
 
-const ServiceLabel = ({ children }) => (
-  <div className="mb-4 flex items-center gap-3">
-    <span className="h-[3px] w-6 rounded-full bg-[#00C8FF]" />
-    <span className="text-xs font-semibold tracking-wider text-[#00C8FF]">
-      {children}
-    </span>
-  </div>
-);
+function Eyebrow({ children, lined = false, className = "" }) {
+  if (lined) {
+    return (
+      <div
+        className={`mb-2.5 flex items-center justify-center gap-3 ${className}`}
+      >
+        <span className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#00c8ff]/50" />
+        <span className="text-[11px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
+          {children}
+        </span>
+        <span className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#00c8ff]/50" />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`mb-2 flex w-max items-center gap-2.5 text-[11px] leading-[1.3] font-bold tracking-[0.22em] text-[#00d2ff] uppercase ${className}`}
+    >
+      <span>{children}</span>
+    </div>
+  );
+}
 
 const Services = () => {
   return (
-    <main className="relative w-full overflow-hidden bg-[#030B18] text-[#DDEEFF]">
+    <main className="services-page relative isolate overflow-hidden pt-[78px] pb-16 text-[#ddeeff] max-[620px]:pt-[74px] md:pb-24">
+      {/* Subtle Ambient Rings */}
+      <div className="pointer-events-none absolute top-[100px] right-[-180px] h-[420px] w-[420px] rounded-full border border-[#00c8ff]/10" />
+      <div className="pointer-events-none absolute top-[160px] right-[-120px] h-[290px] w-[290px] rounded-full border border-[#3b82f6]/10" />
 
-      {/* Background Decoration */}
-      <div className="pointer-events-none absolute -right-40 top-20 size-[450px] rounded-full border border-[#00C8FF]/10" />
-      <div className="pointer-events-none absolute -right-24 top-36 size-[300px] rounded-full border border-[#1A6BFF]/10" />
+      <div className="relative z-[1] mx-auto w-[min(calc(100%_-_7rem),1160px)] max-[900px]:w-[min(calc(100%_-_3rem),760px)] max-[620px]:w-[calc(100%_-_2rem)] max-[380px]:w-[calc(100%_-_1.5rem)]">
+        {/* Hero / Introduction */}
+        <section
+          className="relative overflow-hidden px-2 pt-12 pb-14 text-center md:pt-16 md:pb-18"
+          aria-labelledby="services-hero-title"
+        >
+          <div className="relative mx-auto max-w-[1060px]">
+            <Eyebrow lined data-aos="fade-down" data-aos-duration="700">
+              OUR SERVICES
+            </Eyebrow>
 
-      <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-6">
-
-        {/* Page Introduction */}
-        <section className="pb-14 pt-16 md:pb-20 md:pt-20">
-          <div className="max-w-2xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#00C8FF]/30 bg-[#00C8FF]/5 px-4 py-2">
-              <span className="size-2 rounded-full bg-[#00C8FF]" />
-              <span className="text-xs font-semibold tracking-wide text-[#00C8FF]">
-                OUR SERVICES
-              </span>
-            </div>
-
-            <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-              Technology That
-              <br />
-              Moves Your Business{" "}
-              <span className="bg-gradient-to-r from-[#00C8FF] to-[#1A6BFF] bg-clip-text text-transparent">
+            <h1
+              id="services-hero-title"
+              data-aos="fade-up"
+              data-aos-duration="700"
+              className="m-0 text-[clamp(1.85rem,3.6vw,2.85rem)] leading-[1.15] font-bold tracking-[-0.035em] text-[#f1f4fc] max-[620px]:text-[clamp(1.75rem,8vw,2.25rem)]"
+            >
+              Technology That Moves Your Business{" "}
+              <span className="bg-gradient-to-r from-[#00d2ff] via-[#3b82f6] to-[#9333ea] bg-clip-text text-transparent">
                 Forward
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-[#9BB4CE] sm:text-base">
-              From intelligent automation to advanced security and
-              digital transformation, we deliver technology solutions
-              that help businesses work smarter and grow stronger.
+            <p
+              data-aos="fade-up"
+              data-aos-duration="700"
+              data-aos-delay="50"
+              className="mx-auto mt-3.5 mb-0 max-w-[660px] text-[0.92rem] leading-[1.65] text-[#b5c4d8] max-[620px]:text-[0.84rem]"
+            >
+              From intelligent automation to advanced security and digital
+              transformation, we deliver technology solutions that help
+              businesses work smarter and grow stronger.
             </p>
           </div>
         </section>
 
-        {/* Services Overview */}
-        <section className="pb-20">
-          <div className="mb-10">
-            <ServiceLabel>WHAT WE DO</ServiceLabel>
+        {/* Core Services */}
+        <section
+          className="relative mt-4"
+          id="core-services"
+          aria-labelledby="core-services-title"
+        >
+          <header className="mb-8 text-center">
+            <Eyebrow lined data-aos="fade-up" data-aos-duration="700">
+              WHAT WE DO
+            </Eyebrow>
 
-            <h2 className="text-2xl font-bold sm:text-3xl">
-              Our Core{" "}
-              <span className="text-[#00C8FF]">Services</span>
+            <h2
+              id="core-services-title"
+              data-aos="fade-up"
+              data-aos-duration="700"
+              className="m-0 text-[clamp(1.55rem,2.7vw,2.25rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
+            >
+              Our Core Services
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-7 text-[#9BB4CE]">
-              Three areas of expertise. One technology partner.
-              Explore how we can help your business move forward.
+            <p
+              data-aos="fade-up"
+              data-aos-duration="700"
+              className="mx-auto mt-2 mb-0 max-w-[580px] text-[0.88rem] text-[#a9bcd4] max-[620px]:text-[0.8rem]"
+            >
+              Three areas of expertise. One technology partner. Explore how we
+              can help your business move forward.
             </p>
-          </div>
+          </header>
 
-          <div className="space-y-7">
+          <div className="space-y-6">
             {services.map((service, index) => {
               const Icon = service.icon;
 
@@ -171,88 +207,96 @@ const Services = () => {
                 <article
                   key={service.id}
                   id={service.id}
-                  className="group relative overflow-hidden rounded-2xl border border-[#00C8FF]/20 bg-[#060F20] transition duration-300 hover:border-[#00C8FF]/60 hover:shadow-[0_0_35px_rgba(0,200,255,0.07)]"
+                  data-aos="fade-up"
+                  data-aos-duration="700"
+                  data-aos-delay={index * 50}
+                  className="group relative overflow-hidden rounded-[18px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.11] via-[#0a1326]/85 to-[#081020]/90 shadow-[0_12px_32px_rgba(0,0,0,0.42)] backdrop-blur-md transition-all duration-300 hover:border-[#00d2ff]/45 hover:shadow-[0_16px_40px_rgba(0,210,255,0.12)]"
                 >
-                  {/* Card Glow */}
-                  <div className={`pointer-events-none absolute -right-20 -top-28 size-80 rounded-full bg-gradient-to-br ${service.gradient} blur-3xl transition duration-500 group-hover:scale-125`} />
+                  <div
+                    className={`pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-gradient-to-br ${service.gradient} opacity-75 blur-3xl transition-transform duration-500 group-hover:scale-110`}
+                  />
 
-                  <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:p-10">
-
-                    {/* Left Content */}
+                  <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
+                    {/* Left Column */}
                     <div>
-                      <div className="mb-7 flex items-center justify-between">
-                        <span className="text-sm font-bold tracking-widest text-[#00C8FF]">
+                      <div className="mb-5 flex items-center justify-between gap-3">
+                        <span className="text-[0.8rem] font-bold tracking-[0.18em] text-[#00d2ff]">
                           {service.number}
                         </span>
 
-                        <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[10px] font-semibold tracking-wider text-[#9BB4CE]">
+                        <span className="rounded-full border border-[#00c8ff]/20 bg-[#07192e]/85 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-[#a9bcd4] uppercase">
                           {service.label}
                         </span>
                       </div>
 
-                      <div className="mb-6 grid size-16 place-items-center rounded-2xl border border-[#00C8FF]/30 bg-[#00C8FF]/10 text-[#00C8FF] transition duration-300 group-hover:shadow-[0_0_25px_rgba(0,200,255,0.15)]">
-                        <Icon size={32} strokeWidth={1.7} />
+                      <div className="mb-5 grid h-[52px] w-[52px] place-items-center rounded-full border border-[#00c8ff]/25 bg-[#07192e]/90 text-[#00d2ff] shadow-[inset_0_0_14px_rgba(0,200,255,0.16)] transition-transform duration-250 group-hover:scale-105">
+                        <Icon size={24} strokeWidth={2.1} />
                       </div>
 
-                      <h3 className="text-2xl font-bold sm:text-3xl">
+                      <h3 className="m-0 text-[clamp(1.35rem,2.2vw,1.8rem)] leading-[1.2] font-bold tracking-[-0.025em] text-[#f1f4fc]">
                         {service.title}
                       </h3>
 
-                      <p className="mt-4 max-w-xl text-sm leading-7 text-[#9BB4CE]">
+                      <p className="mt-3 mb-0 max-w-[540px] text-[0.88rem] leading-[1.65] text-[#b5c4d8] max-[620px]:text-[0.82rem]">
                         {service.description}
                       </p>
 
-                      <div className="mt-7 flex flex-wrap gap-2">
+                      <div className="mt-5 flex flex-wrap gap-2">
                         {service.technologies.map((technology) => (
                           <span
                             key={technology}
-                            className="rounded-full border border-[#00C8FF]/15 bg-[#00C8FF]/5 px-3 py-1.5 text-xs text-[#9BB4CE]"
+                            className="rounded-full border border-[#00c8ff]/20 bg-[#07192e]/80 px-3 py-1 text-[0.73rem] font-medium text-[#9fb1c8]"
                           >
                             {technology}
                           </span>
                         ))}
                       </div>
 
-                      <a
-                        href={`/contact?service=${service.id}`}
-                        className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-[#00C8FF] transition hover:gap-5"
+                      <Link
+                        to={service.route}
+                        className="group/link mt-6 inline-flex items-center gap-2 text-[0.84rem] font-semibold text-[#00d2ff] no-underline transition-colors hover:text-[#66e3ff]"
                       >
-                        Discuss This Service
-                        <ArrowRight size={18} />
-                      </a>
+                        <span>Explore {service.title}</span>
+                        <ArrowRight
+                          size={16}
+                          strokeWidth={2.2}
+                          className="transition-transform duration-200 group-hover/link:translate-x-1"
+                        />
+                      </Link>
                     </div>
 
-                    {/* Right Features */}
-                    <div className="flex flex-col justify-center rounded-xl border border-white/[0.06] bg-[#030B18]/70 p-6 sm:p-8">
-                      <h4 className="mb-6 text-base font-bold">
-                        What We Offer
-                      </h4>
+                    {/* Right Column: Capabilities */}
+                    <div className="flex flex-col justify-between rounded-[14px] border border-[#00c8ff]/15 bg-[#050d1c]/80 p-5 sm:p-6">
+                      <div>
+                        <h4 className="mt-0 mb-4 text-[0.92rem] font-semibold tracking-[-0.01em] text-[#f1f4fc]">
+                          What We Offer
+                        </h4>
 
-                      <div className="space-y-5">
-                        {service.features.map((feature) => (
-                          <div
-                            key={feature}
-                            className="flex items-center gap-3"
-                          >
-                            <CheckCircle2
-                              size={19}
-                              className="shrink-0 text-[#00C8FF]"
-                            />
-                            <span className="text-sm text-[#DDEEFF]">
-                              {feature}
-                            </span>
-                          </div>
-                        ))}
+                        <ul className="m-0 list-none space-y-3 p-0">
+                          {service.features.map((feature) => (
+                            <li
+                              key={feature}
+                              className="flex items-center gap-3 text-[0.83rem] text-[#ddeeff]"
+                            >
+                              <CheckCircle2
+                                size={17}
+                                strokeWidth={2.1}
+                                className="shrink-0 text-[#00d2ff]"
+                              />
+                              <span>{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
 
-                      <div className="mt-8 h-px bg-gradient-to-r from-[#00C8FF]/40 to-transparent" />
-
-                      <p className="mt-5 text-xs leading-6 text-[#7893AF]">
-                        Thoughtfully designed solutions to help
-                        your business achieve more with technology.
-                      </p>
+                      <div>
+                        <div className="mt-6 h-px bg-gradient-to-r from-[#00c8ff]/35 via-[#3b82f6]/20 to-transparent" />
+                        <p className="mt-3.5 mb-0 text-[0.75rem] leading-[1.55] text-[#9fb1c8]">
+                          Thoughtfully designed solutions to help your business
+                          achieve more with technology.
+                        </p>
+                      </div>
                     </div>
-
                   </div>
                 </article>
               );
@@ -260,142 +304,163 @@ const Services = () => {
           </div>
         </section>
 
-        {/* Why Our Services */}
-        <section className="border-t border-[#00C8FF]/10 py-16 md:py-20">
-          <div className="mb-10 text-center">
-            <ServiceLabel>THE QUORION ADVANTAGE</ServiceLabel>
+        {/* The Quorion Advantage */}
+        <section
+          className="relative mt-16 max-[620px]:mt-12"
+          aria-labelledby="why-services-title"
+        >
+          <header className="mb-8 text-center">
+            <Eyebrow lined data-aos="fade-up" data-aos-duration="700">
+              THE QUORION ADVANTAGE
+            </Eyebrow>
 
-            <h2 className="text-3xl font-bold sm:text-4xl">
-              More Than Just{" "}
-              <span className="text-[#00C8FF]">Technology</span>
+            <h2
+              id="why-services-title"
+              data-aos="fade-up"
+              data-aos-duration="700"
+              className="m-0 text-[clamp(1.55rem,2.7vw,2.25rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
+            >
+              More Than Just Technology
             </h2>
 
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#9BB4CE]">
-              We focus on creating meaningful solutions that
-              deliver lasting value to your business.
+            <p
+              data-aos="fade-up"
+              data-aos-duration="700"
+              className="mx-auto mt-2 mb-0 max-w-[580px] text-[0.88rem] text-[#a9bcd4] max-[620px]:text-[0.8rem]"
+            >
+              We focus on creating meaningful solutions that deliver lasting value
+              to your business.
             </p>
-          </div>
+          </header>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map((benefit, index) => {
-              const Icon = benefit.icon;
-
-              return (
-                <div
-                  key={index}
-                  className="group rounded-2xl border border-[#00C8FF]/20 bg-gradient-to-br from-[#0B1B30]/80 to-[#060F20] p-6 transition duration-300 hover:-translate-y-2 hover:border-[#00C8FF]/60"
-                >
-                  <div className="mb-5 grid size-12 place-items-center rounded-xl bg-[#00C8FF]/10 text-[#00C8FF] transition group-hover:bg-[#00C8FF]/20">
-                    <Icon size={25} />
-                  </div>
-
-                  <h3 className="text-base font-bold">
-                    {benefit.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-6 text-[#9BB4CE]">
-                    {benefit.description}
-                  </p>
+          <div className="mx-auto grid max-w-[1060px] grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[620px]:grid-cols-1 max-[620px]:gap-3.5">
+            {benefits.map(({ icon: Icon, title, description }, index) => (
+              <article
+                key={title}
+                data-aos="fade-up"
+                data-aos-duration="700"
+                data-aos-delay={index * 50}
+                className="group rounded-[16px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.11] via-[#0a1326]/85 to-[#081020]/90 p-5 text-center shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-250 hover:-translate-y-0.5 hover:border-[#00d2ff]/45 hover:shadow-[0_14px_36px_rgba(0,210,255,0.14)]"
+              >
+                <div className="mx-auto mb-4 grid h-[48px] w-[48px] place-items-center rounded-full border border-[#00c8ff]/20 bg-[#07192e]/90 text-[#00d2ff] shadow-[inset_0_0_14px_rgba(0,200,255,0.16)] transition-transform duration-250 group-hover:scale-105">
+                  <Icon size={22} strokeWidth={2.2} />
                 </div>
-              );
-            })}
+
+                <h3 className="m-0 text-[0.92rem] font-semibold leading-[1.3] text-[#f1f4fc]">
+                  {title}
+                </h3>
+
+                <p className="mt-2 mb-0 text-[0.78rem] leading-[1.5] text-[#9fb1c8]">
+                  {description}
+                </p>
+              </article>
+            ))}
           </div>
         </section>
 
         {/* Our Approach */}
-        <section className="border-t border-[#00C8FF]/10 py-16 md:py-20">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <section
+          className="relative mt-16 border-t border-[#00c8ff]/15 pt-14 max-[900px]:mt-12 max-[900px]:pt-10"
+          aria-labelledby="services-approach-title"
+        >
+          <div className="grid grid-cols-[0.9fr_1.1fr] items-center gap-10 max-[900px]:grid-cols-1 max-[900px]:gap-8">
+            <div data-aos="fade-right" data-aos-duration="700">
+              <Eyebrow>OUR APPROACH</Eyebrow>
 
-            <div>
-              <ServiceLabel>OUR APPROACH</ServiceLabel>
-
-              <h2 className="text-3xl font-bold leading-tight sm:text-4xl">
-                From Challenges
-                <br />
-                To{" "}
-                <span className="text-[#00C8FF]">
+              <h2
+                id="services-approach-title"
+                className="mt-2 mb-3.5 text-[clamp(1.55rem,2.7vw,2.2rem)] leading-[1.15] font-bold tracking-[-0.03em] text-[#f1f4fc] max-[620px]:text-[1.45rem]"
+              >
+                From Challenges To{" "}
+                <span className="bg-gradient-to-r from-[#00d2ff] via-[#3b82f6] to-[#9333ea] bg-clip-text text-transparent">
                   Smart Solutions
                 </span>
               </h2>
 
-              <p className="mt-5 max-w-lg text-sm leading-7 text-[#9BB4CE]">
-                We take the time to understand your business,
-                identify opportunities, and deliver solutions
-                that align with your goals.
+              <p className="m-0 max-w-[460px] text-[0.88rem] leading-[1.65] text-[#b5c4d8] max-[620px]:text-[0.82rem]">
+                We take the time to understand your business, identify
+                opportunities, and deliver solutions that align with your goals.
               </p>
             </div>
 
-            <div className="space-y-4">
-              {[
-                ["01", "Understand", "Discover your business needs."],
-                ["02", "Strategize", "Build the right technology roadmap."],
-                ["03", "Implement", "Turn ideas into working solutions."],
-                ["04", "Optimize", "Improve and grow continuously."],
-              ].map(([number, title, description]) => (
-                <div
+            <div className="space-y-3.5">
+              {approachSteps.map(([number, title, description], index) => (
+                <article
                   key={number}
-                  className="flex items-center gap-5 rounded-xl border border-white/[0.07] bg-[#060F20] p-5 transition hover:border-[#00C8FF]/40"
+                  data-aos="fade-left"
+                  data-aos-duration="650"
+                  data-aos-delay={index * 50}
+                  className="group flex items-center gap-4 rounded-[14px] border border-[#00c8ff]/20 bg-gradient-to-r from-[#00c8ff]/[0.1] via-[#0a1326]/85 to-[#081020]/90 px-4 py-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-250 hover:-translate-y-0.5 hover:border-[#00d2ff]/45"
                 >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full border border-[#00C8FF]/40 bg-[#00C8FF]/10 text-sm font-bold text-[#00C8FF]">
+                  <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full border border-[#00c8ff]/25 bg-[#07192e]/90 text-[0.78rem] font-bold text-[#00d2ff] shadow-[inset_0_0_12px_rgba(0,200,255,0.14)]">
                     {number}
                   </span>
 
-                  <div>
-                    <h3 className="text-sm font-bold">{title}</h3>
-                    <p className="mt-1 text-xs text-[#9BB4CE]">
+                  <div className="min-w-0">
+                    <h3 className="m-0 text-[0.9rem] font-semibold text-[#f1f4fc]">
+                      {title}
+                    </h3>
+                    <p className="mt-0.5 mb-0 text-[0.76rem] text-[#9fb1c8]">
                       {description}
                     </p>
                   </div>
 
-                  <ArrowRight
-                    size={17}
-                    className="ml-auto shrink-0 text-[#00C8FF]"
-                  />
-                </div>
+                  <span className="ml-auto grid h-[32px] w-[32px] shrink-0 place-items-center rounded-full border border-[#00b4ff]/40 bg-[#091c34]/80 text-[#00d2ff] transition-colors group-hover:border-[#00e5ff] group-hover:bg-[#00d2ff]/15">
+                    <ArrowRight
+                      size={15}
+                      strokeWidth={2.2}
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </article>
               ))}
             </div>
-
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="pb-16 pt-4 md:pb-24">
-          <div className="relative overflow-hidden rounded-2xl border border-[#00C8FF]/40 bg-gradient-to-r from-[#0B1B30] via-[#07172B] to-[#071C3A] px-6 py-10 sm:px-10 md:py-12">
+        {/* Bottom CTA */}
+        <section className="mt-16 max-[620px]:mt-12" aria-label="Call to action">
+          <div
+            data-aos="fade-up"
+            data-aos-duration="700"
+            className="group relative overflow-hidden rounded-[18px] border border-[#00c8ff]/25 bg-gradient-to-r from-[#00c8ff]/[0.14] via-[#0a1428]/90 to-[#081022]/95 px-6 py-9 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md sm:px-9 md:py-10"
+          >
+            <div className="pointer-events-none absolute -top-24 -right-20 h-64 w-64 rounded-full border border-[#00c8ff]/15 transition-transform duration-500 group-hover:scale-105" />
 
-            <div className="pointer-events-none absolute -right-20 -top-32 size-80 rounded-full border border-[#00C8FF]/15" />
-            <div className="pointer-events-none absolute -right-10 -top-24 size-64 rounded-full border border-[#1A6BFF]/20" />
-
-            <div className="relative flex flex-col items-start justify-between gap-7 md:flex-row md:items-center">
+            <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
               <div>
-                <div className="mb-3 flex items-center gap-2 text-[#00C8FF]">
-                  <Sparkles size={17} />
-                  <span className="text-xs font-semibold tracking-wider">
-                    LET'S BUILD SOMETHING GREAT
-                  </span>
+                <div className="mb-2 flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#00d2ff] uppercase">
+                  <Sparkles size={15} strokeWidth={2.2} />
+                  <span>LET&apos;S BUILD SOMETHING GREAT</span>
                 </div>
 
-                <h2 className="text-2xl font-bold leading-tight sm:text-3xl">
+                <h2 className="m-0 text-[clamp(1.45rem,2.5vw,2.05rem)] leading-[1.2] font-bold tracking-[-0.03em] text-[#f1f4fc]">
                   Have a Project in{" "}
-                  <span className="text-[#00C8FF]">Mind?</span>
+                  <span className="bg-gradient-to-r from-[#00d2ff] via-[#3b82f6] to-[#9333ea] bg-clip-text text-transparent">
+                    Mind?
+                  </span>
                 </h2>
 
-                <p className="mt-3 max-w-lg text-sm leading-6 text-[#9BB4CE]">
-                  Let's discuss your goals and find the right
-                  technology solutions for your business.
+                <p className="mt-2 mb-0 max-w-[520px] text-[0.86rem] leading-[1.55] text-[#a9bcd4]">
+                  Let&apos;s discuss your goals and find the right technology
+                  solutions for your business.
                 </p>
               </div>
 
-              <a
-                href="/contact"
-                className="inline-flex shrink-0 items-center gap-3 rounded-full bg-gradient-to-r from-[#00C8FF] to-[#1A6BFF] px-7 py-3.5 text-sm font-bold text-[#030B18] transition hover:scale-105 hover:shadow-[0_0_25px_rgba(0,200,255,0.3)]"
+              <Link
+                to="/contact"
+                className="group/btn inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(105deg,#00d9ef,#287cff_65%,#8250ff)] px-6 py-3 text-[0.84rem] font-semibold tracking-[0.01em] text-[#050b16] no-underline shadow-[0_6px_24px_rgba(0,210,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(40,124,255,0.45)] hover:brightness-110"
               >
-                Get Consultant
-                <ArrowRight size={18} />
-              </a>
+                <span>Get Consultation</span>
+                <ArrowRight
+                  size={17}
+                  strokeWidth={2.4}
+                  className="transition-transform duration-200 group-hover/btn:translate-x-1"
+                />
+              </Link>
             </div>
           </div>
         </section>
-
       </div>
     </main>
   );
