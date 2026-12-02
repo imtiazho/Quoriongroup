@@ -17,7 +17,7 @@ export default function TestimonialCard({ testimonial }) {
       <p className="quorion-testimonials__quote">{testimonial.quote}</p>
 
       <div className="quorion-testimonials__reviewer">
-        <span className="quorion-testimonials__avatar" aria-hidden="true">
+        {/* <span className="quorion-testimonials__avatar" aria-hidden="true">
           {testimonial.avatarSrc ? (
             <img
               src={testimonial.avatarSrc}
@@ -27,7 +27,7 @@ export default function TestimonialCard({ testimonial }) {
           ) : (
             testimonial.avatarText || "?"
           )}
-        </span>
+        </span> */}
 
         <span className="quorion-testimonials__reviewer-copy">
           <span className="quorion-testimonials__reviewer-name">{testimonial.name}</span>

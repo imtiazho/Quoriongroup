@@ -102,7 +102,7 @@ const statistics = [
   { value: "500+", label: "Happy Clients", Icon: UsersRound },
   { value: "98.5%", label: "Client Satisfaction", Icon: Star },
   { value: "24/7", label: "Support", Icon: Timer },
-  { value: "150+", label: "Projects Delivered", Icon: Trophy },
+  { value: "20+", label: "Projects Delivered", Icon: Trophy },
 ];
 
 const promises = [
@@ -556,7 +556,7 @@ export default function DigitalBusinessServicesPage() {
 
           {/* Right White Pill CTA Button */}
           <a
-            href="https://calendly.com/imtiazhos2001/30min"
+            href="https://calendly.com/quoriongroup-info/30min"
             target="_blank"
             data-aos="fade-left"
             data-aos-duration="700"

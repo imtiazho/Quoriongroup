@@ -166,8 +166,7 @@
 .quorion-footer__bottom-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+justify-content: center;  gap: 24px;
 }
 
 .quorion-footer__bottom-inner > p {

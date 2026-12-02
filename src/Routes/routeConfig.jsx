@@ -26,7 +26,7 @@ export const routes = [
         },
       },
       {
-        path: "services/ai-automation",
+        path: "/ai-automation",
         handle: { title: "AI & Automation - Quoriongroup" },
         lazy: async () => {
           const { default: AIAutomationPage } = await import("../Pages/AIAutomationPage/AIAutomationPage.jsx");
@@ -34,7 +34,7 @@ export const routes = [
         },
       },
       {
-        path: "services/cybersecurity",
+        path: "/cybersecurity",
         handle: { title: "Cybersecurity - Quoriongroup" },
         lazy: async () => {
           const { default: CybersecurityPage } = await import("../Pages/CybersecurityPage/CybersecurityPage.jsx");
@@ -42,7 +42,7 @@ export const routes = [
         },
       },
       {
-        path: "services/digital-business-services",
+        path: "/digital-business-services",
         handle: { title: "Digital Business Services - Quoriongroup" },
         lazy: async () => {
           const { default: DigitalBusinessServicesPage } = await import("../Pages/DigitalBusinessServicesPage/DigitalBusinessServicesPage.jsx");

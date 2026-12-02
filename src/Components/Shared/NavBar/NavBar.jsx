@@ -6,9 +6,9 @@ import logo from '../../../assets/logos/full-logo.png';
 
 const navigationLinks = [
   { label: "Home", to: "/", end: true },
-  { label: "AI & Automation", to: "/services/ai-automation" },
-  { label: "Cybersecurity", to: "/services/cybersecurity" },
-  { label: "Digital Services", to: "/services/digital-business-services" },
+  { label: "AI & Automation", to: "/ai-automation" },
+  { label: "Cybersecurity", to: "/cybersecurity" },
+  { label: "Digital Services", to: "/digital-business-services" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -75,7 +75,7 @@ export default function NavBar({ onOpenConsultation }) {
           className="site-navbar__consultation"
           onClick={onOpenConsultation}
           target="_blank"
-          href="https://calendly.com/imtiazhos2001/30min"
+          href="https://calendly.com/quoriongroup-info/30min"
 
         >
           <span>Get a Consultation</span>
@@ -122,7 +122,7 @@ export default function NavBar({ onOpenConsultation }) {
         ))}
         <a
           target="_blank"
-          href="https://calendly.com/imtiazhos2001/30min"
+          href="https://calendly.com/quoriongroup-info/30min"
           className="site-navbar__mobile-consultation"
           onClick={() => {
             closeMenu();

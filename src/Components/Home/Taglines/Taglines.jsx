@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router";
 import tagsImage from "../../../assets/images/tags.png";
 
 export default function Taglines() {
@@ -74,7 +73,7 @@ export default function Taglines() {
 
         {/* CTA Button */}
         <a
-          href="https://calendly.com/imtiazhos2001/30min"
+          href="https://calendly.com/quoriongroup-info/30min"
           target="_blank"
           className="
         group inline-flex

@@ -1,7 +1,7 @@
 import backgroundImage from "../../../assets/images/Why-Choose-Quorion.png";
 import "./WhyChooseUs.css";
 
-const brands = ["Microsoft", "Google", "Meta", "AWS", "OpenAI"];
+const brands = ["Microsoft", "Google", "Meta", "AWS", "Alibaba Cloud"];
 
 function BrandLogo({ brand }) {
   if (brand === "Microsoft") {
@@ -85,21 +85,37 @@ function BrandLogo({ brand }) {
     );
   }
 
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 48 48"
-      className="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M24 4.5c-4.4 0-7.8 2.6-9.8 6.1-4 .2-7.3 2.6-8.6 6.5-1.4 4.1.1 8.3 3.4 10.8-1 4 .2 7.7 3.7 10.2 3.5 2.5 7.8 2.4 11.3.1 3.5 2.3 7.8 2.4 11.3-.1 3.5-2.5 4.7-6.2 3.7-10.2 3.3-2.5 4.8-6.7 3.4-10.8-1.3-3.9-4.6-6.3-8.6-6.5-2-3.5-5.4-6.1-9.8-6.1Z" />
-      <path d="M16.1 13.2 30 21.3v5.4l-7.9 4.6M31.8 13.7l-13.9 8.1v5.4l7.9 4.6M24 30.4v-9.1M14.7 16.3l4.7 2.7M33.3 16.3l-4.7 2.7M14.7 29.8v-5.4M33.3 29.8v-5.4" />
-    </svg>
-  );
+  if (brand === "Alibaba Cloud") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 48 48"
+        className="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
+        fill="none"
+      >
+        <path
+          d="M38.5 20.5c0-7.2-5.7-13-12.8-13h-7.4c-7.1 0-12.8 5.8-12.8 13v7c0 7.2 5.7 13 12.8 13h7.4c7.1 0 12.8-5.8 12.8-13v-7Z"
+          stroke="#FF6A00"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M17 21.5h11.5c3.3 0 6 2.7 6 6s-2.7 6-6 6H17c-3.3 0-6-2.7-6-6s2.7-6 6-6Z"
+          stroke="#FF6A00"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M20 17.5h8.5"
+          stroke="#FF6A00"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  return null;
 }
 
 export default function WhyChooseUs() {
@@ -128,7 +144,7 @@ export default function WhyChooseUs() {
         >
           Trusted by{" "}
           <span className="bg-gradient-to-r from-[#22d3ee] via-[#38bdf8] to-[#a855f7] bg-clip-text text-transparent">
-            Leading Brands
+            Stakeholders
           </span>
         </h2>
 

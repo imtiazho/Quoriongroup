@@ -62,17 +62,17 @@ const expertise = [
   {
     icon: Bot,
     title: "AI & Automation",
-    href: "/services/ai-automation",
+    href: "/ai-automation",
   },
   {
     icon: ShieldCheck,
     title: "Cybersecurity",
-    href: "/services/cybersecurity",
+    href: "/cybersecurity",
   },
   {
     icon: Code2,
     title: "Digital Business Services",
-    href: "/services",
+    href: "/digital-business-services",
   },
 ];
 
@@ -402,8 +402,9 @@ const About = () => {
                 </p>
               </div>
 
-              <Link
-                to="/contact"
+              <a
+                href="https://calendly.com/quoriongroup-info/30min"
+                target="_blank"
                 className="group/btn inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(105deg,#00d9ef,#287cff_65%,#8250ff)] px-6 py-3 text-[0.84rem] font-semibold tracking-[0.01em] text-[#050b16] no-underline shadow-[0_6px_24px_rgba(0,210,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(40,124,255,0.45)] hover:brightness-110"
               >
                 <span>Get Consultation</span>
@@ -412,7 +413,7 @@ const About = () => {
                   strokeWidth={2.4}
                   className="transition-transform duration-200 group-hover/btn:translate-x-1"
                 />
-              </Link>
+              </a>
             </div>
           </div>
         </section>

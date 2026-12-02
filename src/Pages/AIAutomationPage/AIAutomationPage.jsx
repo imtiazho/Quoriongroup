@@ -586,7 +586,7 @@ export default function AIAutomationPage() {
 
           {/* Right White Pill CTA Button */}
           <a
-            href="https://calendly.com/imtiazhos2001/30min"
+            href="https://calendly.com/quoriongroup-info/30min"
             target="_blank"
             className="relative z-10 inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[0.82rem] font-semibold text-[#071324] no-underline shadow-[0_6px_20px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f4f8ff] hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)] max-[768px]:w-full max-[620px]:min-h-[38px] max-[620px]:px-4 max-[620px]:text-[0.76rem]"
           >

@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import HeroStats from "./HeroStats.jsx";
 import "./HeroSection.css";
@@ -31,15 +31,6 @@ export default function HeroSection() {
               <span>Explore Our Services</span>
               <ArrowRight aria-hidden="true" size={15} strokeWidth={2.4} />
             </Link>
-            <a
-              className="quorion-hero__button quorion-hero__button--secondary"
-              href="#quorion-hero-stats"
-            >
-              <span className="quorion-hero__play-icon">
-                <Play aria-hidden="true" size={9} fill="currentColor" strokeWidth={1.5} />
-              </span>
-              <span>Watch Overview</span>
-            </a>
           </div>
         </section>
       </div>

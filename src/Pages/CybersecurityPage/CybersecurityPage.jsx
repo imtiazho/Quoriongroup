@@ -112,7 +112,7 @@ const statistics = [
   { value: "500+", label: "Businesses Protected", Icon: Users },
   { value: "99.9%", label: "Threat Block Rate", Icon: ShieldCheck },
   { value: "24/7", label: "Security Support", Icon: Clock3 },
-  { value: "150+", label: "Happy Clients", Icon: Star },
+  { value: "50+", label: "Happy Clients", Icon: Star },
 ];
 
 export default function CybersecurityPage() {
@@ -262,9 +262,9 @@ export default function CybersecurityPage() {
               services cover every layer of your digital ecosystem.
             </p>
 
-            <a
+            <Link
               className="group inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[linear-gradient(95deg,#00d9ef_0%,#2563eb_55%,#8250ff_100%)] px-6 py-2.5 text-[0.82rem] font-semibold text-[#06101d] no-underline shadow-[0_6px_22px_rgba(0,210,255,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
-              href="#security-feature"
+              to='/services'
             >
               <span>Explore Our Services</span>
               <ArrowRight
@@ -272,7 +272,7 @@ export default function CybersecurityPage() {
                 strokeWidth={2.4}
                 className="transition-transform duration-200 group-hover:translate-x-1"
               />
-            </a>
+            </Link>
           </div>
 
           {/* Right Column: 2x2 Service Cards */}
@@ -563,7 +563,7 @@ export default function CybersecurityPage() {
 
           {/* Right White Pill CTA Button */}
           <a
-            href="https://calendly.com/imtiazhos2001/30min"
+            href="https://calendly.com/quoriongroup-info/30min"
             target="_blank"
             data-aos="fade-left"
             data-aos-duration="700"

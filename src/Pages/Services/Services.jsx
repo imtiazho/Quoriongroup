@@ -9,7 +9,7 @@ import {
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
-import './Services.css';
+import "./Services.css";
 
 const services = [
   {
@@ -328,8 +328,8 @@ const Services = () => {
               data-aos-duration="700"
               className="mx-auto mt-2 mb-0 max-w-[580px] text-[0.88rem] text-[#a9bcd4] max-[620px]:text-[0.8rem]"
             >
-              We focus on creating meaningful solutions that deliver lasting value
-              to your business.
+              We focus on creating meaningful solutions that deliver lasting
+              value to your business.
             </p>
           </header>
 
@@ -419,7 +419,10 @@ const Services = () => {
         </section>
 
         {/* Bottom CTA */}
-        <section className="mt-16 max-[620px]:mt-12" aria-label="Call to action">
+        <section
+          className="mt-16 max-[620px]:mt-12"
+          aria-label="Call to action"
+        >
           <div
             data-aos="fade-up"
             data-aos-duration="700"
@@ -447,8 +450,9 @@ const Services = () => {
                 </p>
               </div>
 
-              <Link
-                to="/contact"
+              <a
+                target="_blank"
+                href="https://calendly.com/quoriongroup-info/30min"
                 className="group/btn inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(105deg,#00d9ef,#287cff_65%,#8250ff)] px-6 py-3 text-[0.84rem] font-semibold tracking-[0.01em] text-[#050b16] no-underline shadow-[0_6px_24px_rgba(0,210,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(40,124,255,0.45)] hover:brightness-110"
               >
                 <span>Get Consultation</span>
@@ -457,7 +461,7 @@ const Services = () => {
                   strokeWidth={2.4}
                   className="transition-transform duration-200 group-hover/btn:translate-x-1"
                 />
-              </Link>
+              </a>
             </div>
           </div>
         </section>

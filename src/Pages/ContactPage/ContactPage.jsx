@@ -16,23 +16,20 @@ import contactIllustration from "../../assets/images/bottom-about.png";
 const contactItems = [
   {
     title: "Email Us",
-    value: "hello@quoriontech.com",
+    value: "info@quoriontech.com",
     Icon: Mail,
-    href: "mailto:hello@quoriontech.com",
     tone: "cyan",
   },
   {
     title: "Our Office",
-    value: "Dhaka, Bangladesh",
+    value: "New York, USA",
     Icon: MapPin,
-    href: "https://maps.google.com/?q=Dhaka+Bangladesh",
     tone: "blue",
   },
   {
     title: "Business Hours",
-    value: "Mon - Fri, 9:00 AM - 6:00 PM (BST)",
+    value: "Mon - Fri, 9:00 AM - 6:00 PM (ET)",
     Icon: Clock3,
-    href: "#business-hours",
     tone: "purple",
   },
 ];
@@ -119,7 +116,7 @@ export default function ContactPage() {
       setStatus({
         type: "error",
         message:
-          "Failed to send your message. Please try again or email hello@quoriontech.com.",
+          "Failed to send your message. Please try again or email info@quoriontech.com.",
       });
     } finally {
       setIsSending(false);
@@ -170,13 +167,12 @@ export default function ContactPage() {
               const isPurple = tone === "purple";
 
               return (
-                <a
+                <div
                   className={`group relative flex min-h-[100px] items-center gap-[18px] overflow-hidden rounded-[16px] border px-[22px] py-[18px] text-inherit no-underline transition duration-200 ${
                     isPurple
                       ? "border-white/10 bg-[radial-gradient(circle_at_12%_50%,rgba(139,92,246,0.09),transparent_42%),linear-gradient(90deg,#0c1026_0%,#080d1f_65%,#070b1a_100%)] hover:border-[#8b5cf6]/45"
                       : "border-white/10 bg-[radial-gradient(circle_at_12%_50%,rgba(34,211,238,0.08),transparent_42%),linear-gradient(90deg,#081529_0%,#071021_65%,#060d1c_100%)] hover:border-[#38bdf8]/45"
                   }`}
-                  href={href}
                   id={title === "Business Hours" ? "business-hours" : undefined}
                   key={title}
                   data-aos="fade"
@@ -209,12 +205,12 @@ export default function ContactPage() {
                     size={19}
                     strokeWidth={1.9}
                   />
-                </a>
+                </div>
               );
             })}
           </div>
 
-          <div className="mt-[26px] pt-[4px]">
+          {/* <div className="mt-[26px] pt-[4px]">
             <div className="mb-[14px] flex items-center gap-[14px]">
               <h3 className="m-0 shrink-0 text-[14px] font-semibold text-[#e2e8f0]">
                 Follow Us
@@ -238,7 +234,7 @@ export default function ContactPage() {
                 </a>
               ))}
             </div>
-          </div>
+          </div> */}
         </div>
 
         <section

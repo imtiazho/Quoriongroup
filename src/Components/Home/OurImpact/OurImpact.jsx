@@ -45,8 +45,8 @@ export default function OurImpact() {
               </li>
             ))}
           </ul>
-          <Link className="quorion-impact__link" to="/case-studies">
-            Explore Case Studies
+          <Link className="quorion-impact__link" to="/about">
+            About US
             <ArrowRight aria-hidden="true" size={14} strokeWidth={2.5} />
           </Link>
         </div>

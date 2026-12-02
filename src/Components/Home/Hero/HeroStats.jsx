@@ -1,14 +1,14 @@
 import { ChartNoAxesColumnIncreasing, Star, Users, Zap } from "lucide-react";
 
 const stats = [
-  { value: "500+", label: "Successful Clients", Icon: Users },
+  { value: "50+", label: "Successful Clients", Icon: Users },
   {
     value: "99.9%",
     label: "Uptime Guarantee",
     Icon: ChartNoAxesColumnIncreasing,
   },
   { value: "24/7", label: "Always-On Support", Icon: Zap },
-  { value: "150+", label: "Certified Experts", Icon: Star },
+  { value: "20+", label: "Certified Experts", Icon: Star },
 ];
 
 export default function HeroStats() {
