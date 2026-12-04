@@ -22,7 +22,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="quorion-hero__description" data-aos="fade-up" data-aos-duration="700">
-            Quorion Tech delivers cutting-edge solutions — from intelligent automation to ironclad
+            Quorion Tech LLC delivers cutting-edge solutions — from intelligent automation to ironclad
             cybersecurity — across every layer of your organization.
           </p>
 

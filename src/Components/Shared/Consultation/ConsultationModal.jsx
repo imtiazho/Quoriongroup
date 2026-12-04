@@ -130,7 +130,7 @@ export default function ConsultationModal({ isOpen, onClose }) {
                 size={13}
                 strokeWidth={2}
               />
-              <span>Quorion Tech</span>
+              <span>Quorion Tech LLC</span>
             </div>
 
             <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">

@@ -48,9 +48,9 @@ export default function Footer() {
       <div className="quorion-footer__main quorion-footer__layer">
         <div className="quorion-footer__inner quorion-footer__columns">
           <div className="quorion-footer__brand-column" data-aos="fade-up" data-aos-duration="600">
-            <Link className="quorion-footer__brand" to="/" aria-label="Quorion Tech home">
+            <Link className="quorion-footer__brand" to="/" aria-label="Quorion Tech LLC home">
               <span className="quorion-footer__brand-mark" aria-hidden="true">Q</span>
-              <span>Quorion Tech</span>
+              <span>Quorion Tech LLC</span>
             </Link>
             <p className="quorion-footer__tagline">Innovate Today. Empowering Tomorrow.</p>
             {/* <ul className="quorion-footer__socials" aria-label="Social platforms">
@@ -90,7 +90,7 @@ export default function Footer() {
 
       <div className="quorion-footer__bottom quorion-footer__layer">
         <div className="quorion-footer__inner quorion-footer__bottom-inner">
-          <p>© 2026 Quorion Tech. All rights reserved.</p>
+          <p>© 2026 Quorion Tech LLC. All rights reserved.</p>
         </div>
       </div>
     </footer>

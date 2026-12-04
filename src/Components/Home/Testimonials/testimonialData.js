@@ -2,7 +2,7 @@ export const testimonials = [
   {
     id: "rahim-ahmed",
     quote:
-      "Quorion Tech transformed our operations with their exceptional support and innovative solutions. Highly recommended!",
+      "Quorion Tech LLC transformed our operations with their exceptional support and innovative solutions. Highly recommended!",
     name: "Rahim Ahmed",
     role: "CEO, TechVista",
     avatarText: "RA",

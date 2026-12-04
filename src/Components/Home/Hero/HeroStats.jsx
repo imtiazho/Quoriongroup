@@ -16,7 +16,7 @@ export default function HeroStats() {
     <ul
       className="quorion-hero__stats"
       id="quorion-hero-stats"
-      aria-label="Quorion Tech at a glance"
+      aria-label="Quorion Tech LLC at a glance"
     >
       {stats.map(({ value, label, Icon }, index) => (
         <li className="quorion-hero__stat" key={label} data-aos="fade-up" data-aos-duration="750" data-aos-delay={index * 50}>

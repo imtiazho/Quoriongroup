@@ -136,7 +136,7 @@ const About = () => {
               data-aos-delay="50"
               className="mx-auto mt-3.5 mb-0 max-w-[660px] text-[0.92rem] leading-[1.65] text-[#b5c4d8] max-[620px]:text-[0.84rem]"
             >
-              Quorion Tech is a forward-thinking technology company dedicated to
+              Quorion Tech LLC is a forward-thinking technology company dedicated to
               delivering innovative digital solutions that empower businesses to
               grow, adapt, and thrive in the digital age.
             </p>

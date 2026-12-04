@@ -333,7 +333,7 @@ export default function DigitalBusinessServicesPage() {
             {/* Eyebrow */}
             <div className="mb-2 flex items-center gap-2.5">
               <span className="text-[10.5px] font-bold tracking-[0.22em] text-[#00d2ff] uppercase">
-                WHY CHOOSE QUORION TECH
+                WHY CHOOSE Quorion Tech LLC
               </span>
               <span className="h-[1px] w-7 bg-[#00c8ff]/45" />
             </div>

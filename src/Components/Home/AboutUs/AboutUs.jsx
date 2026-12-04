@@ -14,7 +14,7 @@ export default function AboutUs() {
             <span className="quorion-about__title-accent">One partner.</span>
           </h2>
           <p className="quorion-about__description">
-            At Quorion Tech, we’re more than a service provider — we’re your
+            At Quorion Tech LLC, we’re more than a service provider — we’re your
             long-term technology partner, committed to innovation, reliability,
             and growth.
           </p>
@@ -28,7 +28,7 @@ export default function AboutUs() {
           <img
             className="quorion-about__image"
             src={aboutUsImage}
-            alt="Quorion Tech office with a sign reading Trusted by 500+ businesses"
+            alt="Quorion Tech LLC office with a sign reading Trusted by 500+ businesses"
             width="1672"
             height="941"
             loading="lazy"

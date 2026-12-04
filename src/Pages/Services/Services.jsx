@@ -14,7 +14,7 @@ import "./Services.css";
 const services = [
   {
     id: "ai-automation",
-    route: "/services/ai-automation",
+    route: "/ai-automation",
     number: "01",
     label: "INTELLIGENT TECHNOLOGY",
     title: "AI & Automation",
@@ -32,7 +32,7 @@ const services = [
   },
   {
     id: "cybersecurity",
-    route: "/services/cybersecurity",
+    route: "/cybersecurity",
     number: "02",
     label: "DIGITAL PROTECTION",
     title: "Cybersecurity",
@@ -50,7 +50,7 @@ const services = [
   },
   {
     id: "digital-business",
-    route: "/contact?service=digital-business",
+    route: "/digital-business-services",
     number: "03",
     label: "DIGITAL TRANSFORMATION",
     title: "Digital Business Services",
@@ -451,7 +451,7 @@ const Services = () => {
               </div>
 
               <a
-                target="_blank"
+                target="_blank"xsxsxs
                 href="https://calendly.com/quoriongroup-info/30min"
                 className="group/btn inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-[linear-gradient(105deg,#00d9ef,#287cff_65%,#8250ff)] px-6 py-3 text-[0.84rem] font-semibold tracking-[0.01em] text-[#050b16] no-underline shadow-[0_6px_24px_rgba(0,210,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_32px_rgba(40,124,255,0.45)] hover:brightness-110"
               >

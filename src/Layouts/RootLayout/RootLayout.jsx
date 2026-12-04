@@ -10,7 +10,7 @@ import FloatingConsultationPopup from "../../Components/Shared/Consultation/Floa
 export default function RootLayout() {
   const matches = useMatches();
   const pageTitle = [...matches].reverse().find((match) => match.handle?.title)?.handle.title
-    ?? "Home - Quoriongroup";
+    ?? "Home - Quorion";
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [isPopupDismissed, setIsPopupDismissed] = useState(() => {
     try {

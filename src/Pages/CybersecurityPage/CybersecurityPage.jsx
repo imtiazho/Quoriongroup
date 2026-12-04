@@ -109,7 +109,7 @@ const process = [
   },
 ];
 const statistics = [
-  { value: "500+", label: "Businesses Protected", Icon: Users },
+  { value: "50+", label: "Businesses Protected", Icon: Users },
   { value: "99.9%", label: "Threat Block Rate", Icon: ShieldCheck },
   { value: "24/7", label: "Security Support", Icon: Clock3 },
   { value: "50+", label: "Happy Clients", Icon: Star },

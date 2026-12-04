@@ -11,7 +11,7 @@ export const routes = [
     children: [
       {
         index: true,
-        handle: { title: "Home - Quoriongroup" },
+        handle: { title: "Home - Quorion" },
         lazy: async () => {
           const { default: HomePage } = await import("../Pages/HomePage/HomePage.jsx");
           return { Component: HomePage };
@@ -19,7 +19,7 @@ export const routes = [
       },
       {
         path: "contact",
-        handle: { title: "Contact - Quoriongroup" },
+        handle: { title: "Contact - Quorion" },
         lazy: async () => {
           const { default: ContactPage } = await import("../Pages/ContactPage/ContactPage.jsx");
           return { Component: ContactPage };
@@ -27,7 +27,7 @@ export const routes = [
       },
       {
         path: "/ai-automation",
-        handle: { title: "AI & Automation - Quoriongroup" },
+        handle: { title: "AI & Automation - Quorion" },
         lazy: async () => {
           const { default: AIAutomationPage } = await import("../Pages/AIAutomationPage/AIAutomationPage.jsx");
           return { Component: AIAutomationPage };
@@ -35,7 +35,7 @@ export const routes = [
       },
       {
         path: "/cybersecurity",
-        handle: { title: "Cybersecurity - Quoriongroup" },
+        handle: { title: "Cybersecurity - Quorion" },
         lazy: async () => {
           const { default: CybersecurityPage } = await import("../Pages/CybersecurityPage/CybersecurityPage.jsx");
           return { Component: CybersecurityPage };
@@ -43,7 +43,7 @@ export const routes = [
       },
       {
         path: "/digital-business-services",
-        handle: { title: "Digital Business Services - Quoriongroup" },
+        handle: { title: "Digital Business Services - Quorion" },
         lazy: async () => {
           const { default: DigitalBusinessServicesPage } = await import("../Pages/DigitalBusinessServicesPage/DigitalBusinessServicesPage.jsx");
           return { Component: DigitalBusinessServicesPage };
@@ -51,7 +51,7 @@ export const routes = [
       },
       {
         path: "/about",
-        handle: { title: "About - Quoriongroup" },
+        handle: { title: "About - Quorion" },
         lazy: async () => {
           const { default: About } = await import("../Pages/About/About.jsx");
           return { Component: About };
@@ -59,7 +59,7 @@ export const routes = [
       },
       {
         path: "/services",
-        handle: { title: "Service - Quoriongroup" },
+        handle: { title: "Service - Quorion" },
         lazy: async () => {
           const { default: Services } = await import("../Pages/Services/Services.jsx");
           return { Component: Services };
@@ -67,7 +67,7 @@ export const routes = [
       },
       {
         path: "*",
-        handle: { title: "Page Not Found - Quoriongroup" },
+        handle: { title: "Page Not Found - Quorion" },
         lazy: async () => {
           const { default: ErrorPage } = await import("../Pages/ErrorPage/ErrorPage.jsx");
           return { Component: ErrorPage };
